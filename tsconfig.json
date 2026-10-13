@@ -9,7 +9,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["vitest/globals", "@cloudflare/workers-types"]
+    "types": ["node", "vitest/globals", "@cloudflare/workers-types"]
   },
   "include": [
     "src/**/*",

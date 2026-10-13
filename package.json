@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260820.1",
+    "@types/node": "^26.6.5",
     "esbuild": "^0.28.1",
     "html-minifier-terser": "^7.2.0",
     "node-fetch": "^3.3.2",
