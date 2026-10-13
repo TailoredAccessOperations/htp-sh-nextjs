@@ -1,0 +1,7 @@
+{
+  "ratePerMinute": 100,
+  "blockMs": 30000,
+  "windowMs": 60000,
+  "assetRatePerMinute": 1200,
+  "assetBlockMs": 5000
+}

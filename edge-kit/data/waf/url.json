@@ -1,0 +1,92 @@
+[
+  {
+    "rule": "(?i)(?:\\.(?:svn|htaccess|bash_history))",
+    "note": "url#1",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\.(?:bak|inc|old|mdb|sql|backup|java|class))$",
+    "note": "url#2",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:vhost|bbs|host|wwwroot|www|site|root|hytop|flashfxp).*\\.rar",
+    "note": "url#3",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:phpmyadmin|jmx-console|jmxinvokerservlet)",
+    "note": "url#4",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:java\\.lang)",
+    "note": "url#5",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:attachments|upimg|images|css|uploadfiles|html|uploads|templets|static|template|data|inc|forumdata|upload|includes|cache|avatar)/(?:\\w+)\\.(?:php|jsp))",
+    "note": "url#6",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\.git/(?:config|HEAD|index|packed-refs|refs|logs))",
+    "note": "url#7",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\.env(?:\\.[-\\w]+)?$)",
+    "note": "url#8",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\.(?:swp|swo|tmp|orig|rej|sqlite|sqlite3|dump|dmp|db)$",
+    "note": "url#9",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/[^/]+\\.(?:php|jsp|jspx|asp|aspx|do|action))$",
+    "note": "url#10",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:server-status|server-info|nginx_status)(?:/|$))",
+    "note": "url#11",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\.(?:htpasswd|htgroup|bashrc|sh_history|zsh_history|hgrc|gitconfig)$)",
+    "note": "url#12",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:phpinfo|test|setup|install|info)\\.php)",
+    "note": "url#13",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:wp-admin|wp-login\\.php|wp-includes|wp-content/plugins?)(?:/|$))",
+    "note": "url#14",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:cgi-bin|fcgi|fastcgi)(?:/|$))|\\.(?:pl|py|pyc|sh|bash)$",
+    "note": "url#15",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\.\\./|%2e%2e)",
+    "note": "url#16",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\.(?:DS_Store|localized)$",
+    "note": "url#17",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/(?:shell|c99|r57|webshell|backdoor|hack)(?:\\.(?:php|asp|aspx|jsp|pl|py))?(?:/|$))",
+    "note": "url#18",
+    "level": "high"
+  }
+]

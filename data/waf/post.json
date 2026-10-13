@@ -1,0 +1,158 @@
+[
+  {
+    "rule": "(?i)(?:select.+(?:from|limit))",
+    "note": "post#1",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:(union(.*?)select)))",
+    "note": "post#2",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:having|rongjitest)",
+    "note": "post#3",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:sleep\\((\\s*)(\\d*)(\\s*)\\))",
+    "note": "post#4",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:benchmark\\((.*)\\,(.*)\\))",
+    "note": "post#5",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:base64_decode\\()",
+    "note": "post#6",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:from\\W+information_schema\\W))",
+    "note": "post#7",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:(?:current_)user|database|schema|connection_id)\\s*\\()",
+    "note": "post#8",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:etc\\/\\W*passwd))",
+    "note": "post#9",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:into(\\s+)+(?:dump|out)file\\s*)",
+    "note": "post#10",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:group\\s+by.+\\()",
+    "note": "post#11",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:xwork.MethodAccessor)",
+    "note": "post#12",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:define|eval|file_get_contents|include|require|require_once|shell_exec|phpinfo|system|passthru|preg_\\w+|execute|echo|print|print_r|var_dump|(fp)open|alert|showmodaldialog)\\()",
+    "note": "post#13",
+    "level": "high",
+    "weight": 1
+  },
+  {
+    "rule": "(?i)(?:xwork\\.MethodAccessor)",
+    "note": "post#14",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:gopher|doc|php|glob|file|phar|zlib|ftp|ldap|dict|ogg|data)\\:\\/)",
+    "note": "post#15",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:java\\.lang)",
+    "note": "post#16",
+    "level": "high",
+    "weight": 1
+  },
+  {
+    "rule": "(?i)(?:\\$_(GET|post|cookie|files|session|env|phplib|GLOBALS|SERVER)\\[)",
+    "note": "post#17",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:\\<(?:iframe|script|body|img|layer|div|meta|style|base|object|input))",
+    "note": "post#18",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:(?:onmouseover|onerror|onload)\\=)",
+    "note": "post#19",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)\\b(?:insert|update|delete|drop|alter|truncate|create|replace)\\b\\s+(?:into|table|from|set)\\b",
+    "note": "post#20",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:;\\s*(?:drop|delete|insert|update|alter|create|truncate|select)\\b)",
+    "note": "post#21",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:/\\*|--\\s|waitfor\\s+delay\\b)",
+    "note": "post#22",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)\\b(?:pg_catalog|sqlite_master|mysql\\.(?:user|db|columns|tables))\\b",
+    "note": "post#23",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:https?://(?:127\\.|10\\.|192\\.168\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.)|169\\.254\\.169\\.254|metadata\\.google\\.internal)",
+    "note": "post#24",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:[`|;&])\\s*(?:id|whoami|uname|cat|wget|curl|nc|ncat|bash|sh|cmd|powershell|type|ls|pwd)\\b",
+    "note": "post#25",
+    "level": "high",
+    "weight": 3
+  },
+  {
+    "rule": "(?i)(?:<script|javascript:|vbscript:|data:text/html|document\\.cookie)",
+    "note": "post#26",
+    "level": "high",
+    "weight": 3
+  }
+]

@@ -1,0 +1,150 @@
+# =============================================================================
+# Multi-stage Dockerfile for Cloudflare Worker (htp.sh / still-firefly-7b67ebk)
+# Debian-based (bookworm-slim), optimized for minimal final image and fast startup
+# =============================================================================
+#
+# Optimization notes (final runtime image):
+#   - node:*-bookworm-slim base: Node.js preinstalled in the official image,
+#     no NodeSource bootstrap layer (was ~246 MB of apt churn)
+#   - wrangler installed with npm, not pnpm: no content-addressable store
+#     duplicating every global package (was ~326 MB)
+#   - COPY --chown=worker:worker: ownership set in-layer, no chown layer
+#     duplicating ~110 MB of assets
+#   - apt cache purged in the same RUN that installs packages
+
+ARG NODE_VERSION=22.14.0
+ARG WRANGLER_VERSION=4.118.0
+
+# -----------------------------------------------------------------------------
+# STAGE 1: Base - Debian bookworm-slim with Node.js baked in
+# -----------------------------------------------------------------------------
+FROM node:${NODE_VERSION}-bookworm-slim AS base
+
+# Install only essential system packages
+# - ca-certificates: SSL certs for npm/wrangler HTTPS calls (bundled, kept explicit)
+# - curl: health checks, downloads
+# - dumb-init: proper signal handling (PID 1 zombie reaping)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    dumb-init \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN groupadd -r worker && useradd -r -g worker -m -d /home/worker -s /bin/bash worker
+
+WORKDIR /app
+
+# -----------------------------------------------------------------------------
+# STAGE 2: Builder - Install dependencies and build project
+# -----------------------------------------------------------------------------
+FROM base AS builder
+
+# Enable corepack for pnpm (used in this project)
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Copy package files first for optimal layer caching
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+# Copy edge-kit package files for workspace dependencies
+COPY edge-kit/package.json edge-kit/package-lock.json ./edge-kit/
+
+# Install all dependencies (including devDependencies for build)
+# Using --frozen-lockfile for reproducible builds
+RUN pnpm install --frozen-lockfile --prefer-offline
+
+# Copy source code and configuration
+COPY src/ ./src/
+COPY public/ ./public/
+COPY wrangler.jsonc ./
+COPY tsconfig.json ./
+COPY scripts/ ./scripts/
+COPY edge-kit/src/ ./edge-kit/src/
+COPY edge-kit/data/ ./edge-kit/data/
+COPY proxy-worker/src/ ./proxy-worker/src/
+COPY proxy-worker/public/ ./proxy-worker/public/
+COPY proxy-worker/wrangler.jsonc ./proxy-worker/
+
+# Build the project (minify HTML, optimize assets, etc.)
+RUN pnpm run build
+
+# Verify the build output
+RUN ls -la public/ && echo "Build complete"
+
+# -----------------------------------------------------------------------------
+# STAGE 3: Runtime - Minimal image for wrangler deployment
+# -----------------------------------------------------------------------------
+FROM base AS runtime
+
+ARG WRANGLER_VERSION
+
+# Install wrangler globally (pinned version for reproducibility).
+# npm installs a single copy in /usr/local/lib/node_modules and cleans up;
+# corepack/pnpm is NOT enabled here, avoiding the duplicated pnpm store.
+RUN npm install -g wrangler@${WRANGLER_VERSION} \
+    && npm cache clean --force
+
+# Copy built assets and configuration from builder.
+# --chown sets ownership in-layer (no extra chown layer duplicating bytes).
+COPY --from=builder --chown=worker:worker /app/public ./public
+COPY --from=builder --chown=worker:worker /app/src ./src
+COPY --from=builder --chown=worker:worker /app/wrangler.jsonc ./
+COPY --from=builder --chown=worker:worker /app/package.json ./
+COPY --from=builder --chown=worker:worker /app/edge-kit ./edge-kit
+COPY --from=builder --chown=worker:worker /app/proxy-worker ./proxy-worker
+
+# Create .wrangler state dir (owned by worker user)
+RUN mkdir -p /home/worker/.wrangler && chown -R worker:worker /home/worker/.wrangler
+
+USER worker
+
+# Environment variables for Cloudflare deployment
+ENV NODE_ENV=production \
+    WRANGLER_SEND_METRICS=false
+
+# Health check for container orchestration
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD wrangler --version || exit 1
+
+# Default command: show wrangler version (container used for CLI operations)
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["wrangler", "--version"]
+
+# -----------------------------------------------------------------------------
+# STAGE 4: Development - Extended runtime with dev tools
+# -----------------------------------------------------------------------------
+FROM runtime AS development
+
+# Switch back to root for installing dev tools
+USER root
+
+# Install additional dev tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install wrangler dev dependencies
+RUN npm install -g miniflare@latest @cloudflare/workers-types@latest \
+    && npm cache clean --force
+
+# Switch back to worker user
+USER worker
+
+# Expose wrangler dev port
+EXPOSE 8787 8788 8791
+
+# Development command: start wrangler dev server
+CMD ["wrangler", "dev", "--port", "8787", "--ip", "0.0.0.0"]
+
+# -----------------------------------------------------------------------------
+# STAGE 5: Deploy - Specialized stage for CI/CD deployment
+# -----------------------------------------------------------------------------
+FROM runtime AS deploy
+
+# This stage is used in CI/CD pipelines for deployment
+# No additional tools needed - wrangler is already installed
+# Expects CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as secrets
+
+# Deployment command (override in CI/CD)
+CMD ["wrangler", "deploy", "--minify"]

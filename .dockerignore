@@ -1,0 +1,162 @@
+# =============================================================================
+# .dockerignore - Optimize build context for faster Docker builds
+# =============================================================================
+
+# Git and version control
+.git
+.gitignore
+.github
+.gitlab
+
+# Node.js dependencies and build artifacts (rebuilt in container)
+node_modules
+**/node_modules
+package-lock.json
+yarn.lock
+
+# Keep pnpm-lock.yaml and wrangler.jsonc for Docker build context
+!pnpm-lock.yaml
+!wrangler.jsonc
+
+# Build outputs (generated during build)
+dist
+build
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test and coverage
+coverage
+.nyc_output
+test-results
+
+# IDE and editor
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+.docker/
+
+# Cloudflare / Wrangler
+.wrangler
+wrangler.toml
+*.dev.vars
+.dev.vars
+# Keep wrangler.jsonc for Docker build context (must come after ignore rules)
+!wrangler.jsonc
+
+# Environment files (use .env.example as template)
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+
+# Temporary files
+tmp
+temp
+*.tmp
+*.bak
+*.backup
+
+# Media files (large, not needed for worker build)
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+.tox
+.venv
+venv/
+.venv-verify/
+
+# Documentation (not needed in container)
+docs/
+README.md
+CHANGELOG.md
+LICENSE
+NOTICE
+
+# Scripts (copied explicitly in Dockerfile)
+scripts/*.py
+scripts/*.sh
+
+# Backup and old directories
+old/
+public.backup/
+src.backup/
+_local_only/
+
+# Mirror and extracted content
+mirror/
+linux/
+web.archive.org
+cloudflare.com.html.index.html
+
+# Misc project files
+*.mp4
+*.pdf
+*.dat
+wallet.dat
+bitcoin.dat
+f00.b4r*
+*.excalidraw
+
+# Proxy worker (has its own build)
+proxy-worker/node_modules
+proxy-worker/dist
+
+# Edge kit (has its own build)
+edge-kit/node_modules
+edge-kit/dist
+edge-kit/vendor
+
+# Skills and agent configs
+.agents/
+.claude/
+agents/
+
+# OSINT and other large data directories
+public/osint/
+public/maps/
+public/money/
+public/music/
+public/videos/
+public/imgs/*.webp?v=*
+
+# Keep only essential public assets for worker
+!public/index.html
+!public/rogue-ai-agents.mp4
+!public/ghost.mp4
+!public/favicon.ico
+!public/styles/
+!public/js/
+!public/fonts/
+!public/btc/
+!public/av/
+!public/money-team/

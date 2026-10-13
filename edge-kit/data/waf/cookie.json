@@ -1,0 +1,127 @@
+[
+  {
+    "rule": "\\.\\./",
+    "note": "cookie#1",
+    "level": "high"
+  },
+  {
+    "rule": "\\:\\$",
+    "note": "cookie#2",
+    "level": "high"
+  },
+  {
+    "rule": "\\$\\{",
+    "note": "cookie#3",
+    "level": "high"
+  },
+  {
+    "rule": "select.+(from|limit)",
+    "note": "cookie#4",
+    "level": "high"
+  },
+  {
+    "rule": "(?:(union(.*?)select))",
+    "note": "cookie#5",
+    "level": "high"
+  },
+  {
+    "rule": "having|rongjitest",
+    "note": "cookie#6",
+    "level": "high"
+  },
+  {
+    "rule": "sleep\\((\\s*)(\\d*)(\\s*)\\)",
+    "note": "cookie#7",
+    "level": "high"
+  },
+  {
+    "rule": "benchmark\\((.*)\\,(.*)\\)",
+    "note": "cookie#8",
+    "level": "high"
+  },
+  {
+    "rule": "base64_decode\\(",
+    "note": "cookie#9",
+    "level": "high"
+  },
+  {
+    "rule": "(?:from\\W+information_schema\\W)",
+    "note": "cookie#10",
+    "level": "high"
+  },
+  {
+    "rule": "(?:(?:current_)user|database|schema|connection_id)\\s*\\(",
+    "note": "cookie#11",
+    "level": "high"
+  },
+  {
+    "rule": "(?:etc\\/\\W*passwd)",
+    "note": "cookie#12",
+    "level": "high"
+  },
+  {
+    "rule": "into(\\s+)+(?:dump|out)file\\s*",
+    "note": "cookie#13",
+    "level": "high"
+  },
+  {
+    "rule": "group\\s+by.+\\(",
+    "note": "cookie#14",
+    "level": "high"
+  },
+  {
+    "rule": "xwork.MethodAccessor",
+    "note": "cookie#15",
+    "level": "high"
+  },
+  {
+    "rule": "(?:define|eval|file_get_contents|include|require|require_once|shell_exec|phpinfo|system|passthru|preg_\\w+|execute|echo|print|print_r|var_dump|(fp)open|alert|showmodaldialog)\\(",
+    "note": "cookie#16",
+    "level": "high"
+  },
+  {
+    "rule": "xwork\\.MethodAccessor",
+    "note": "cookie#17",
+    "level": "high"
+  },
+  {
+    "rule": "(gopher|doc|php|glob|file|phar|zlib|ftp|ldap|dict|ogg|data)\\:\\/",
+    "note": "cookie#18",
+    "level": "high"
+  },
+  {
+    "rule": "java\\.lang",
+    "note": "cookie#19",
+    "level": "high"
+  },
+  {
+    "rule": "\\$_(GET|post|cookie|files|session|env|phplib|GLOBALS|SERVER)\\[",
+    "note": "cookie#20",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/proc/self/|\\.git/(?:config|HEAD|refs|logs|index)|\\.env(?:\\.[-\\w]+)?$)",
+    "note": "cookie#21",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\b(?:insert|update|delete|drop|alter|truncate|create|replace)\\b\\s+(?:into|table|from|set)\\b",
+    "note": "cookie#22",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:;\\s*(?:drop|delete|insert|update|alter|create|truncate|select)\\b)",
+    "note": "cookie#23",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:<script|javascript:|vbscript:|data:text/html|document\\.cookie)",
+    "note": "cookie#24",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:https?://(?:127\\.|10\\.|192\\.168\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.)|169\\.254\\.169\\.254)",
+    "note": "cookie#25",
+    "level": "high"
+  }
+]

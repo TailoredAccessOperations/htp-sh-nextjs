@@ -1,0 +1,200 @@
+# =============================================================================
+# Docker Compose for Cloudflare Worker (htp.sh / still-firefly-7b67ebk)
+# Multi-stage build orchestration with optimized final images
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # -----------------------------------------------------------------------------
+  # Builder service - compiles and optimizes the worker
+  # -----------------------------------------------------------------------------
+  worker-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: builder
+      args:
+        NODE_VERSION: "22.14.0"
+    container_name: htp-worker-builder
+    volumes:
+      # Cache node_modules and pnpm store for faster rebuilds
+      - pnpm-store:/root/.local/share/pnpm/store
+      - node-modules:/app/node_modules
+      - edge-kit-modules:/app/edge-kit/node_modules
+    environment:
+      - NODE_ENV=production
+      - Pnpm_STORE_PATH=/root/.local/share/pnpm/store
+    # No ports needed - builder doesn't run a server
+    networks:
+      - worker-net
+
+  # -----------------------------------------------------------------------------
+  # Runtime service - minimal image for running wrangler commands
+  # -----------------------------------------------------------------------------
+  worker-runtime:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: runtime
+      args:
+        NODE_VERSION: "22.14.0"
+        WRANGLER_VERSION: "4.118.0"
+    container_name: htp-worker-runtime
+    volumes:
+      # Mount built artifacts (read-only in production)
+      - ./public:/app/public:ro
+      - ./src:/app/src:ro
+      - ./wrangler.jsonc:/app/wrangler.jsonc:ro
+      - ./edge-kit:/app/edge-kit:ro
+      - ./proxy-worker:/app/proxy-worker:ro
+      # Wrangler config and cache
+      - wrangler-config:/home/worker/.wrangler
+      # Cloudflare credentials (mount from host or use secrets)
+      - ${CLOUDFLARE_CONFIG_DIR:-~/.cloudflare}:/home/worker/.cloudflare:ro
+    environment:
+      - NODE_ENV=production
+      - WRANGLER_SEND_METRICS=false
+      # Cloudflare credentials (set via .env file or CI secrets)
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+    networks:
+      - worker-net
+    # Default command shows version; override for specific operations
+    command: ["wrangler", "--version"]
+    healthcheck:
+      test: ["CMD", "wrangler", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # -----------------------------------------------------------------------------
+  # Development service - hot-reload dev server with wrangler dev
+  # -----------------------------------------------------------------------------
+  worker-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: development
+      args:
+        NODE_VERSION: "22.14.0"
+        WRANGLER_VERSION: "4.118.0"
+    container_name: htp-worker-dev
+    ports:
+      - "8787:8787"   # Main wrangler dev server
+      - "8788:8788"   # Miniflare API
+      - "8791:8791"   # Alternative dev port (per package.json)
+    volumes:
+      # Mount source for hot reload
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./wrangler.jsonc:/app/wrangler.jsonc:ro
+      - ./scripts:/app/scripts:ro
+      - ./edge-kit:/app/edge-kit:ro
+      - ./proxy-worker:/app/proxy-worker:ro
+      - ./package.json:/app/package.json:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      # Wrangler state
+      - wrangler-dev-state:/home/worker/.wrangler
+      # Cloudflare credentials
+      - ${CLOUDFLARE_CONFIG_DIR:-~/.cloudflare}:/home/worker/.cloudflare:ro
+    environment:
+      - NODE_ENV=development
+      - WRANGLER_SEND_METRICS=false
+      - IS_LOCAL_DEV=1
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+    networks:
+      - worker-net
+    command: ["wrangler", "dev", "--port", "8787", "--ip", "0.0.0.0", "--live-reload"]
+    depends_on:
+      - worker-builder
+    stdin_open: true
+    tty: true
+
+  # -----------------------------------------------------------------------------
+  # Deploy service - specialized for CI/CD deployment
+  # -----------------------------------------------------------------------------
+  worker-deploy:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: deploy
+      args:
+        NODE_VERSION: "22.14.0"
+        WRANGLER_VERSION: "4.118.0"
+    container_name: htp-worker-deploy
+    volumes:
+      # Mount built artifacts (read-only)
+      - ./public:/app/public:ro
+      - ./src:/app/src:ro
+      - ./wrangler.jsonc:/app/wrangler.jsonc:ro
+      - ./edge-kit:/app/edge-kit:ro
+      - ./proxy-worker:/app/proxy-worker:ro
+      # Cloudflare credentials (injected via secrets in CI)
+      - ${CLOUDFLARE_CONFIG_DIR:-~/.cloudflare}:/home/worker/.cloudflare:ro
+    environment:
+      - NODE_ENV=production
+      - WRANGLER_SEND_METRICS=false
+      # Required for deployment - set via .env or CI secrets
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+    networks:
+      - worker-net
+    # Override command in CI/CD: docker compose run --rm worker-deploy wrangler deploy --minify
+    command: ["wrangler", "deploy", "--minify", "--dry-run"]
+    depends_on:
+      - worker-builder
+
+  # -----------------------------------------------------------------------------
+  # Validation service - runs tests and verification
+  # -----------------------------------------------------------------------------
+  worker-validate:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: builder
+      args:
+        NODE_VERSION: "22.14.0"
+    container_name: htp-worker-validate
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./test:/app/test:ro
+      - ./vitest.config.ts:/app/vitest.config.ts:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./edge-kit:/app/edge-kit:ro
+      - pnpm-store:/root/.local/share/pnpm/store
+      - node-modules:/app/node_modules
+    environment:
+      - NODE_ENV=test
+      - WRANGLER_SEND_METRICS=false
+    networks:
+      - worker-net
+    command: ["pnpm", "test"]
+    depends_on:
+      - worker-builder
+
+# -----------------------------------------------------------------------------
+# Volumes for caching and persistence
+# -----------------------------------------------------------------------------
+volumes:
+  pnpm-store:
+    driver: local
+  node-modules:
+    driver: local
+  edge-kit-modules:
+    driver: local
+  wrangler-config:
+    driver: local
+  wrangler-dev-state:
+    driver: local
+
+# -----------------------------------------------------------------------------
+# Networks
+# -----------------------------------------------------------------------------
+networks:
+  worker-net:
+    driver: bridge
+    name: htp-worker-network

@@ -1,0 +1,74 @@
+{
+  "models": {
+    "reasoning": {
+      "name": "phi3.5",
+      "size": "3.8B",
+      "description": "Microsoft's tiny reasoning model - fastest, most precise for logic/code",
+      "precision": "high",
+      "composable": true,
+      "parameters": {
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "top_k": 40
+      },
+      "use_cases": ["code_analysis", "logic", "reasoning", "composition_routing"]
+    },
+    "instruction_following": {
+      "name": "gemma2:2b",
+      "size": "2.6B",
+      "description": "Google's 2B instruction-following model - best for tasks, tool use",
+      "precision": "very_high",
+      "composable": true,
+      "parameters": {
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "top_k": 50
+      },
+      "use_cases": ["tool_invocation", "structured_output", "task_execution", "mcp_protocols"]
+    },
+    "general": {
+      "name": "neural-chat:7b",
+      "size": "4.0B",
+      "description": "Intel's 7B chat model - balanced quality/speed, general knowledge",
+      "precision": "high",
+      "composable": true,
+      "parameters": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 40
+      },
+      "use_cases": ["conversation", "general_qa", "composition_fallback"]
+    }
+  },
+  "composition_chains": [
+    {
+      "name": "code_generation",
+      "steps": [
+        {"model": "reasoning", "task": "analyze_requirements"},
+        {"model": "instruction_following", "task": "generate_code"},
+        {"model": "reasoning", "task": "validate_logic"}
+      ]
+    },
+    {
+      "name": "tool_execution",
+      "steps": [
+        {"model": "instruction_following", "task": "understand_request"},
+        {"model": "instruction_following", "task": "invoke_tools"},
+        {"model": "general", "task": "format_response"}
+      ]
+    },
+    {
+      "name": "reasoning_pipeline",
+      "steps": [
+        {"model": "reasoning", "task": "decompose_problem"},
+        {"model": "reasoning", "task": "solve_step"},
+        {"model": "reasoning", "task": "verify_solution"}
+      ]
+    }
+  ],
+  "mcp_protocols": {
+    "tool_call_pattern": "instruction_following",
+    "context_routing": "reasoning",
+    "result_formatting": "general"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model_context_protocol": {
+    "version": "1.0",
+    "name": "omnigent-mcp",
+    "description": "Local MCP stack with model composition for Claude and OmniAgent"
+  },
+  "claude_desktop": {
+    "mcpServers": {
+      "omnigent": {
+        "command": "python",
+        "args": ["/path/to/omnigent_bridge.py"],
+        "env": {
+          "MCP_ROUTER_URL": "http://localhost:8001",
+          "MCP_TOOLS_URL": "http://localhost:8002"
+        }
+      }
+    }
+  },
+  "mcp_gateway": {
+    "host": "0.0.0.0",
+    "port": 8003,
+    "protocol": "HTTP",
+    "transports": ["stdio", "http"]
+  },
+  "omnigent_integration": {
+    "base_url": "http://localhost:8003",
+    "openai_compatible": {
+      "endpoint": "http://localhost:8003/v1/chat/completions",
+      "api_type": "openai",
+      "models": ["phi35", "gemma2", "neural-chat"]
+    },
+    "mcp_native": {
+      "resources_endpoint": "http://localhost:8003/mcp/resources",
+      "tools_endpoint": "http://localhost:8003/mcp/resources/read"
+    }
+  },
+  "models": {
+    "phi35": {
+      "image_name": "phi3.5",
+      "official_name": "phi3.5",
+      "size_mb": 3800,
+      "model_type": "reasoning",
+      "precision": "high",
+      "download_size": "~3.8GB"
+    },
+    "gemma2": {
+      "image_name": "gemma2:2b",
+      "official_name": "gemma2",
+      "size_mb": 2600,
+      "model_type": "instruction_following",
+      "precision": "very_high",
+      "download_size": "~2.6GB"
+    },
+    "neural-chat": {
+      "image_name": "neural-chat:7b",
+      "official_name": "neural-chat",
+      "size_mb": 4000,
+      "model_type": "general_chat",
+      "precision": "high",
+      "download_size": "~4.0GB"
+    }
+  },
+  "setup_commands": [
+    "docker compose up -d",
+    "sleep 30",
+    "docker exec ollama-server ollama pull phi3.5",
+    "docker exec ollama-server ollama pull gemma2:2b",
+    "docker exec ollama-server ollama pull neural-chat:7b"
+  ]
+}

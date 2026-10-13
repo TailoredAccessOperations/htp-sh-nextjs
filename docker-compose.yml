@@ -1,0 +1,176 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-server
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    networks:
+      - mcp-net
+
+  # MCP Router/Gateway - Handles protocol translation and model composition
+  mcp-router:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: router
+    container_name: mcp-router
+    ports:
+      - "${MCP_ROUTER_PORT:-8001}:8001"
+    environment:
+      - SERVICE=router
+      - OLLAMA_BASE_URL=http://ollama-server:11434
+      - MCP_ROUTER_HOST=0.0.0.0
+      - MCP_ROUTER_PORT=8001
+      - LOG_LEVEL=info
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - mcp-net
+
+  # MCP Tool Server - Provides standardized tools interface
+  mcp-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: tools
+    container_name: mcp-tools-server
+    ports:
+      - "${MCP_TOOLS_PORT:-8002}:8002"
+    environment:
+      - SERVICE=tools
+      - MCP_TOOLS_HOST=0.0.0.0
+      - MCP_TOOLS_PORT=8002
+      - OLLAMA_BASE_URL=http://ollama-server:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/tools"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - mcp-net
+
+  # OmniAgent Integration Service
+  omnigent-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: bridge
+    container_name: omnigent-bridge
+    ports:
+      - "${OMNIGENT_PORT:-8003}:8003"
+    environment:
+      - SERVICE=bridge
+      - MCP_ROUTER_URL=http://mcp-router:8001
+      - MCP_TOOLS_URL=http://mcp-tools-server:8002
+      - OMNIGENT_HOST=0.0.0.0
+      - OMNIGENT_PORT=8003
+      - CLAUDE_API_BASE=http://localhost:8003
+    depends_on:
+      - mcp-router
+      - mcp-tools
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - mcp-net
+
+  # API Gateway - Connects local MCP stack to htp.sh/ai
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api-gateway
+    ports:
+      - "${API_GATEWAY_PORT:-8004}:8004"
+    environment:
+      - HTP_AI_BASE_URL=${HTP_AI_BASE_URL:-https://htp.sh/ai}
+      - HTP_AI_API_KEY=${HTP_AI_API_KEY:-}
+      - MCP_ROUTER_URL=http://mcp-router:8001
+      - MCP_TOOLS_URL=http://mcp-tools-server:8002
+      - OMNIGENT_BRIDGE_URL=http://omnigent-bridge:8003
+      - OLLAMA_BASE_URL=http://ollama-server:11434
+      - API_GATEWAY_HOST=0.0.0.0
+      - API_GATEWAY_PORT=8004
+      - HEALTH_CHECK_INTERVAL=30
+      - HEALTH_TIMEOUT=10
+    depends_on:
+      mcp-router:
+        condition: service_healthy
+      mcp-tools:
+        condition: service_healthy
+      omnigent-bridge:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - mcp-net
+
+  # HealWatch Daemon - Autonomous health monitoring and self-healing
+  healwatch:
+    build:
+      context: .
+      dockerfile: Dockerfile.healwatch
+    container_name: healwatch
+    ports:
+      - "${HEALWATCH_PORT:-8005}:8005"
+    environment:
+      - HTP_AI_BASE_URL=${HTP_AI_BASE_URL:-https://htp.sh/ai}
+      - HTP_AI_API_KEY=${HTP_AI_API_KEY:-}
+      - MCP_ROUTER_URL=http://mcp-router:8001
+      - MCP_TOOLS_URL=http://mcp-tools-server:8002
+      - OMNIGENT_BRIDGE_URL=http://omnigent-bridge:8003
+      - OLLAMA_BASE_URL=http://ollama-server:11434
+      - API_GATEWAY_URL=http://api-gateway:8004
+      - HEALWATCH_WEBHOOK_URL=${HEALWATCH_WEBHOOK_URL:-}
+    depends_on:
+      - mcp-router
+      - mcp-tools
+      - ollama
+      - omnigent-bridge
+      - api-gateway
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - mcp-net
+    volumes:
+      - healwatch_config:/app/config
+
+volumes:
+  ollama_data:
+    driver: local
+  healwatch_config:
+    driver: local
+
+networks:
+  mcp-net:
+    driver: bridge

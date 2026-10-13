@@ -1,0 +1,38 @@
+[
+  {
+    "name": "*",
+    "rule": "[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]",
+    "note": "header#1",
+    "level": "high"
+  },
+  {
+    "name": "*",
+    "rule": "(?i)(?:\\.git/(?:config|HEAD|refs|logs|index))",
+    "note": "header#2",
+    "level": "high"
+  },
+  {
+    "name": "*",
+    "rule": "(?i)(?:\\.env(?:\\.[-\\w]+)?$)",
+    "note": "header#3",
+    "level": "high"
+  },
+  {
+    "name": "*",
+    "rule": "(?i)(?:%2e%2e)",
+    "note": "header#4",
+    "level": "high"
+  },
+  {
+    "name": "referer",
+    "rule": "(?i)(?:slowhttptest|http://code.google.com/p/slowhttptest)",
+    "note": "header#5",
+    "level": "high"
+  },
+  {
+    "name": "referrer",
+    "rule": "(?i)(?:slowhttptest|http://code.google.com/p/slowhttptest)",
+    "note": "header#6",
+    "level": "high"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "(?i)TRACE",
+    "note": "method#1",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)TRACK",
+    "note": "method#2",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)CONNECT",
+    "note": "method#3",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)PROPFIND",
+    "note": "method#4",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)PROPPATCH",
+    "note": "method#5",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)MKCOL",
+    "note": "method#6",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)LOCK",
+    "note": "method#7",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)DEBUG",
+    "note": "method#8",
+    "level": "high"
+  }
+]

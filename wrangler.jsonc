@@ -1,0 +1,127 @@
+/**
+ * still-firefly-7b67ebk — Worker + static assets
+ * Live: https://still-firefly-7b67ebk.doxbin.workers.dev
+ * Domain: https://htp.sh (routes must stay in config so deploys don't drop them)
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "still-firefly-7b67ebk",
+  "account_id": "2fc4be7cd38e56dab00d3fd64231e9b6",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Keep worker cold-start small; no node builtins needed in handler
+  "minify": true,
+  "placement": {
+    // NOTE (Smart Placement + assets/rw1 warning): with "smart" mode Cloudflare may
+    // relocate the whole worker to run closer to its data source; the dry-run warns
+    // round-trips can increase when serving assets. Left enabled intentionally — the
+    // edge optimizer/preconnect/security headers still apply per-request. Revisit if
+    // TTFB regresses: set mode to "off" to pin the worker to the visitor's POP.
+    "mode": "smart"
+  },
+  "routes": [
+    { "pattern": "*.htp.sh/*", "zone_name": "htp.sh" },
+    { "pattern": "htp.sh", "zone_name": "htp.sh", "custom_domain": true },
+    { "pattern": "htp.sh/ai/*", "zone_name": "htp.sh" },
+    { "pattern": "htp.sh/ai", "zone_name": "htp.sh" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // none: avoid 307 loops with worker clean-URL rewrites (/money.html ↔ /money)
+    "html_handling": "none",
+    // SPA fallback off — explicit 404 for missing paths
+    "not_found_handling": "none",
+    // Worker first: cache/security headers on every response
+    "run_worker_first": true
+  },
+  // Workers AI binding — powers the /osint visual geolocation tool. Optional:
+  // if the binding is absent the tool degrades to EXIF + manual map placement.
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  // Security layer (src/security.js) — worker-side equivalents of Cloudflare's
+  // "Managed Transforms" security toggles. Each is '1' (on) or unset/''/'0' (off).
+  // Request headers (added to ASSETS sub-requests):
+  //   SITE_SECURITY_REQ_MTLS / LOCATION / REMOVE_VISITOR_IP / TRUE_CLIENT_IP / LEAKED_CHECK
+  // Response headers (applied to every Worker response):
+  //   SITE_SECURITY_RES_STRIP_XPOWEREDBY / SITE_SECURITY_RES_SECURITY_HEADERS
+  // Optional full Content-Security-Policy override (default = htp.sh CSP in src/security.js).
+  "vars": {
+    // Hex_Benchmark (src/e8-metrics.js): E8×π headers always emitted; console perf logs need HEX_BENCH=1 AND LOG_PERF=1.
+    "HEX_BENCH": "1",
+    "LOG_PERF": "0",
+    "SITE_SECURITY_REQ_MTLS": "1",
+    "SITE_SECURITY_REQ_LOCATION": "1",
+    "SITE_SECURITY_REQ_REMOVE_VISITOR_IP": "1",
+    "SITE_SECURITY_REQ_TRUE_CLIENT_IP": "",
+    "SITE_SECURITY_REQ_LEAKED_CHECK": "1",
+    "SITE_SECURITY_RES_STRIP_XPOWEREDBY": "1",
+    "SITE_SECURITY_RES_SECURITY_HEADERS": "1",
+    "SITE_SECURITY_CSP": "",
+    // htp WAF (src/waf.js) — ngx_waf port. Strict block (403; 429 for cc).
+    // SITE_WAF_MONITOR_ONLY="1" air-gaps the module to log + x-htp-waf-monitor
+    // header instead of blocking. ip-white.json / white-url.json can whitelist.
+    "SITE_WAF_ENABLED": "1",
+    "SITE_WAF_BLOCK_STATUS": "403",
+    "SITE_WAF_CC_RATE": "100",
+    "SITE_WAF_CC_BLOCK_MS": "30000",
+    // Gate 13 asset class: cacheable files (css/js/media, incl. Range requests)
+    // run on their own ledger so a page load can never exhaust the API budget.
+    "SITE_WAF_CC_ASSET_RATE": "1200",
+    "SITE_WAF_CC_ASSET_BLOCK_MS": "5000",
+    "SITE_WAF_MONITOR_ONLY": "0",
+    // PerfEdge optimizer (src/optimizer.js): comma-separated external origins to
+    // <link rel=preconnect> + dns-prefetch. Empty = same-origin site only (the
+    // static HTML already preconnects to fonts + sv-* hosts itself).
+    "PRECONNECT_ORIGINS": "",
+    // PageSpeed filter set (src/optimizer.js + src/html-pagespeed.js + src/image-probe.js).
+    // Each is '1' (on) or '0' (off). Defaults are year-one sensible: HTML text
+    // rewrites + image dims + small-asset inlining on; JS deferral off (defer
+    // changes script load order — keep the page's own <script> order intact).
+    "SITE_OPT_REMOVE_COMMENTS": "1",
+    "SITE_OPT_COLLAPSE_WS": "1",
+    "SITE_OPT_REMOVE_QUOTES": "1",
+    "SITE_OPT_ADD_HEAD": "1",
+    "SITE_OPT_INSERT_DIMS": "1",
+    "SITE_OPT_PRIORITIZE_LCP": "1",
+    "SITE_OPT_INLINE_IMAGES": "1",
+    "SITE_OPT_INLINE_IMAGES_CAP": "2048",
+    "SITE_OPT_INLINE_CSS": "1",
+    "SITE_OPT_INLINE_CSS_BYTES": "2048",
+    "SITE_OPT_INLINE_JS": "1",
+    "SITE_OPT_INLINE_JS_BYTES": "4096",
+    "SITE_OPT_DEFER_JS": "0",
+    "SITE_OPT_CSS_MINIFY": "1",
+    // Image metadata stripping (src/media.js) — EXIF/XMP/ICC removed from
+    // JPEG/PNG on full GETs. SITE_OPT_IMAGE_META_CAP bounds file size.
+    "SITE_OPT_IMAGE_META": "1",
+    "SITE_OPT_IMAGE_META_CAP": "1048576",
+    // stream-boost (src/stream-boost.js): inject eager/lazy video+image loader
+    // into HTML responses ('0' disables).
+    "SITE_STREAM_SCRIPT": "1",
+    // HTP OSINT (/osint) — visual AI geolocation tool (src/osint.js).
+    // OSINT_AI_MODEL selects the Workers AI vision model; OSINT_AI_GATEWAY_*
+    // lets you point at any OpenAI-compatible chat.completions endpoint instead
+    // (used only when the AI binding is absent). Leave GATEWAY_* empty to use
+    // the Workers AI binding alone.
+    "OSINT_AI_MODEL": "@cf/qwen/qwen3.8-27b",
+    "OSINT_AI_GATEWAY_URL": "",
+    "OSINT_AI_GATEWAY_TOKEN": "",
+    "OSINT_AI_GATEWAY_MODEL": "",
+    // MCP API Gateway — connects to local MCP stack for AI capabilities
+    // Set to a production MCP API Gateway URL when available.
+    // Empty string disables proxy and returns local fallback with available endpoints.
+    "MCP_API_GATEWAY_URL": "",
+    "HTP_AI_API_KEY": ""
+  },
+  // Migration-compat: retain Htp47Container DO class from the Container deploy.
+  "durable_objects": { "bindings": [ { "name": "HTP47_CONTAINER", "class_name": "Htp47Container" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Htp47Container"] } ]
+}

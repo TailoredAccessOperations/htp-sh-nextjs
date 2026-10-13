@@ -1,0 +1,101 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+dist/
+.DS_Store
+*.log
+.vscode/
+worker-configuration.d.ts
+
+# ── bulk media: ~715 MB, not versioned ────────────────────────────────────
+# Source, tests, data, docs, and the site's HTML/CSS/JS are tracked. These
+# binary asset directories are not — they would dominate repo size and are
+# deploy artifacts, not source.
+public/music/
+public/videos/
+public/imgs/
+public/av/
+public.backup/
+
+# audio / video / raster images, anywhere
+*.mp4
+*.m4v
+*.mp3
+*.webm
+*.ogg
+*.opus
+*.m4a
+*.wav
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ppm
+
+# build + runtime debris
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# accidental `curl` output (raw HTTP headers / saved HTML) and local app state
+*.r
+.freebuff/
+# one-off saved pages from `curl <url>` with no -o; safe to delete from disk
+/github.com
+/sv-matrix.vercel.app
+/www.tiktok.com
+# cache-busted image copies: these filenames contain a literal query string,
+# so the plain *.webp / *.jpg rules above do not match them. `?` is a wildcard
+# in gitignore syntax and must be escaped to match a literal question mark.
+*.webp\?*
+*.jpg\?*
+
+# ── added for `git init` (2026-10-12) ──────────────────────────────────────
+# This directory was previously untracked inside the ~/ dotfiles repo and had
+# no .git of its own, so it had no ignore rules. These are the heavy or purely
+# local paths that would otherwise be committed. Source, tests, config and the
+# site's HTML/CSS/JS are deliberately NOT ignored.
+
+# virtualenvs (~207 MB)
+.venv-test/
+.venv-verify/
+.venv/
+
+# dated pre-change snapshots (1.7 GB of pre-* dirs plus a full tar.gz)
+saved/
+
+# python bytecode
+__pycache__/
+*.pyc
+
+# local scratch / throwaway experiment dirs
+_local_only/
+scratch-test/
+src.backup/
+public.backup/
+.mcp/
+
+# stray captures left at the repo root by curl / ffmpeg runs
+/*.mp4
+/f00.b4r.rr
+/f00.b4r.r
+/OwZrotHHn4I
+/--full-page
+/OwZrotHHn4I.mp4
+
+# one-off saved pages from `curl <url>` with no -o (see also the *.r rule above)
+/sv-agentation.com
+/sv-animations.vercel.app
+/sv-blocks.vercel.app
+/sv-efferd.pages.dev
+/sv-particles.vercel.app
+/sv-table.vercel.app
+/t.me
+/x.com
+/web.archive.org
+/cloudflare.com.html.index.html
+

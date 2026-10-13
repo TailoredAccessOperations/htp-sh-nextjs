@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0-mainnet-wallet",
+  "generated_utc": "2026-08-02T14:43:47Z",
+  "docker_container": "easter47-wallet",
+  "rpc": {
+    "host": "127.0.0.1",
+    "port": 8332,
+    "wallet": "easter47-mainnet",
+    "via": "docker-exec"
+  },
+  "addresses": {
+    "primary": "bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+    "legacy_signmessage": "15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+    "keybase_claimed_genesis": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+  },
+  "overall": {
+    "result": "PASS",
+    "verdict": "PASS_MAINNET_WALLET_READY: Wallet controls a mainnet address (ismine + signmessage). On-chain indexers reachable at current tip; address unfunded (0 txs) \u2014 ready for deposit / confirmed spend as stronger on-chain proof.",
+    "wallet_key_control": "PASS",
+    "on_chain_indexers": "PASS",
+    "address_funded": false,
+    "genesis_keybase_context": "PASS",
+    "components": {
+      "M1_rpc": "PASS",
+      "M2_ismine": "PASS",
+      "M3_esplora": "PASS",
+      "M4_on_chain": "PASS",
+      "M5_signmessage": "PASS",
+      "M6_genesis_context": "PASS"
+    }
+  },
+  "layers": {
+    "M1_mainnet_wallet_rpc": {
+      "result": "PASS",
+      "chain": "main",
+      "blocks": 0,
+      "headers": 0,
+      "bestblockhash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+      "initialblockdownload": true,
+      "walletname": "easter47-mainnet",
+      "private_keys_enabled": true,
+      "balance": 0.0,
+      "txcount": 0,
+      "descriptors": true,
+      "note": "Local mainnet node may be offline (blocks=0). Wallet RPC still proves key material; on-chain state comes from Esplora (M3/M4)."
+    },
+    "M2_wallet_ismine": {
+      "result": "PASS",
+      "address": "bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+      "ismine": true,
+      "iswatchonly": false,
+      "solvable": true,
+      "ischange": false,
+      "hdkeypath": "m/84h/0h/0h/0/0",
+      "desc": "wpkh([cbbe345b/84h/0h/0h/0/0]030527d7ee94e6f3b83e99e436e8d41d23efe00c02932b3a2fdd8dd95dd3751f85)#gs3l57d5",
+      "proves": "Wallet can solve/spend this address (has private key material)"
+    },
+    "M3_esplora_consensus": {
+      "result": "PASS",
+      "indexer_consensus": {
+        "result": "PASS",
+        "mode": "single-indexer",
+        "source": "blockstream",
+        "chain_stats": {
+          "funded_txo_count": 0,
+          "funded_txo_sum": 0,
+          "spent_txo_count": 0,
+          "spent_txo_sum": 0,
+          "tx_count": 0
+        },
+        "note": "Only one Esplora source responded; dual consensus skipped"
+      },
+      "errors": [
+        "mempool_space: <urlopen error _ssl.c:1064: The handshake operation timed out>"
+      ]
+    },
+    "M4_on_chain_address_state": {
+      "result": "PASS",
+      "address": "bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+      "on_chain": {
+        "confirmed_sats": 0,
+        "confirmed_btc": 0.0,
+        "mempool_delta_sats": 0,
+        "total_received_sats": 0,
+        "total_spent_sats": 0,
+        "tx_count": 0,
+        "utxo_count": 0,
+        "utxos": [],
+        "funded": false,
+        "chain_tip_height": 960741,
+        "chain_tip_hash": "000000000000000000016b26bf2ae4bc1e976d23a2a0f2a01e3bfea1418b2c0f",
+        "explorer_urls": {
+          "blockstream": "https://blockstream.info/address/bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+          "mempool": "https://mempool.space/address/bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f"
+        }
+      },
+      "sources": {
+        "blockstream": {
+          "result": "PASS",
+          "api": "https://blockstream.info/api"
+        },
+        "mempool_space": {
+          "result": "FAIL",
+          "api": null
+        }
+      },
+      "explorer_urls": {
+        "blockstream": "https://blockstream.info/address/bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+        "mempool": "https://mempool.space/address/bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f"
+      },
+      "proves": "Public mainnet full-node indexers' view of this address"
+    },
+    "M5_signmessage_key_control": {
+      "result": "PASS",
+      "address": "15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+      "message": "easter47-mainnet-onchain-verify:2026-08-02T14:43:45Z:addr:15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+      "signature": "H0opWqfzI97M8Blr5hp4aEa7HYl4VEVyCBMpeRERuiNud0lYPzVp58joM9CFznSwAttj+rlV8fcSt0wkz2/xHH4=",
+      "verifymessage": true,
+      "proves": "secp256k1 private key control of this mainnet address (message sig; not a chain tx)"
+    },
+    "M6_genesis_keybase_context": {
+      "result": "PASS",
+      "genesis": {
+        "result": "PASS",
+        "block_hash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "coinbase_txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+        "coinbase_value_sats": 5000000000,
+        "p2pkh": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "address_chain_stats": {
+          "funded_txo_count": 77178,
+          "funded_txo_sum": 5732607446,
+          "spent_txo_count": 0,
+          "spent_txo_sum": 0,
+          "tx_count": 64607
+        },
+        "explorer": "https://blockstream.info/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+      },
+      "keybase": {
+        "result": "PASS",
+        "username": "easter47",
+        "claimed_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "sig_id": "fa0d750fa6644335738cde1b61a967099b2bf9b4dc2243578f3746924240466e0f",
+        "note": "Keybase identity binding \u2014 not spend control of Genesis key"
+      },
+      "note": "Context only \u2014 Genesis key is NOT this wallet's key"
+    }
+  },
+  "funding_for_on_chain_spend_proof": {
+    "purpose": "Optional on-chain spend proof: send a small amount TO the primary address, then spend it",
+    "deposit_address": "bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+    "steps": [
+      "1. Send a small mainnet amount to bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+      "2. Wait for confirmation; re-run kb-verify-mainnet-wallet (M4 funded=true)",
+      "3. Optional spend proof: send dust back to any address you control from this wallet",
+      "4. That confirmed spend is irreversible on-chain evidence of key control"
+    ],
+    "signmessage_already_proves_key": true
+  },
+  "baked_wallet_meta": {
+    "wallet_name": "easter47-mainnet",
+    "network": "main",
+    "mode": "private-keys-enabled",
+    "private_keys_enabled": true,
+    "primary_address": "bc1q925c9f08xer3mdyvuxtqcz7mtjgm0ep8zlzd0f",
+    "legacy_address": "15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+    "taproot_address": "bc1pz45hxlg5etw4h3pgpkec50my0zuqmnracqwu8xt6n44xysms8cwqvqg6dk",
+    "change_address": "bc1q3uklvvpd3lmm24c6uk0z3lq5zn9ssvmawvv3ut",
+    "signmessage": {
+      "address": "15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+      "message": "easter47-mainnet-wallet-seed:20260802T143414Z:addr:15tWKRJHfR62tvJ4uaVGasJ2eXffVTn56s",
+      "signature": "IMetZ0HEcnwVo6olPpoSeUtj+8RBnnoCBb7YUkxym+IDA67nP1mUGFsGwbaOPamaYGkD3Og4bSKkbB4B+KVElV4=",
+      "verified": true
+    },
+    "keybase_context": {
+      "username": "easter47",
+      "mainnet_claimed_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "claim_crypto": "PASS",
+      "spend_control_mainnet_genesis": "NOT_PROVEN",
+      "note": "Wallet keys control primary/legacy addresses below, NOT the Genesis coinbase key."
+    },
+    "rpc": {
+      "user": "easter47",
+      "password": "easter47-wallet",
+      "port": 8332
+    },
+    "on_chain_verification": {
+      "method": "Esplora (Blockstream + Mempool.space) + local wallet RPC",
+      "local_node": "mainnet offline (height 0 until IBD \u2014 not required for wallet ops)"
+    }
+  },
+  "caveats": [
+    "Local bitcoind mainnet is intentionally offline (no IBD); chain state from Esplora.",
+    "signmessage proves key control off-chain; a confirmed spend is stronger on-chain evidence.",
+    "Keybase claim of 1A1z\u2026 does not mean this wallet holds the Genesis private key."
+  ]
+}

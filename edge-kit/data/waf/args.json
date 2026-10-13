@@ -1,0 +1,157 @@
+[
+  {
+    "rule": "\\.\\./",
+    "note": "args#1",
+    "level": "high"
+  },
+  {
+    "rule": "\\:\\$",
+    "note": "args#2",
+    "level": "high"
+  },
+  {
+    "rule": "\\$\\{",
+    "note": "args#3",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:select.+(from|limit))",
+    "note": "args#4",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:union(.*?)select))",
+    "note": "args#5",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:having|rongjitest)",
+    "note": "args#6",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:sleep\\((\\s*)(\\d*)(\\s*)\\))",
+    "note": "args#7",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:benchmark\\((.*)\\,(.*)\\))",
+    "note": "args#8",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:base64_decode\\()",
+    "note": "args#9",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:from\\W+information_schema\\W))",
+    "note": "args#10",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:(?:current_)user|database|schema|connection_id)\\s*\\()",
+    "note": "args#11",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:etc\\/\\W*passwd))",
+    "note": "args#12",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:into(\\s+)+(?:dump|out)file\\s*)",
+    "note": "args#13",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:group\\s+by.+\\()",
+    "note": "args#14",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:xwork.MethodAccessor)",
+    "note": "args#15",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:define|eval|file_get_contents|include|require|require_once|shell_exec|phpinfo|system|passthru|preg_\\w+|execute|echo|print|print_r|var_dump|(fp)open|alert|showmodaldialog)\\()",
+    "note": "args#16",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:xwork\\.MethodAccessor)",
+    "note": "args#17",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:gopher|doc|php|glob|file|phar|zlib|ftp|ldap|dict|ogg|data)\\:\\/)",
+    "note": "args#18",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:java\\.lang)",
+    "note": "args#19",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\$_(GET|post|cookie|files|session|env|phplib|GLOBALS|SERVER)\\[)",
+    "note": "args#20",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:\\<(?:iframe|script|body|img|layer|div|meta|style|base|object|input))",
+    "note": "args#21",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:(?:onmouseover|onerror|onload)\\=)",
+    "note": "args#22",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:0x[0-9a-fA-F]{8,})",
+    "note": "args#23",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\b(?:insert|update|delete|drop|alter|truncate|create|replace)\\b\\s+(?:into|table|from|set)\\b",
+    "note": "args#24",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:;\\s*(?:drop|delete|insert|update|alter|create|truncate|select)\\b)",
+    "note": "args#25",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:/\\*|--\\s|waitfor\\s+delay\\b)",
+    "note": "args#26",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\b(?:pg_catalog|sqlite_master|mysql\\.(?:user|db|columns|tables))\\b",
+    "note": "args#27",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:https?://(?:127\\.|10\\.|192\\.168\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.)|169\\.254\\.169\\.254|metadata\\.google\\.internal)",
+    "note": "args#28",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:[`|;&])\\s*(?:id|whoami|uname|cat|wget|curl|nc|ncat|bash|sh|cmd|powershell|type|ls|pwd)\\b",
+    "note": "args#29",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)\\$\\((?:whoami|id|pwd|uname|ifconfig|wget|curl)\\)",
+    "note": "args#30",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:<script|javascript:|vbscript:|data:text/html|document\\.cookie|alert\\s*\\()",
+    "note": "args#31",
+    "level": "high"
+  }
+]

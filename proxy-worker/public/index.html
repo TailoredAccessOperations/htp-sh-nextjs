@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTP Proxy — htp.sh via Cloudflare Worker</title>
+<style>
+  :root {
+    --bg: #050505;
+    --panel: #0d0d0d;
+    --line: #1e1e1e;
+    --fg: #d7d7d7;
+    --dim: #6a6a6a;
+    --acc: #ffd700;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    flex: none;
+  }
+  .brand {
+    color: var(--acc);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .brand small { color: var(--dim); font-weight: 400; }
+  form#nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+  .prefix { color: var(--dim); user-select: none; }
+  #path {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    font: inherit;
+    padding: 6px 8px;
+    border-radius: 3px;
+    outline: none;
+  }
+  #path:focus { border-color: var(--acc); }
+  button, a.btn {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    font: inherit;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  button:hover, a.btn:hover { border-color: var(--acc); color: var(--acc); }
+  iframe#frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: var(--bg);
+  }
+  @media (max-width: 520px) {
+    header { flex-wrap: wrap; }
+    form#nav { order: 3; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">HTP&nbsp;|&nbsp;PROXY <small>htp.sh via worker</small></span>
+  <form id="nav">
+    <span class="prefix">/proxy</span>
+    <input id="path" value="/" spellcheck="false" autocomplete="off" aria-label="Proxied path on htp.sh">
+    <button type="submit">Open</button>
+  </form>
+  <a class="btn" id="open-tab" href="/proxy/" target="_blank" rel="noopener" aria-label="Open proxied page in a new tab">New tab</a>
+</header>
+<iframe id="frame" src="/proxy/" title="htp.sh content served through the Cloudflare Worker proxy"></iframe>
+<script>
+  const frame = document.getElementById("frame");
+  const form = document.getElementById("nav");
+  const path = document.getElementById("path");
+  const openTab = document.getElementById("open-tab");
+
+  function normalize(p) {
+    p = p.trim();
+    if (!p) p = "/";
+    if (!p.startsWith("/")) p = "/" + p;
+    return p;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const p = normalize(path.value);
+    frame.src = "/proxy" + p;
+    openTab.href = "/proxy" + p;
+    path.value = p;
+    history.replaceState(null, "", "#" + encodeURIComponent(p));
+  });
+
+  window.addEventListener("load", () => {
+    if (window.location.hash) {
+      const p = normalize(decodeURIComponent(window.location.hash.slice(1)));
+      frame.src = "/proxy" + p;
+      openTab.href = "/proxy" + p;
+      path.value = p;
+    }
+  });
+</script>
+</body>
+</html>

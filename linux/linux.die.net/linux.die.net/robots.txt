@@ -1,0 +1,49 @@
+# Serve relevant ads on any page:
+
+User-agent: Mediapartners-Google
+User-agent: AdsBot-Google
+Disallow:
+
+# Explicitly opt out of some aggressive crawlers.  Should be covered by
+# deny-all section, but some default to allow if not listed:
+
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Diffbot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+Disallow: /
+
+# Big, public search engines and frontier AI can access most of the site:
+
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: Slurp
+User-agent: Applebot
+User-agent: Baiduspider
+User-agent: YandexBot
+User-agent: Yeti
+User-agent: DuckDuckBot
+User-agent: Kagibot
+User-agent: MojeekBot
+User-agent: Bravebot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+Disallow: /include/
+Disallow: /icons/
+Disallow: /this-is-a-bad-url/
+
+# Everyone else is not welcome to crawl:
+
+User-agent: *
+Disallow: /
+
+# And here's where to find everything:
+
+Sitemap: https://linux.die.net/sitemap.xml

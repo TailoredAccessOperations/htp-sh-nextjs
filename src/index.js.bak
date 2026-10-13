@@ -1,0 +1,258 @@
+/**
+ * still-firefly-7b67ebk — edge worker for static assets (htp.sh / workers.dev)
+ * - Cache-Control by asset class
+ * - Security + performance headers (CSP, HSTS, COOP)
+ * - HEAD support, method guard
+ * - Single-pass header apply on ASSETS responses
+ */
+
+const SECURITY = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  // Allow search indexing of the public landing page (fixes PSI SEO "blocked from indexing")
+  "X-Robots-Tag": "index, follow, max-image-preview:large",
+  // HSTS: PSI flags low max-age; 1y + includeSubDomains (preload only after confirmed HTTPS everywhere)
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+  // Tight CSP; Google Fonts + archive.org video + money.team embed + CF insights
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+    "img-src 'self' data: blob:",
+    "media-src 'self' https://web.archive.org https://*.archive.org",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com",
+    "frame-src 'self' https://money.team https://*.money.team",
+    "upgrade-insecure-requests",
+  ].join("; "),
+};
+
+/** @param {string} pathname */
+function cacheControlFor(pathname) {
+  const p = pathname.toLowerCase();
+  if (p === "/" || p.endsWith(".html") || p.endsWith("/")) {
+    // HTML: short edge cache, always revalidate (content updates often)
+    return "public, max-age=0, s-maxage=60, must-revalidate";
+  }
+
+  // Cryptographic attestation artifacts MUST revalidate — browser "immutable"
+  // caches caused live SHA-256 of 21e8.jpeg to hash stale bytes after redeploy.
+  if (
+    p.startsWith("/imgs/satoshi/") ||
+    p.startsWith("/btc/") ||
+    p.startsWith("/money-team/") ||
+    p === "/bitcoin.pdf" ||
+    p === "/wallet.dat" ||
+    /\/js\/(satoshi-21e8|btc-verify|btc-message)(\.js)?$/.test(p) ||
+    p.startsWith("/js/vendor/noble-secp")
+  ) {
+    return "public, max-age=0, s-maxage=60, must-revalidate";
+  }
+
+  // Images: long TTL (PSI wants efficient cache lifetimes; was 7d)
+  if (/\.(jpe?g|png|gif|webp|avif|ico|svg)$/.test(p)) {
+    return "public, max-age=31536000, s-maxage=31536000, immutable";
+  }
+  if (/\.(mp3|ogg|wav|m4a|mp4|webm)$/.test(p)) {
+    return "public, max-age=31536000, s-maxage=31536000, immutable";
+  }
+  if (/\.(pdf|dat|woff2?|ttf|otf|eot)$/.test(p)) {
+    return "public, max-age=2592000, s-maxage=31536000, immutable";
+  }
+  if (/\.(js|css|map)$/.test(p)) {
+    return "public, max-age=3600, s-maxage=86400, must-revalidate";
+  }
+  if (p.endsWith("robots.txt") || p.endsWith("favicon.ico")) {
+    return "public, max-age=86400, s-maxage=604800";
+  }
+  return "public, max-age=300, s-maxage=3600";
+}
+
+/** @param {string} pathname */
+function contentTypeHint(pathname) {
+  const p = pathname.toLowerCase();
+  if (p.endsWith(".html") || p === "/" || p.endsWith("/")) return "text/html; charset=utf-8";
+  if (p.endsWith(".json")) return "application/json; charset=utf-8";
+  if (p.endsWith(".txt") || p.endsWith("robots.txt")) return "text/plain; charset=utf-8";
+  if (p.endsWith(".css")) return "text/css; charset=utf-8";
+  if (p.endsWith(".js") || p.endsWith(".mjs")) return "text/javascript; charset=utf-8";
+  if (p.endsWith(".svg")) return "image/svg+xml";
+  if (p.endsWith(".ico")) return "image/x-icon";
+  if (p.endsWith(".jpg") || p.endsWith(".jpeg")) return "image/jpeg";
+  if (p.endsWith(".png")) return "image/png";
+  if (p.endsWith(".webp")) return "image/webp";
+  if (p.endsWith(".avif")) return "image/avif";
+  if (p.endsWith(".mp3")) return "audio/mpeg";
+  if (p.endsWith(".pdf")) return "application/pdf";
+  // bitcoin.dat is the whitepaper bytes (PDF payload, historic .dat name)
+  if (p.endsWith("bitcoin.dat") || p.endsWith(".dat")) return "application/octet-stream";
+  return null;
+}
+
+/**
+ * @param {Response} res
+ * @param {string} pathname
+ * @param {number} t0
+ */
+function withHeaders(res, pathname, t0) {
+  const headers = new Headers(res.headers);
+
+  for (const [k, v] of Object.entries(SECURITY)) {
+    headers.set(k, v);
+  }
+
+  headers.set("Cache-Control", cacheControlFor(pathname));
+  headers.set("Server-Timing", `worker;dur=${(performance.now() - t0).toFixed(1)}`);
+
+  // Prefer explicit types with charset for text documents
+  const hint = contentTypeHint(pathname);
+  const existing = headers.get("Content-Type") || "";
+  if (hint && (!existing || hint.includes("charset"))) {
+    headers.set("Content-Type", hint);
+  } else if (existing.startsWith("text/html") && !existing.includes("charset")) {
+    headers.set("Content-Type", "text/html; charset=utf-8");
+  }
+
+  // HTML should not be long-cached by shared caches incorrectly
+  if (pathname === "/" || pathname.endsWith(".html") || pathname.endsWith("/")) {
+    headers.set("Vary", "Accept-Encoding");
+  }
+
+  // Immutable static: encourage CDN hit
+  if (/\.(jpe?g|png|gif|webp|avif|ico|mp3|pdf)$/i.test(pathname)) {
+    headers.set("CDN-Cache-Control", cacheControlFor(pathname));
+  }
+
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
+/** Minimal plain 404 when asset missing */
+function notFound(t0) {
+  const body = "Not Found\n";
+  return new Response(body, {
+    status: 404,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=60",
+      "X-Content-Type-Options": "nosniff",
+      "Server-Timing": `worker;dur=${(performance.now() - t0).toFixed(1)}`,
+    },
+  });
+}
+
+export default {
+  /**
+   * @param {Request} request
+   * @param {{ ASSETS: Fetcher }} env
+   * @param {ExecutionContext} ctx
+   */
+  async fetch(request, env, ctx) {
+    const t0 = performance.now();
+    const url = new URL(request.url);
+    const method = request.method.toUpperCase();
+
+    // Only safe methods for static site
+    if (method !== "GET" && method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: {
+          Allow: "GET, HEAD",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
+    // Normalize: drop trailing junk path segments that aren't real assets
+    let pathname = url.pathname;
+    if (pathname === "") pathname = "/";
+
+    // Clean HTML routes (html_handling is "none" to avoid Assets 307 loops)
+    // /money and /money/ both serve money.html; / serves index.html
+    const CLEAN = {
+      "/": "/index.html",
+      "/money": "/money.html",
+      "/money/": "/money.html",
+    };
+    if (CLEAN[pathname]) {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = CLEAN[pathname];
+      request = new Request(assetUrl.toString(), request);
+      pathname = CLEAN[pathname];
+    }
+
+    // Block accidental deploy junk if present
+    const base = pathname.split("/").pop() || "";
+    if (
+      base === ".DS_Store" ||
+      base.startsWith("._") ||
+      base === "backup.html" ||
+      base.includes(" 2.") ||
+      base.startsWith("_")
+    ) {
+      return notFound(t0);
+    }
+
+    // Never serve BTC package internals (even if present under public/btc)
+    if (
+      pathname.startsWith("/btc/.venv") ||
+      pathname.startsWith("/btc/gnupg") ||
+      pathname.startsWith("/btc/docker-wallet") ||
+      pathname.startsWith("/btc/bin") ||
+      pathname.startsWith("/btc/cache") ||
+      pathname.startsWith("/btc/full-verify") ||
+      pathname.includes("/__pycache__/")
+    ) {
+      return notFound(t0);
+    }
+
+    /** @type {Response} */
+    let res;
+    try {
+      res = await env.ASSETS.fetch(request);
+    } catch {
+      return new Response("Bad Gateway", {
+        status: 502,
+        headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+      });
+    }
+
+    // Assets binding may return 404 HTML; keep status, add headers
+    if (res.status === 404) {
+      // Prefer plain 404 for non-document requests
+      const accept = request.headers.get("Accept") || "";
+      if (!accept.includes("text/html") && pathname !== "/") {
+        return notFound(t0);
+      }
+    }
+
+    // Do not long-cache error responses (PSI saw intermittent 503s on assets)
+    if (res.status >= 400) {
+      const headers = new Headers(res.headers);
+      headers.set("Cache-Control", "no-store");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Server-Timing", `worker;dur=${(performance.now() - t0).toFixed(1)}`);
+      const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      if (method === "HEAD") return new Response(null, { status: out.status, headers: out.headers });
+      return out;
+    }
+
+    // HEAD: ASSETS usually handles; ensure no accidental double body issues
+    const out = withHeaders(res, pathname, t0);
+    if (method === "HEAD") {
+      return new Response(null, { status: out.status, headers: out.headers });
+    }
+    return out;
+  },
+};

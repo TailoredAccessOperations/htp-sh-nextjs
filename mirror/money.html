@@ -1,0 +1,3515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTP · Cryptographic Attestation &amp; Bitcoin Verification · money</title>
+  <meta name="description" content="Public cryptographic attestation board for digital asset 21e8.jpeg: live SHA-256 re-hashing, money.team coin.svg witness, Bitcoin genesis address Base58Check validation, Keybase easter47 cryptocurrency claim verification, and hash-linked commitment chain — recomputed client-side on every page load.">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="canonical" href="money.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="imgs/user.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"></noscript>
+  <link rel="preload" href="imgs/satoshi/21e8.jpeg" as="image">
+  <link rel="stylesheet" href="css/htp-base.css">
+  <link rel="stylesheet" href="css/htp-hero.css">
+  <link rel="stylesheet" href="css/htp-panels.css">
+  <link rel="stylesheet" href="css/htp-content.css">
+  <link rel="stylesheet" href="css/htp-outro.css">
+  <link rel="stylesheet" href="css/htp-terminal.css">
+  <link rel="stylesheet" href="css/htp-layout.css">
+  <link rel="stylesheet" href="css/money.css">
+  <style id="htp-money-theme">
+/* ===== htp-base.css ===== */
+/* HTP · base — variables, reset, atmosphere, layout shell, ticker, links */
+/* ═══════════════════════════════════════════════════════════
+   HTP · 1.3.3.7 — Midnight Terminal theme
+   Readable hacker aesthetic: calm contrast, clear hierarchy
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg0: #070b09;
+  --bg1: #0c1410;
+  --bg2: #101a14;
+  --panel: rgba(10, 18, 14, 0.92);
+  --card: rgba(14, 24, 18, 0.88);
+  --line: rgba(62, 214, 120, 0.18);
+  --line-strong: rgba(62, 214, 120, 0.35);
+  --line-warn: rgba(255, 90, 110, 0.35);
+  --green: #3ed678;
+  --green-bright: #6aff9f;
+  --green-dim: #1f8a4c;
+  --mint: #a8e6c3;
+  --text: #c8e6d4;
+  --muted: #7a9a88;
+  --cyan: #5ce1e6;
+  --amber: #e8c547;
+  --red: #ff5a6e;
+  --red-soft: rgba(255, 90, 110, 0.12);
+  --glow: 0 0 24px rgba(62, 214, 120, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max: 920px;
+  /* UI mono: Plex. ASCII art: Courier New first (true equal width for █▓▒░▀▄) */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-ascii: "Courier New", Courier, "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(62, 214, 120, 0.07), transparent 55%),
+    radial-gradient(600px 400px at 100% 20%, rgba(92, 225, 230, 0.04), transparent 50%),
+    linear-gradient(180deg, var(--bg0), var(--bg1) 40%, var(--bg0));
+  overflow-x: hidden;
+}
+
+/* Atmosphere — quiet, not noisy */
+/* Matrix above page content (incl. images); screen blend drops black trails so green rain sits on top */
+canvas#matrix {
+  position: fixed; inset: 0; z-index: 5;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+video#bgvideo {
+  position: fixed; top: 50%; left: 50%;
+  min-width: 100%; min-height: 100%;
+  transform: translate(-50%, -50%);
+  z-index: -1; opacity: 0.08;
+  filter: blur(3px) brightness(0.5) saturate(0.8);
+  pointer-events: none;
+}
+#crt, #scanlines {
+  position: fixed; inset: 0; pointer-events: none; z-index: 40;
+}
+#crt {
+  opacity: 0.2;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.35);
+}
+#scanlines {
+  opacity: 0.12;
+  height: 200%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  animation: scan 14s linear infinite;
+}
+@keyframes scan { to { transform: translateY(-50%); } }
+
+/* Layout shell */
+.site {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, var(--max));
+  max-width: 100%;
+  min-width: 0; /* flex/grid: allow children to shrink so ASCII can scroll */
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* lulz accent vars */
+:root {
+  --lulz-green: #00ff41;
+  --lulz-red: #ff0033;
+  --lulz-pink: #ff4da6;
+  --lulz-paste: #0b0f0b;
+  --lulz-warn: #ffcc00;
+}
+
+/* ===== htp-hero.css ===== */
+/* HTP · hero — glitch title, reader lead, noscript */
+/* ── Hero ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+  padding: 1.5rem 0 0.5rem;
+}
+.glitch {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f2fff6;
+  line-height: 1;
+  /* Static glow only — animated text-shadow is non-composited (PSI) */
+  text-shadow:
+    0 0 40px rgba(62, 214, 120, 0.25),
+    2px 0 0 rgba(255, 90, 110, 0.35),
+    -2px 0 0 rgba(92, 225, 230, 0.35);
+  will-change: transform;
+  animation: glitch 4s infinite;
+}
+/* Compositor-friendly: transform + opacity only */
+@keyframes glitch {
+  0%, 92%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  93% { transform: translate3d(1px, 0, 0); opacity: 0.92; }
+  95% { transform: translate3d(-1px, 0, 0); opacity: 0.95; }
+}
+
+.reader-lead {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--mint);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
+  text-align: left;
+}
+.reader-lead strong {
+  color: var(--green-bright);
+  font-weight: 600;
+}
+.reader-lead kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.08);
+  color: var(--amber);
+}
+
+/* No-JS degraded shell notice */
+.noscript-panel {
+  width: 100%;
+  max-width: var(--max);
+  margin: 1.25rem auto 0.5rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #8fdf9f;
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.95), rgba(6, 4, 6, 0.96));
+  border: 1px solid rgba(0, 255, 65, 0.28);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 24px rgba(0, 255, 65, 0.06),
+    inset 0 0 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.noscript-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+  background: linear-gradient(90deg, rgba(20, 0, 6, 0.7), rgba(0, 24, 10, 0.85));
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.noscript-panel__bar .tag {
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.noscript-panel__bar .ok {
+  color: var(--green-bright);
+  margin-left: auto;
+  letter-spacing: 0.06em;
+}
+.noscript-panel__body {
+  padding: 0.9rem 1rem 1.05rem;
+}
+.noscript-panel h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lulz-red, #ff0033);
+  text-shadow: 0 0 10px rgba(255, 0, 51, 0.35);
+}
+.noscript-panel p {
+  margin: 0 0 0.75rem;
+  color: var(--mint);
+}
+.noscript-panel p:last-child { margin-bottom: 0; }
+.noscript-panel .lede {
+  color: #a8e6c3;
+  border-left: 2px solid rgba(0, 255, 65, 0.35);
+  padding-left: 0.7rem;
+}
+.noscript-panel .cmd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.noscript-panel .cmd-grid li {
+  margin: 0;
+  padding: 0;
+}
+.noscript-panel .cmd-grid code,
+.noscript-panel kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid rgba(62, 214, 120, 0.28);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--amber);
+  letter-spacing: 0.02em;
+}
+.noscript-panel .links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+.noscript-panel .links-row a {
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.28);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(6, 20, 22, 0.55);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.noscript-panel .links-row a:hover,
+.noscript-panel .links-row a:focus-visible {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+  outline: none;
+}
+.noscript-panel .foot {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.noscript-panel .foot .hot { color: var(--lulz-red, #ff0033); }
+
+.ticker {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--line-warn);
+  background: linear-gradient(90deg, rgba(20, 4, 8, 0.9), rgba(8, 16, 12, 0.95), rgba(20, 4, 8, 0.9));
+  box-shadow: inset 0 0 20px rgba(255, 90, 110, 0.06);
+  position: relative;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 36s linear infinite;
+  will-change: transform;
+}
+.ticker-text {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 20, 22, 0.6);
+  transition: border-color 0.2s var(--ease), background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.links a:hover,
+.links a:focus-visible {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+  transform: translateY(-1px);
+  outline: none;
+}
+.links svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ===== htp-panels.css ===== */
+/* HTP · panels — cards, ASCII, carousel, full-bleed blocks, legal */
+/* ── Panels / cards ── */
+.panel,
+.term-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0; /* critical: prevent wide ASCII from expanding the page (body clips overflow-x) */
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--glow), 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+.panel {
+  padding: 1.35rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-x: hidden; /* contain wide art; scroll lives on .ascii-frame / pre */
+}
+
+/* ASCII / ANSI — monospaced grid, scroll, no clipping */
+.ascii-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.35);
+  overflow: visible;
+}
+.ascii-details > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ascii-details > summary::-webkit-details-marker { display: none; }
+.ascii-details > summary::before {
+  content: "▸";
+  color: var(--green);
+  transition: transform 0.2s var(--ease);
+}
+.ascii-details[open] > summary::before { transform: rotate(90deg); }
+.ascii-details > summary:hover { background: rgba(62, 214, 120, 0.05); }
+
+.ascii-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #050807;
+  padding: 0.65rem 0.35rem 0.85rem;
+  /* auto — never hidden: wide art must scroll, not clip */
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-frame::-webkit-scrollbar { height: 8px; }
+.ascii-frame::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.35);
+  border-radius: 4px;
+}
+
+/* Shared mono metrics for every art block */
+.panel .ascii,
+.ascii,
+.ascii-red,
+.ascii-scroll,
+pre.ascii,
+pre.ascii-scroll {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  white-space: pre;
+  overflow: visible;
+  line-height: 1.05;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-align: left;
+  text-indent: 0;
+  text-transform: none;
+  font-family: var(--font-ascii);
+  font-style: normal;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "kern" 0;
+  font-kerning: none;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  tab-size: 8;
+  -moz-tab-size: 8;
+  unicode-bidi: plaintext;
+  direction: ltr;
+  /* Integer-friendly size: fractional px breaks column alignment */
+  font-size: 10px;
+}
+@media (min-width: 480px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 11px;
+  }
+}
+@media (min-width: 720px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 12px;
+  }
+}
+@media (min-width: 960px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 13px;
+  }
+}
+
+.panel .ascii,
+pre.ascii {
+  max-height: min(52vh, 480px);
+  overflow-x: visible;
+  overflow-y: auto;
+  color: var(--amber);
+  opacity: 0.95;
+  background: transparent;
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-red {
+  padding: 0.75rem;
+  color: var(--red);
+  text-align: left;
+  border: 1px solid var(--line-warn);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+.ascii-scroll,
+pre.ascii-scroll {
+  max-height: min(48vh, 420px);
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  color: var(--green);
+  background: #050807;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-scroll::-webkit-scrollbar,
+pre.ascii-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+.ascii-scroll::-webkit-scrollbar-thumb,
+pre.ascii-scroll::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.35);
+  border-radius: 4px;
+}
+
+.sig-link {
+  display: block;
+  text-align: center;
+  color: var(--cyan);
+  font-size: 0.82rem;
+  word-break: break-all;
+  text-decoration: none;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(92, 225, 230, 0.3);
+  background: rgba(8, 24, 28, 0.5);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.sig-link:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(40, 36, 8, 0.35);
+}
+.sep-0x539 {
+  display: block;
+  text-align: center;
+  color: var(--amber);
+  font-family: var(--font-ascii);
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.85;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.2;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Carousel */
+.imgbox {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(62, 214, 120, 0.08);
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+.imgbox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+/* Each slide is a <picture>; stack them to fill the 16:9 frame */
+.imgbox picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+.imgbox picture.active {
+  opacity: 1;
+  z-index: 1;
+  animation: image-glitch 5s infinite;
+  pointer-events: auto;
+}
+.imgbox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Compositor-friendly glitch: no clip-path (PSI non-composited animation) */
+@keyframes image-glitch {
+  0%, 88%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  90% { transform: translate3d(-2px, 1px, 0) scale(1.01); opacity: 0.88; }
+  93% { transform: translate3d(2px, -1px, 0) scale(1.02); opacity: 0.82; }
+  96% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+/* Body copy */
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 40rem;
+  min-width: 0;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.1vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--text);
+}
+/* Full-bleed terminal blocks — use panel width, not 40rem prose column */
+.panel-body > .lore-drop,
+.panel-body > .lulz-paste,
+.panel-body > .dialog-block,
+.panel-body > .broadcast {
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
+}
+/* Keep section titles for full-bleed blocks left-aligned at panel edge */
+.panel-body > .section-title {
+  align-self: stretch;
+  text-align: left;
+  width: 100%;
+}
+@media (min-width: 720px) {
+  .panel-body:has(> .lore-drop),
+  .panel-body:has(> .lulz-paste),
+  .panel-body:has(> .broadcast) {
+    max-width: min(100%, 52rem);
+  }
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  margin: 0 0 0.35rem;
+}
+
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: center;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(40, 8, 12, 0.55), rgba(8, 16, 12, 0.5));
+  border: 1px solid var(--line-warn);
+}
+.alerts p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Status marquee — full text, roomy */
+.subtext-box {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 4.5em !important;
+  max-height: none !important;
+  padding: 1.2rem 1.35rem !important;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(135deg, rgba(8, 28, 18, 0.95), rgba(8, 18, 24, 0.92));
+  border: 1px solid rgba(92, 225, 230, 0.28);
+  box-shadow: inset 0 0 40px rgba(62, 214, 120, 0.04);
+  overflow: visible !important;
+  content-visibility: visible !important;
+  contain: none !important;
+}
+#subtext {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem) !important;
+  font-weight: 500;
+  line-height: 1.75 !important;
+  letter-spacing: 0.03em;
+  color: var(--green-bright) !important;
+  text-shadow: 0 0 20px rgba(62, 214, 120, 0.2);
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  transition: opacity 0.45s var(--ease);
+}
+#subtext.is-fading { opacity: 0; }
+
+/* Dropdowns — overflow visible so nested ANSI pre can scroll horizontally */
+.legal-drop,
+.lore-drop {
+  border-radius: var(--radius-sm);
+  overflow: visible;
+  background: var(--card);
+}
+.legal-drop {
+  border: 1px solid var(--line-warn);
+  box-shadow:
+    0 0 0 1px rgba(255, 90, 110, 0.12),
+    inset 0 0 48px rgba(255, 90, 110, 0.04),
+    0 12px 40px rgba(0, 0, 0, 0.35);
+  background:
+    linear-gradient(180deg, rgba(40, 8, 12, 0.55), rgba(8, 12, 10, 0.92));
+}
+.lore-drop {
+  border: 1px solid var(--line);
+}
+.legal-drop > summary,
+.lore-drop > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: background 0.2s;
+}
+.legal-drop > summary { color: var(--red); }
+.lore-drop > summary { color: var(--cyan); }
+.legal-drop > summary::-webkit-details-marker,
+.lore-drop > summary::-webkit-details-marker { display: none; }
+.legal-drop > summary::before,
+.lore-drop > summary::before {
+  content: "▸";
+  color: var(--amber);
+  transition: transform 0.2s var(--ease);
+}
+.legal-drop[open] > summary::before,
+.lore-drop[open] > summary::before { transform: rotate(90deg); }
+.legal-drop > summary:hover,
+.lore-drop > summary:hover,
+.legal-drop > summary:focus-visible,
+.lore-drop > summary:focus-visible {
+  background: rgba(255, 255, 255, 0.03);
+  outline: none;
+}
+
+.legal,
+.lore-body {
+  padding: 0.25rem 1.2rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--mint);
+  /* wide ANSI blocks keep their own horizontal scrollport */
+  overflow-x: auto;
+  max-width: 100%;
+}
+.lore-body > pre.ascii-scroll,
+.lore-body > .ascii-scroll {
+  margin-left: -0.35rem;
+  margin-right: -0.35rem;
+}
+.legal p,
+.lore-body p {
+  margin: 0 0 0.9rem;
+}
+.legal p:last-child,
+.lore-body p:last-child { margin-bottom: 0; }
+.legal .lede {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--red);
+  margin: 0.85rem 0 1.15rem;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-warn);
+  background: rgba(255, 90, 110, 0.08);
+  box-shadow: inset 0 0 24px rgba(255, 90, 110, 0.06);
+  text-align: center;
+}
+.legal .warn-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 1.15rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(232, 197, 71, 0.25);
+}
+.legal strong { color: var(--red); font-weight: 700; }
+.legal ul,
+.lore-body .choices,
+.closing .choices {
+  margin: 0.35rem 0 0.95rem 1.2rem;
+  padding: 0;
+}
+.legal li,
+.choices li {
+  margin: 0.4rem 0;
+  padding-left: 0.2rem;
+}
+.legal li { color: var(--text); }
+.warning-drop > summary {
+  color: var(--red);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+.choices {
+  list-style: decimal;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+/* ===== htp-outro.css ===== */
+/* HTP · outro — session closeout */
+/* ── Closing outro · session seal (matches broadcast / paste aesthetic) ── */
+.closing.outro {
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  color: var(--mint);
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.92), rgba(6, 10, 8, 0.94));
+  border: 1px solid rgba(0, 255, 65, 0.22);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  box-shadow:
+    inset 0 0 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 255, 65, 0.05);
+}
+.closing.outro .outro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.14);
+  background: linear-gradient(90deg, rgba(20, 0, 6, 0.65), rgba(0, 22, 10, 0.85));
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.closing.outro .outro-bar .tag {
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.closing.outro .outro-bar .dim {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 0.72rem;
+}
+.closing.outro .outro-bar .ok {
+  color: var(--green-bright);
+  margin-left: auto;
+  font-weight: 600;
+}
+.closing.outro .outro-body {
+  padding: 1.05rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.closing.outro .tagline {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 2.2vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  color: var(--green);
+  text-align: center;
+}
+.closing.outro .tagline .hl {
+  color: var(--green-bright);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+.closing.outro .tagline .hex {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.closing.outro .tagline .dim {
+  color: var(--muted);
+  font-weight: 500;
+}
+.closing.outro .outro-banner {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-shadow: 0 0 12px rgba(255, 90, 110, 0.25);
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid rgba(255, 90, 110, 0.18);
+  border-bottom: 1px solid rgba(255, 90, 110, 0.18);
+  background: rgba(255, 90, 110, 0.04);
+}
+.closing.outro .outro-hdr {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-align: center;
+}
+.closing.outro .choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.closing.outro .choices li {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--mint);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(62, 214, 120, 0.14);
+  border-left: 2px solid var(--green-dim);
+  border-radius: 4px;
+}
+.closing.outro .choices li .k {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.closing.outro .choices li .arrow {
+  color: var(--muted);
+  margin: 0 0.35em;
+}
+.closing.outro .choices li .out {
+  color: var(--text);
+}
+.closing.outro .choices li.hot-path {
+  border-left-color: var(--lulz-red, #ff0033);
+  background: rgba(20, 0, 6, 0.35);
+}
+.closing.outro .choices li.hot-path .out {
+  color: var(--red);
+}
+.closing.outro .meta-links {
+  margin: 0.25rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+}
+.closing.outro .term-hint {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.closing.outro .term-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 600;
+  padding: 0.12em 0.45em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.1);
+  color: var(--amber);
+}
+.panel-body > .section-title {
+  margin-top: 0.15rem;
+}
+.panel-body > .lore-drop,
+.panel-body > .broadcast,
+.panel-body > .closing,
+.panel-body > .dialog-block,
+.panel-body > .lulz-paste,
+.panel-body > .ghosts-section,
+
+.meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+}
+.meta-links a {
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.25);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: rgba(6, 20, 22, 0.5);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.meta-links a:hover {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+}
+
+/* ===== htp-terminal.css ===== */
+/* HTP · terminal shell */
+/* Terminal shell */
+.term-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+  max-height: min(46vh, 400px);
+  overflow: hidden;
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(62, 214, 120, 0.08), 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.term-bar {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(90deg, rgba(8, 28, 16, 0.98), rgba(8, 18, 16, 0.98));
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.term-bar::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+.term-bar span { color: var(--amber); }
+#terminal {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  overflow-x: auto;
+  line-height: 1.45;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  user-select: text;
+  color: var(--green);
+  font-family: var(--font-ascii);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  letter-spacing: 0;
+  cursor: text;
+  background: #050a07;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#terminal:focus {
+  outline: 1px solid rgba(62, 214, 120, 0.3);
+  outline-offset: -1px;
+}
+#terminal::-webkit-scrollbar { width: 8px; }
+#terminal::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.3);
+  border-radius: 4px;
+}
+
+.term-static {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  color: var(--green);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  background: #050a07;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ascii);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  overflow-x: auto;
+}
+.js .term-static { display: none; }
+.no-js #terminal { display: none; }
+.no-js .term-static { display: block; }
+
+.blink { animation: softpulse 2.8s ease-in-out infinite; }
+.cursor {
+  display: inline-block;
+  width: 0.55ch;
+  background: var(--green-bright);
+  color: #000;
+  animation: softpulse 1s steps(1) infinite;
+  vertical-align: baseline;
+}
+
+.red { color: #ff7a8a !important; }
+.cyan { color: var(--cyan) !important; }
+.yellow { color: var(--amber) !important; }
+.purple { color: #d4a0ff !important; }
+.gray { color: #8fa89a !important; }
+.green { color: var(--green) !important; }
+
+#cmd {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+footer.site-foot {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0 0.5rem;
+  opacity: 0.65;
+}
+footer.site-foot a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+footer.site-foot a:hover,
+footer.site-foot a:focus-visible {
+  color: var(--green-bright);
+  border-bottom-color: var(--green-dim);
+  outline: none;
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== htp-layout.css ===== */
+/* HTP · bottom stack, performance, reduced-motion, legal drop */
+/* Bottom stack outside panel: full site width */
+main.site > .term-wrap,
+main.site > .legal-drop,
+main.site > .noscript-panel,
+main.site > footer.site-foot {
+  width: 100%;
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+}
+main.site > .legal-drop {
+  margin-top: 0.75rem;
+}
+main.site > footer.site-foot {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Performance — no layout contain on .panel (clips overflow / breaks ASCII scroll) */
+.term-wrap, .hero { contain: layout style; }
+.imgbox { contain: paint; }
+#matrix { contain: strict; transform: translateZ(0); }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .site { width: min(100% - 1.25rem, var(--max)); gap: 1.15rem; padding-top: 1.25rem; }
+  .panel { padding: 1.1rem; gap: 1rem; }
+  .panel-body { max-width: none; }
+  .ticker { height: 36px; }
+  .ticker-text { font-size: 0.7rem; }
+  .links a { font-size: 0.82rem; padding: 0.5rem 0.85rem; }
+  .panel .ascii, pre.ascii {
+    max-height: min(40vh, 320px);
+    font-size: 9px;
+  }
+  .ascii-scroll, pre.ascii-scroll { font-size: 9px; max-height: min(45vh, 360px); }
+  .broadcast { font-size: 11px; }
+  .term-wrap { max-height: min(52vh, 360px); min-height: 14rem; }
+  #terminal, .term-static { font-size: 12px; }
+  #crt { opacity: 0.12; }
+  #scanlines { opacity: 0.08; animation-duration: 20s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch, .ticker-track, .ticker-text, .imgbox picture.active, #scanlines, .blink, .cursor, .dialog.blink {
+    animation: none !important;
+  }
+  .ticker-track { transform: none; }
+  #subtext { transition: none; }
+  .legal-drop > summary::before,
+  .lore-drop > summary::before,
+  .ascii-details > summary::before { transition: none; }
+}
+
+/* Print / reader friendliness */
+@media print {
+  canvas, video, #crt, #scanlines { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel, .term-wrap, .reader-lead { box-shadow: none; border-color: #ccc; }
+}
+
+/* Status line flash */
+.subtext-box{
+  min-height:5.5em!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#subtext{
+  font-size:clamp(1.05rem,2.8vw,1.35rem)!important;
+  font-weight:600!important;
+  letter-spacing:.06em!important;
+  text-transform:none;
+}
+#subtext.is-fading{opacity:0;transform:translateY(4px)}
+#subtext{transition:opacity .4s ease,transform .4s ease}
+/* Legal at bottom as warning */
+.warning-drop{
+  border:1px solid var(--line-warn)!important;
+  background:linear-gradient(180deg,rgba(36,8,12,.75),rgba(10,14,12,.9))!important;
+  margin-top:.25rem;
+}
+.warning-drop>summary{
+  color:var(--red)!important;
+  letter-spacing:.12em!important;
+}
+.warning-drop>summary::before{content:"⚠ ";color:var(--amber)}
+.warning-drop[open]>summary::before{content:"⚠ ";transform:none}
+
+/* ===== money.css ===== */
+/**
+ * HTP · MONEY page
+ * Extends Midnight Terminal theme (htp-*.css) — do not re-declare body/background.
+ */
+
+/* ── Hero extras ── */
+.money-page .money-crumb {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.money-page .money-crumb a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+.money-page .money-crumb a:hover { color: var(--green-bright); }
+.money-page .money-crumb .here { color: var(--green-bright); }
+.money-page .money-crumb .dim { color: var(--muted); opacity: 0.7; }
+
+.money-page .money-banner {
+  width: min(420px, 88vw);
+  max-height: 88px;
+  object-fit: contain;
+  margin: 0.15rem 0 0.25rem;
+  filter: drop-shadow(0 0 18px rgba(62, 214, 120, 0.28));
+}
+
+.money-page .hero {
+  gap: 1rem;
+}
+
+/* Panel body: full readable width for verification tables */
+.money-page .panel-body.money-body {
+  max-width: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.money-page .money-lead {
+  max-width: none;
+  margin: 0 0 0.85rem;
+}
+
+.money-page .money-lead kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.08);
+  color: var(--amber);
+}
+
+/* ── Status / KPI strip ── */
+.money-status-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+  padding: 0.85rem 1rem;
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.92), rgba(6, 10, 8, 0.94));
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.money-status-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1rem;
+}
+
+.money-status-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.money-status-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+}
+.money-status-value[data-state="ok"] {
+  color: var(--green-bright);
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.25);
+}
+.money-status-value[data-state="fail"] { color: var(--red); }
+.money-status-value[data-state="scan"] { color: var(--amber); }
+
+.money-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+
+.money-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+}
+.money-kpi .v {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-bright);
+  letter-spacing: 0.04em;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.money-kpi .k {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.money-kpi[data-tone="cyan"] .v { color: var(--cyan); }
+.money-kpi[data-tone="yellow"] .v { color: var(--amber); }
+.money-kpi[data-tone="red"] .v { color: var(--red); }
+
+/* ── Identity ── */
+.money-identity {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin: 0.25rem 0 1.15rem;
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--glow);
+}
+
+.money-identity-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 0 20px rgba(92, 225, 230, 0.12);
+}
+
+.money-identity-copy { min-width: 0; }
+
+.money-addr {
+  display: block;
+  margin: 0.2rem 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 600;
+  color: var(--amber);
+  text-decoration: none;
+  word-break: break-all;
+  line-height: 1.45;
+}
+.money-addr:hover { color: var(--green-bright); }
+
+.money-identity-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ── Verification stack ── */
+.btc-verify {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0 0 0.5rem;
+}
+
+.btc-card {
+  margin: 0 0 0.85rem;
+  padding: 0.9rem 1rem 1rem;
+  background:
+    linear-gradient(180deg, rgba(0, 14, 8, 0.75), rgba(4, 10, 8, 0.88));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.28);
+}
+
+.btc-card > .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pills */
+.btc-pill {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  line-height: 1.3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.btc-pill[data-tone="ok"] {
+  color: var(--green-bright);
+  background: rgba(62, 214, 120, 0.08);
+}
+.btc-pill[data-tone="err"] {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.btc-pill[data-tone="warn"] {
+  color: var(--amber);
+  background: rgba(232, 197, 71, 0.08);
+}
+.btc-pill[data-tone="dim"] {
+  color: var(--muted);
+  border-color: rgba(122, 154, 136, 0.35);
+}
+
+/* Methods */
+.btc-methods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.btc-method {
+  display: grid;
+  grid-template-columns: 2.6rem auto 1fr;
+  gap: 0.3rem 0.55rem;
+  align-items: baseline;
+  padding: 0.55rem 0.7rem;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(62, 214, 120, 0.12);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.btc-method.dim-row { color: var(--muted); grid-template-columns: 1fr; }
+.btc-method[data-tone="err"] { border-color: rgba(255, 90, 110, 0.32); }
+.btc-method[data-tone="warn"] { border-color: rgba(232, 197, 71, 0.28); }
+.btc-method[data-critical="1"] {
+  box-shadow: inset 3px 0 0 var(--green-bright);
+}
+
+.btc-method-id {
+  font-weight: 700;
+  color: var(--cyan);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.btc-method-name {
+  grid-column: 1 / -1;
+  color: var(--mint);
+}
+.btc-method-name .crit {
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: 0.4rem;
+}
+.btc-method-proves {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Claims */
+.btc-claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.btc-claim {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.btc-claim header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--green-bright);
+  font-size: 0.9rem;
+}
+.btc-claim header .dim {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+.btc-claim p {
+  margin: 0.28rem 0;
+  color: var(--mint);
+  line-height: 1.45;
+}
+.btc-claim .k {
+  display: inline-block;
+  min-width: 3.2rem;
+  margin-right: 0.25rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.btc-claim code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.7rem;
+}
+.btc-claim code.small {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+.btc-checks {
+  list-style: none;
+  margin: 0.45rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.7rem;
+  color: var(--mint);
+}
+.btc-claim .caveat {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--red);
+  line-height: 1.45;
+}
+
+/* Layers */
+.btc-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.btc-layer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.btc-layer-label { color: var(--mint); }
+.btc-verdict {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--amber);
+  line-height: 1.55;
+}
+
+/* Chain */
+.btc-chain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 0.5rem;
+}
+.btc-chain-grid > div {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+}
+.btc-chain-grid .k {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.btc-chain-grid b {
+  color: var(--green-bright);
+  font-weight: 600;
+  font-size: 0.86rem;
+  word-break: break-all;
+}
+.btc-chain .tip-hash {
+  margin: 0.6rem 0 0;
+  font-size: 0.65rem;
+  color: var(--muted);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* Paper */
+.paper-expected {
+  font-size: 0.78rem;
+  color: var(--mint);
+  line-height: 1.6;
+  margin: 0 0 0.65rem;
+}
+.paper-expected .k {
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+.paper-expected code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.72rem;
+}
+.btc-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+.btc-source {
+  font-size: 0.7rem;
+  color: var(--mint);
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.btc-subhead {
+  margin: 0.85rem 0 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  margin: 0.25rem 0 0.65rem;
+}
+.btc-table th,
+.btc-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid rgba(62, 214, 120, 0.1);
+  vertical-align: top;
+}
+.btc-table th {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+}
+.btc-table code.small {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.btc-table tr[data-tone="ok"] td { color: var(--mint); }
+.btc-table tr[data-tone="err"] td { color: #ffb0b8; }
+
+.links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0;
+}
+.links-inline a {
+  color: var(--cyan);
+  font-size: 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(92, 225, 230, 0.35);
+}
+.links-inline a:hover { color: var(--green-bright); }
+
+/* Summary / caveats / files */
+.btc-summary {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  max-height: 260px;
+  overflow: auto;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #8fdf9f;
+  background: #030806;
+  border: 1px solid rgba(0, 255, 65, 0.18);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.btc-generated {
+  margin: 0.55rem 0 0;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.btc-caveats {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--mint);
+  line-height: 1.55;
+}
+.btc-caveats li { margin: 0.35rem 0; }
+
+.btc-files {
+  justify-content: flex-start;
+  margin-top: 0.15rem;
+}
+
+.btc-errors {
+  margin: 0.75rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--red);
+  font-size: 0.78rem;
+}
+.btc-errors[hidden] { display: none !important; }
+
+/* ── money.team embed ── */
+.money-page .money-embed {
+  width: 100%;
+  margin: 0.25rem 0 1.25rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--glow);
+}
+
+.money-embed-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: linear-gradient(90deg, rgba(8, 28, 16, 0.98), rgba(8, 18, 16, 0.98));
+  border-bottom: 1px solid var(--line);
+}
+
+.money-embed-dots {
+  display: flex;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+.money-embed-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: block;
+  background: #333;
+}
+.money-embed-dots i:nth-child(1) { background: #ff5f57; }
+.money-embed-dots i:nth-child(2) { background: #febc2e; }
+.money-embed-dots i:nth-child(3) { background: #28c840; }
+
+.money-embed-url-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+.money-embed-lock { font-size: 0.7rem; opacity: 0.7; }
+.money-embed-url {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--mint);
+  font: 0.72rem/1.4 var(--font-mono);
+  min-width: 0;
+  outline: none;
+}
+.money-embed-open {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(62, 214, 120, 0.06);
+}
+.money-embed-open:hover {
+  background: rgba(62, 214, 120, 0.14);
+  color: #fff;
+}
+
+.money-embed-frame {
+  display: block;
+  width: 100%;
+  min-height: min(58vh, 480px);
+  border: 0;
+  background: #000;
+}
+
+/* Outro on money page sits inside panel */
+.money-page .money-outro {
+  margin-top: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 620px) {
+  .money-identity {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .money-identity-copy { text-align: left; width: 100%; }
+  .btc-method {
+    grid-template-columns: auto 1fr;
+  }
+  .btc-method-id { grid-column: 1; }
+  .money-page .money-banner { max-height: 64px; }
+  .money-embed-frame { min-height: 42vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-page .glitch { animation: none; }
+}
+
+  
+/* ── 21e8 Satoshi NFT verify ── */
+.satoshi-panel {
+  margin: 0.25rem 0 1.15rem;
+  padding: 0.9rem 1rem 1.05rem;
+  background: linear-gradient(180deg, rgba(0, 14, 8, 0.75), rgba(4, 10, 8, 0.88));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.28);
+}
+.satoshi-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+.satoshi-frame {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 24px rgba(232, 197, 71, 0.12);
+}
+.satoshi-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.satoshi-frame figcaption {
+  padding: 0.45rem 0.55rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+.satoshi-meta code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.68rem;
+}
+#satoshi-21e8-status[data-state="ok"] { color: var(--green-bright); }
+#satoshi-21e8-status[data-state="fail"] { color: var(--red); }
+#satoshi-21e8-status[data-state="scan"] { color: var(--amber); }
+@media (max-width: 720px) {
+  .satoshi-grid { grid-template-columns: 1fr; }
+}
+
+
+/* confetti layer (money.team) under content, above/with matrix */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.85;
+}
+canvas#matrix { z-index: 5; opacity: 0.55; }
+.satoshi-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.satoshi-dual figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+.satoshi-dual img, .satoshi-dual object {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  background: #050807;
+}
+.satoshi-dual figcaption {
+  padding: 0.4rem 0.55rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 720px) {
+  .satoshi-dual { grid-template-columns: 1fr; }
+}
+
+
+
+/* ===== money.css (inlined for reliable formatting) ===== */
+/**
+ * HTP · MONEY page
+ * Cryptographic attestation documentation board.
+ * Extends Midnight Terminal theme (htp-*.css) — do not re-declare body/background.
+ */
+
+/* ── Hero / document chrome ── */
+.money-page .money-crumb {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.money-page .money-crumb a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+.money-page .money-crumb a:hover { color: var(--green-bright); }
+.money-page .money-crumb .here { color: var(--green-bright); }
+.money-page .money-crumb .dim { color: var(--muted); opacity: 0.7; }
+.money-page .money-crumb .doc-class {
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.money-page .money-doc-subtitle {
+  margin: -0.25rem 0 0.15rem;
+  max-width: 36rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 2vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--mint);
+  opacity: 0.92;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.money-page .money-banner {
+  width: min(420px, 88vw);
+  max-height: 88px;
+  object-fit: contain;
+  margin: 0.15rem 0 0.25rem;
+  filter: drop-shadow(0 0 18px rgba(62, 214, 120, 0.28));
+}
+
+.money-page .hero {
+  gap: 1rem;
+}
+
+/* Panel body: full readable width for verification tables */
+.money-page .panel-body.money-body {
+  max-width: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.money-page .money-lead {
+  max-width: none;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.money-page .money-lead > p { margin: 0; }
+
+.money-page .money-lead kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.08);
+  color: var(--amber);
+}
+
+.money-abstract-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 0.15rem !important;
+}
+.money-abstract-note {
+  font-size: 0.9em;
+  color: var(--muted) !important;
+  border-left: 2px solid rgba(232, 197, 71, 0.35);
+  padding-left: 0.75rem;
+}
+
+/* ── Document control strip ── */
+.money-doc-control {
+  margin: 0 0 0.85rem;
+  padding: 0.95rem 1.1rem;
+  background:
+    linear-gradient(180deg, rgba(6, 18, 12, 0.95), rgba(4, 10, 8, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.25);
+}
+.money-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 0.85rem 1rem;
+  margin: 0;
+  padding: 0;
+}
+.money-doc-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(62, 214, 120, 0.12);
+  border-radius: 6px;
+}
+/* Labels / values must be block-level so they never run together */
+.money-doc-label,
+.money-doc-grid .k,
+.money-doc-grid dt {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.money-doc-value,
+.money-doc-grid b,
+.money-doc-grid dd {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--mint);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* KPI tiles: value then caption, always stacked */
+.money-kpi .v,
+.money-kpi .k {
+  display: block;
+  width: 100%;
+}
+
+/* ── Section hierarchy ── */
+.money-page .money-h2.section-title,
+.money-page h2.money-h2 {
+  margin: 1.35rem 0 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(62, 214, 120, 0.16);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+}
+.money-page .money-h3,
+.money-page h3.money-h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.money-page .btc-card-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.money-section-lead {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.money-field-label {
+  margin: 0 0 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Actions ── */
+.money-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.15rem;
+}
+.money-reverify-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #041208;
+  background: linear-gradient(180deg, #6aff9f, #3ed678);
+  border: 1px solid rgba(106, 255, 159, 0.55);
+  border-radius: 6px;
+  padding: 0.55rem 1.05rem;
+  box-shadow:
+    0 0 20px rgba(62, 214, 120, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s, filter 0.15s;
+}
+.money-reverify-btn:hover,
+.money-reverify-btn:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 0 28px rgba(62, 214, 120, 0.35);
+  outline: none;
+}
+.money-reverify-btn:active { transform: translateY(0); }
+.money-actions-hint {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* ── Methodology cards ── */
+.money-method-doc {
+  margin: 0 0 0.5rem;
+}
+.money-method-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+.money-method-card {
+  padding: 0.85rem 0.95rem;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  border-top: 2px solid rgba(92, 225, 230, 0.35);
+}
+.money-method-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.money-method-card p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--mint);
+}
+.money-method-card code {
+  font-size: 0.78em;
+  color: var(--amber);
+}
+.money-formula-box {
+  padding: 0.85rem 1rem;
+  background: #030806;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+}
+.money-formula-box code {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(0.62rem, 1.8vw, 0.78rem);
+  line-height: 1.55;
+  color: var(--amber);
+  word-break: break-word;
+}
+
+/* ── Legal ── */
+.money-legal {
+  margin: 0 0 0.5rem;
+  padding: 1rem 1.1rem;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  border-left: 3px solid rgba(232, 197, 71, 0.45);
+  border-radius: var(--radius-sm);
+}
+.money-legal ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--mint);
+}
+.money-legal li { margin: 0.4rem 0; }
+.money-legal a {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(92, 225, 230, 0.35);
+}
+.money-legal a:hover { color: var(--green-bright); }
+.money-legal code {
+  font-size: 0.85em;
+  color: var(--amber);
+}
+
+/* ── Status / KPI strip ── */
+.money-status-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+  padding: 0.95rem 1.1rem;
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.94), rgba(6, 10, 8, 0.96));
+  border: 1px solid rgba(62, 214, 120, 0.22);
+  border-left: 3px solid var(--green-bright);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(62, 214, 120, 0.06);
+}
+
+.money-status-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1rem;
+}
+
+.money-status-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.money-status-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+}
+.money-status-value[data-state="ok"] {
+  color: var(--green-bright);
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.25);
+}
+.money-status-value[data-state="fail"] { color: var(--red); }
+.money-status-value[data-state="scan"] { color: var(--amber); }
+
+.money-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+
+.money-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+}
+.money-kpi .v {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-bright);
+  letter-spacing: 0.04em;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.money-kpi .k {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.money-kpi[data-tone="cyan"] .v { color: var(--cyan); }
+.money-kpi[data-tone="yellow"] .v { color: var(--amber); }
+.money-kpi[data-tone="red"] .v { color: var(--red); }
+
+/* ── Identity ── */
+.money-identity {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin: 0.25rem 0 1.15rem;
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--glow);
+}
+
+.money-identity-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 0 20px rgba(92, 225, 230, 0.12);
+}
+
+.money-identity-copy { min-width: 0; }
+
+.money-addr {
+  display: block;
+  margin: 0.2rem 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 600;
+  color: var(--amber);
+  text-decoration: none;
+  word-break: break-all;
+  line-height: 1.45;
+}
+.money-addr:hover { color: var(--green-bright); }
+
+.money-identity-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ── Verification stack ── */
+.btc-verify {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0 0 0.5rem;
+}
+
+.btc-card {
+  margin: 0 0 0.85rem;
+  padding: 0.9rem 1rem 1rem;
+  background:
+    linear-gradient(180deg, rgba(0, 14, 8, 0.75), rgba(4, 10, 8, 0.88));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.28);
+}
+
+.btc-card > .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pills */
+.btc-pill {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  line-height: 1.3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.btc-pill[data-tone="ok"] {
+  color: var(--green-bright);
+  background: rgba(62, 214, 120, 0.08);
+}
+.btc-pill[data-tone="err"] {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.btc-pill[data-tone="warn"] {
+  color: var(--amber);
+  background: rgba(232, 197, 71, 0.08);
+}
+.btc-pill[data-tone="dim"] {
+  color: var(--muted);
+  border-color: rgba(122, 154, 136, 0.35);
+}
+
+/* Methods */
+.btc-methods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.btc-method {
+  display: grid;
+  grid-template-columns: 2.6rem auto 1fr;
+  gap: 0.3rem 0.55rem;
+  align-items: baseline;
+  padding: 0.55rem 0.7rem;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(62, 214, 120, 0.12);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.btc-method.dim-row { color: var(--muted); grid-template-columns: 1fr; }
+.btc-method[data-tone="err"] { border-color: rgba(255, 90, 110, 0.32); }
+.btc-method[data-tone="warn"] { border-color: rgba(232, 197, 71, 0.28); }
+.btc-method[data-critical="1"] {
+  box-shadow: inset 3px 0 0 var(--green-bright);
+}
+
+.btc-method-id {
+  font-weight: 700;
+  color: var(--cyan);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.btc-method-name {
+  grid-column: 1 / -1;
+  color: var(--mint);
+}
+.btc-method-name .crit {
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: 0.4rem;
+}
+.btc-method-proves {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Claims */
+.btc-claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.btc-claim {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.btc-claim header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--green-bright);
+  font-size: 0.9rem;
+}
+.btc-claim header .dim {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+.btc-claim p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  margin: 0.32rem 0;
+  color: var(--mint);
+  line-height: 1.45;
+}
+.btc-claim .k {
+  display: inline-block;
+  flex: 0 0 auto;
+  min-width: 4.4rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.btc-claim code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.7rem;
+}
+.btc-claim code.small {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+.btc-checks {
+  list-style: none;
+  margin: 0.45rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.7rem;
+  color: var(--mint);
+}
+.btc-claim .caveat {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--red);
+  line-height: 1.45;
+}
+
+/* Layers */
+.btc-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.btc-layer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.btc-layer-label { color: var(--mint); }
+.btc-verdict {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--amber);
+  line-height: 1.55;
+}
+
+/* Chain */
+.btc-chain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 0.5rem;
+}
+.btc-chain-grid > div {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+}
+.btc-chain-grid .k {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.btc-chain-grid b {
+  color: var(--green-bright);
+  font-weight: 600;
+  font-size: 0.86rem;
+  word-break: break-all;
+}
+.btc-chain .tip-hash {
+  margin: 0.6rem 0 0;
+  font-size: 0.65rem;
+  color: var(--muted);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* Paper */
+.paper-expected {
+  font-size: 0.78rem;
+  color: var(--mint);
+  line-height: 1.6;
+  margin: 0 0 0.65rem;
+}
+.paper-expected .k {
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+.paper-expected code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.72rem;
+}
+.btc-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+.btc-source {
+  font-size: 0.7rem;
+  color: var(--mint);
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.btc-subhead {
+  margin: 0.85rem 0 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  margin: 0.25rem 0 0.65rem;
+}
+.btc-table th,
+.btc-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid rgba(62, 214, 120, 0.1);
+  vertical-align: top;
+}
+.btc-table th {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+}
+.btc-table code.small {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.btc-table tr[data-tone="ok"] td { color: var(--mint); }
+.btc-table tr[data-tone="err"] td { color: #ffb0b8; }
+
+.links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0;
+}
+.links-inline a {
+  color: var(--cyan);
+  font-size: 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(92, 225, 230, 0.35);
+}
+.links-inline a:hover { color: var(--green-bright); }
+
+/* Summary / caveats / files */
+.btc-summary {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  max-height: 260px;
+  overflow: auto;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #8fdf9f;
+  background: #030806;
+  border: 1px solid rgba(0, 255, 65, 0.18);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.btc-generated {
+  margin: 0.55rem 0 0;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.btc-caveats {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--mint);
+  line-height: 1.55;
+}
+.btc-caveats li { margin: 0.35rem 0; }
+
+.btc-files {
+  justify-content: flex-start;
+  margin-top: 0.15rem;
+}
+
+.btc-errors {
+  margin: 0.75rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--red);
+  font-size: 0.78rem;
+}
+.btc-errors[hidden] { display: none !important; }
+
+/* ── money.team embed ── */
+.money-page .money-embed {
+  width: 100%;
+  margin: 0.25rem 0 1.25rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--glow);
+}
+
+.money-embed-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: linear-gradient(90deg, rgba(8, 28, 16, 0.98), rgba(8, 18, 16, 0.98));
+  border-bottom: 1px solid var(--line);
+}
+
+.money-embed-dots {
+  display: flex;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+.money-embed-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: block;
+  background: #333;
+}
+.money-embed-dots i:nth-child(1) { background: #ff5f57; }
+.money-embed-dots i:nth-child(2) { background: #febc2e; }
+.money-embed-dots i:nth-child(3) { background: #28c840; }
+
+.money-embed-url-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+.money-embed-lock { font-size: 0.7rem; opacity: 0.7; }
+.money-embed-url {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--mint);
+  font: 0.72rem/1.4 var(--font-mono);
+  min-width: 0;
+  outline: none;
+}
+.money-embed-open {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(62, 214, 120, 0.06);
+}
+.money-embed-open:hover {
+  background: rgba(62, 214, 120, 0.14);
+  color: #fff;
+}
+
+.money-embed-frame {
+  display: block;
+  width: 100%;
+  min-height: min(58vh, 480px);
+  border: 0;
+  background: #000;
+}
+
+/* Outro on money page sits inside panel */
+.money-page .money-outro {
+  margin-top: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 620px) {
+  .money-identity {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .money-identity-copy { text-align: left; width: 100%; }
+  .btc-method {
+    grid-template-columns: auto 1fr;
+  }
+  .btc-method-id { grid-column: 1; }
+  .money-page .money-banner { max-height: 64px; }
+  .money-embed-frame { min-height: 42vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-page .glitch { animation: none; }
+}
+
+
+/* ── 21e8 Satoshi NFT verify ── */
+.satoshi-panel {
+  margin: 0.25rem 0 1.15rem;
+  padding: 1.05rem 1.1rem 1.15rem;
+  background: linear-gradient(180deg, rgba(0, 14, 8, 0.82), rgba(4, 10, 8, 0.92));
+  border: 1px solid rgba(232, 197, 71, 0.22);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.3),
+    0 0 32px rgba(232, 197, 71, 0.05);
+}
+.satoshi-meta {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: break-all;
+}
+.satoshi-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+.satoshi-frame {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 24px rgba(232, 197, 71, 0.12);
+}
+.satoshi-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.satoshi-frame figcaption {
+  padding: 0.45rem 0.55rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+.satoshi-meta code {
+  color: var(--amber);
+  word-break: break-all;
+  font-size: 0.68rem;
+}
+#satoshi-21e8-status[data-state="ok"] { color: var(--green-bright); }
+#satoshi-21e8-status[data-state="fail"] { color: var(--red); }
+#satoshi-21e8-status[data-state="scan"] { color: var(--amber); }
+@media (max-width: 720px) {
+  .satoshi-grid { grid-template-columns: 1fr; }
+}
+
+
+/* confetti layer (money.team) under content, above/with matrix */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.85;
+}
+canvas#matrix { z-index: 5; opacity: 0.55; }
+.satoshi-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.satoshi-dual figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+.satoshi-dual img, .satoshi-dual object {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  background: #050807;
+}
+.satoshi-dual figcaption {
+  padding: 0.4rem 0.55rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 720px) {
+  .satoshi-dual { grid-template-columns: 1fr; }
+}
+
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.classList.remove("no-js");
+      document.body.classList.add("js");
+    });
+  </script>
+</head>
+<body class="no-js money-page" style="background:#070b09;color:#c8e6d4">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="crt" aria-hidden="true"></div>
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <main class="site">
+    <header class="hero">
+      <p class="money-crumb">
+        <a href="index.html">htp.sh</a><span class="dim"> / </span><span class="here">money</span>
+        <span class="dim"> · </span><span class="doc-class">public verification record</span>
+      </p>
+      <h1 class="glitch" id="hero-title">MONEY</h1>
+      <p class="money-doc-subtitle">Cryptographic Attestation · Digital Asset Binding · Independent Verification</p>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-text">SHA-256 · BASE58CHECK P2PKH · GENESIS 1A1z… · KEYBASE easter47 · COIN.SVG WITNESS · NFT COMMITMENT CHAIN · LIVE CLIENT RE-HASH · </div>
+          <div class="ticker-text">SHA-256 · BASE58CHECK P2PKH · GENESIS 1A1z… · KEYBASE easter47 · COIN.SVG WITNESS · NFT COMMITMENT CHAIN · LIVE CLIENT RE-HASH · </div>
+        </div>
+      </div>
+      <img class="money-banner" src="av/money.png" alt="HTP Money" width="1191" height="302" decoding="async">
+      <nav class="links" aria-label="Primary references">
+        <a href="index.html">Home</a>
+        <a href="bitcoin.pdf">bitcoin.pdf</a>
+        <a href="imgs/satoshi/21e8.jpeg">21e8.jpeg</a>
+        <a href="money-team/coin.svg">coin.svg</a>
+        <a href="imgs/satoshi/21e8.chain.json">chain.json</a>
+        <a href="btc/VERIFY-FINAL.json">VERIFY-FINAL</a>
+        <a href="https://money.team/" target="_blank" rel="noopener">money.team</a>
+      </nav>
+    </header>
+
+    <article class="panel readable" aria-labelledby="hero-title">
+      <div class="panel-body money-body">
+
+        <!-- ═══ Document control ═══ -->
+        <section class="money-doc-control" aria-label="Document control">
+          <dl class="money-doc-grid">
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Document</dt>
+              <dd class="money-doc-value">Cryptographic Attestation Board</dd>
+            </div>
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Scheme</dt>
+              <dd class="money-doc-value">htp-nft-coin-v1</dd>
+            </div>
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Classification</dt>
+              <dd class="money-doc-value">Public verification record</dd>
+            </div>
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Network</dt>
+              <dd class="money-doc-value">Bitcoin mainnet</dd>
+            </div>
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Hash algorithm</dt>
+              <dd class="money-doc-value">SHA-256 (FIPS 180-4)</dd>
+            </div>
+            <div class="money-doc-item">
+              <dt class="money-doc-label">Execution</dt>
+              <dd class="money-doc-value">Client-side · Web Crypto API</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="reader-lead money-lead">
+          <p class="money-abstract-label">Abstract</p>
+          <p>
+            This page publishes an <strong>independent, client-side cryptographic attestation</strong>
+            for digital asset <kbd>21e8.jpeg</kbd>. On every load the browser re-fetches binary
+            artifacts, recomputes <strong>SHA-256</strong> digests, validates the Bitcoin
+            <strong>Base58Check</strong> encoding of genesis address
+            <kbd>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</kbd>, verifies the Keybase
+            <strong>easter47</strong> cryptocurrency claim signature math, and recomputes the
+            hash-linked commitment chain bound to the <kbd>money.team/coin.svg</kbd> witness glyph.
+          </p>
+          <p class="money-abstract-note">
+            Verification is performed entirely in your browser. No server-side trust is required
+            beyond delivery of the published artifacts. A Keybase cryptocurrency claim establishes
+            a public association between an identity and an address; it does <em>not</em> constitute
+            proof of private-key control over that address.
+          </p>
+          <div class="money-actions">
+            <button type="button" class="money-reverify-btn" id="btn-reverify">Re-verify all digests</button>
+            <span class="money-actions-hint">Automatic on load · re-runs when this tab becomes visible</span>
+          </div>
+        </div>
+
+        <!-- ═══ Live status ═══ -->
+        <div class="money-status-bar" role="status" aria-live="polite">
+          <div class="money-status-main">
+            <span class="money-status-label">Verification status</span>
+            <span id="btc-verify-status" class="money-status-value" data-state="scan">INITIALIZING…</span>
+          </div>
+          <div class="money-kpi-row" id="btc-kpi-blocks">
+            <div class="money-kpi" data-tone="cyan">
+              <span class="v">/btc</span>
+              <span class="k">proof corpus</span>
+            </div>
+            <div class="money-kpi" data-tone="yellow">
+              <span class="v">live</span>
+              <span class="k">sha-256</span>
+            </div>
+            <div class="money-kpi">
+              <span class="v" id="satoshi-21e8-status" data-state="scan">21e8…</span>
+              <span class="k">asset bind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ Subject of attestation ═══ -->
+        <h2 class="section-title money-h2">1 · Subject of attestation</h2>
+        <section class="money-identity" aria-label="Bitcoin address under attestation">
+          <img class="money-identity-img" src="av/user-180.png" alt="Operator identity mark" width="120" height="120" decoding="async">
+          <div class="money-identity-copy">
+            <p class="money-field-label">Bitcoin mainnet address (P2PKH)</p>
+            <a id="btc-address" class="money-addr" href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</a>
+            <p class="money-identity-note">
+              Genesis block coinbase output address, commonly attributed to Satoshi Nakamoto.
+              Publicly associated on Keybase by identity <strong>easter47</strong>.
+              Digital asset binding is witnessed by the <strong>money.team</strong> coin glyph
+              and sealed in <code>21e8.coin.svg</code>.
+            </p>
+            <p class="links-inline">
+              <a href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">mempool.space</a>
+              <a href="https://blockstream.info/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">blockstream.info</a>
+              <a href="https://keybase.io/easter47" target="_blank" rel="noopener">keybase.io/easter47</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- ═══ Methodology ═══ -->
+        <h2 class="section-title money-h2">2 · Methodology</h2>
+        <section class="money-method-doc" aria-label="Verification methodology">
+          <div class="money-method-cards">
+            <article class="money-method-card">
+              <h3>Cryptographic hash</h3>
+              <p>All integrity checks use <strong>SHA-256</strong> as specified in FIPS&nbsp;180-4, executed via the browser <code>crypto.subtle.digest</code> interface over raw response bytes.</p>
+            </article>
+            <article class="money-method-card">
+              <h3>Address encoding</h3>
+              <p>Addresses are validated as <strong>Base58Check</strong> P2PKH (version byte <code>0x00</code>). Double-SHA-256 checksum and HASH160 payload are verified independently.</p>
+            </article>
+            <article class="money-method-card">
+              <h3>Identity proof</h3>
+              <p>Keybase sigchain cryptocurrency proof (sig_version&nbsp;2, NaCl ed25519). The published <code>sig_id</code> equals <code>hex(SHA-256(sig_bytes))&nbsp;+&nbsp;"0f"</code>.</p>
+            </article>
+            <article class="money-method-card">
+              <h3>Commitment chain</h3>
+              <p>Linear hash-linked ledger: <code>H<sub>i</sub>&nbsp;=&nbsp;SHA-256(index‖prev‖body)</code>. Dual commitment binds image digest, coin witness, address, signature id, and identity.</p>
+            </article>
+            <article class="money-method-card">
+              <h3>Spend control</h3>
+              <p>Operator wallet <strong>Bitcoin signed-message</strong> is recovered client-side (secp256k1 / BIP137). Genesis coinbase spend control is reported honestly as <code>NOT_PROVEN</code> unless a genesis key signature is supplied.</p>
+            </article>
+          </div>
+          <div class="money-formula-box" aria-label="Commitment formula">
+            <span class="money-field-label">Dual commitment formula</span>
+            <code>SHA-256( image_sha256 ‖ coin_sha256 ‖ address ‖ sig_id ‖ username ‖ "21e8.jpeg" ‖ "coin.svg" )</code>
+          </div>
+        </section>
+
+        <!-- ═══ Digital asset attestation ═══ -->
+        <h2 class="section-title money-h2">3 · Digital asset attestation · 21e8.jpeg</h2>
+        <p class="money-section-lead">
+          Live verification of the JPEG asset, the money.team coin.svg witness glyph, the
+          cryptographic seal SVG, Keybase signature math, and the hash-linked NFT commitment chain.
+          Steps <strong>S1–S8</strong> execute automatically on each page load, including live secp256k1 <strong>spend-control</strong> verification of the operator wallet signed-message.
+        </p>
+        <section id="satoshi-21e8-root" class="satoshi-panel" aria-label="21e8 digital asset verification">
+          <div class="satoshi-dual">
+            <figure>
+              <img src="imgs/satoshi/21e8.jpeg" alt="Digital asset 21e8.jpeg" width="1264" height="816" loading="eager" decoding="async">
+              <figcaption>Asset · 21e8.jpeg · SHA-256 recomputed every load</figcaption>
+            </figure>
+            <figure>
+              <img src="imgs/satoshi/21e8.coin.svg" alt="Cryptographic attestation seal 21e8.coin.svg" width="420" height="540" loading="eager" decoding="async">
+              <figcaption>Seal · 21e8.coin.svg · embeds digests + genesis address</figcaption>
+            </figure>
+          </div>
+          <p id="satoshi-21e8-img-meta" class="satoshi-meta">Awaiting Web Crypto API…</p>
+          <div class="btc-claims" id="satoshi-21e8-claim"></div>
+
+          <h3 class="money-h3">3.1 · Verification steps</h3>
+          <ul class="btc-methods" id="satoshi-21e8-steps"><li class="btc-method dim-row">Initializing verification suite…</li></ul>
+
+          <h3 class="money-h3">3.2 · Hash-linked commitment chain</h3>
+          <div id="satoshi-21e8-chain"></div>
+
+          <h3 class="money-h3">3.3 · Published artifacts</h3>
+          <p class="links-inline" style="margin-top:.35rem">
+            <a href="imgs/satoshi/21e8.jpeg">21e8.jpeg</a>
+            <a href="imgs/satoshi/21e8.coin.svg">21e8.coin.svg</a>
+            <a href="money-team/coin.svg">coin.svg</a>
+            <a href="imgs/satoshi/21e8.chain.json">21e8.chain.json</a>
+            <a href="btc/21e8-SATOSHI-BIND.json">21e8-SATOSHI-BIND.json</a>
+            <a href="btc/easter47-btc-sig.json">easter47-btc-sig.json</a>
+            <a href="btc/VERIFY-FINAL.json">VERIFY-FINAL.json</a>
+            <a href="https://keybase.io/easter47" target="_blank" rel="noopener">easter47</a>
+            <a href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">mempool</a>
+          </p>
+          <ul class="btc-errors" id="satoshi-21e8-errors" hidden></ul>
+        </section>
+
+        <!-- ═══ Proof board ═══ -->
+        <h2 class="section-title money-h2">4 · Independent proof board · /btc corpus</h2>
+        <p class="money-section-lead">
+          Aggregate verification across ownership receipts, offline prove-all methods, whitepaper
+          byte-identity (<code>bitcoin.pdf</code> ≡ <code>bitcoin.dat</code>), and published
+          caveats. Sourced from the public <code>/btc</code> proof directory.
+        </p>
+        <div id="btc-verify-root" class="btc-verify" aria-live="polite">
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.1 · Verification methods</h3>
+            <ul class="btc-methods" id="btc-methods"><li class="btc-method dim-row">Loading /btc proof corpus…</li></ul>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.2 · Claims under evaluation</h3>
+            <div class="btc-claims" id="btc-claims"></div>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.3 · Ownership layers &amp; verdict</h3>
+            <div class="btc-layers" id="btc-layers"></div>
+            <p class="btc-verdict" id="btc-ownership-verdict"></p>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.4 · Chain summary</h3>
+            <div id="btc-chain" class="btc-chain"></div>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.5 · Whitepaper byte-identity</h3>
+            <div id="btc-paper"></div>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.6 · Machine-readable summary</h3>
+            <pre class="btc-summary" id="btc-summary">Awaiting verification…</pre>
+            <p class="btc-generated" id="btc-generated"></p>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.7 · Scope &amp; caveats</h3>
+            <ul class="btc-caveats" id="btc-caveats"></ul>
+          </section>
+          <section class="btc-card">
+            <h3 class="btc-card-title">4.8 · Proof files</h3>
+            <nav class="meta-links btc-files" id="btc-files"></nav>
+            <ul class="btc-errors" id="btc-errors" hidden></ul>
+          </section>
+        </div>
+
+        <!-- ═══ Reference ═══ -->
+        <h2 class="section-title money-h2">5 · Reference · money.team</h2>
+        <p class="money-section-lead">
+          The coin.svg witness glyph originates from money.team. The embed below is provided for
+          contextual reference; integrity is established by the local SHA-256 of
+          <code>/money-team/coin.svg</code>, not by the live third-party origin.
+        </p>
+        <section class="money-embed" aria-label="money.team reference embed">
+          <div class="money-embed-chrome">
+            <span class="money-embed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <label class="money-embed-url-wrap" for="money-embed-url">
+              <span class="money-embed-lock" aria-hidden="true">🔒</span>
+              <input id="money-embed-url" class="money-embed-url" type="text" readonly value="https://money.team">
+            </label>
+            <a class="money-embed-open" href="https://money.team/" target="_blank" rel="noopener">OPEN</a>
+          </div>
+          <iframe class="money-embed-frame" src="https://money.team/" title="money.team reference" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </section>
+
+        <!-- ═══ Disclaimer ═══ -->
+        <h2 class="section-title money-h2">6 · Legal notice &amp; interpretation</h2>
+        <section class="money-legal" aria-label="Legal notice">
+          <ul>
+            <li>This board is a <strong>technical verification instrument</strong>. It does not constitute financial advice, an investment solicitation, or a transfer of title.</li>
+            <li>Hash equality proves <strong>byte-identity</strong> of published artifacts. It does not, by itself, prove authorship, ownership of private keys, or legal ownership of copyrighted material.</li>
+            <li>A Keybase cryptocurrency claim is a <strong>public attestation of association</strong> between a Keybase identity and a Bitcoin address. It is <em>not</em> equivalent to a signature under the Bitcoin address private key.</li>
+            <li>Explorers (mempool.space, blockstream.info) and Keybase are third-party services; their availability does not affect offline recomputation of local digests.</li>
+            <li>Scheme identifier: <code>htp-nft-coin-v1</code>. Site of record: <a href="money.html">https://htp.sh/money</a>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+
+    <footer class="site-foot">
+      <a href="mailto:x@htp.sh">x@htp.sh</a> ·
+      <a href="money.html">htp.sh/money</a> ·
+      <a href="index.html">htp.sh</a> ·
+      cryptographic attestation · scheme htp-nft-coin-v1
+    </footer>
+  </main>
+
+  <!-- confetti-js (money.team API compatible) then ES modules -->
+  <script src="money-team/confetti-lib.min.js"></script>
+  <script type="module">
+    import { bootBtcVerification } from "/js/btc-verify.js?v=20260805a";
+    import { bootSatoshi21e8, startMoneyConfetti, verifySatoshi21e8, renderSatoshi21e8 } from "/js/satoshi-21e8.js?v=20260805a";
+
+    /* matrix rain */
+    (() => {
+      const S = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const l = document.getElementById("matrix");
+      if (!l || S) { if (l) l.style.display = "none"; return; }
+      const p = l.getContext("2d", { alpha: true });
+      if (!p) return;
+      const glyphs = "01アカサタナハマヤラワ";
+      const w = 16;
+      let cols = [];
+      let raf = 0, last = 0;
+      const resize = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        l.width = innerWidth * dpr;
+        l.height = innerHeight * dpr;
+        l.style.width = innerWidth + "px";
+        l.style.height = innerHeight + "px";
+        p.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Array.from({ length: Math.ceil(innerWidth / w) }, () => Math.random() * innerHeight / w);
+      };
+      const tick = (t) => {
+        if (t - last < 50) { raf = requestAnimationFrame(tick); return; }
+        last = t;
+        p.fillStyle = "rgba(0,0,0,0.08)";
+        p.fillRect(0, 0, innerWidth, innerHeight);
+        p.fillStyle = "rgba(0,255,65,0.45)";
+        p.font = "14px monospace";
+        cols.forEach((y, i) => {
+          p.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * w, y * w);
+          cols[i] = y * w > innerHeight && Math.random() > 0.975 ? 0 : y + 1;
+        });
+        raf = requestAnimationFrame(tick);
+      };
+      resize();
+      addEventListener("resize", resize, { passive: true });
+      raf = requestAnimationFrame(tick);
+    })();
+
+    /* confetti + matrix together */
+    try { startMoneyConfetti(); } catch (e) { console.warn("[confetti]", e); }
+
+    async function runAllVerify() {
+      const st = document.getElementById("satoshi-21e8-status");
+      const bst = document.getElementById("btc-verify-status");
+      if (st) { st.textContent = "RE-HASHING…"; st.dataset.state = "scan"; }
+      if (bst) { bst.textContent = "RE-HASHING…"; bst.dataset.state = "scan"; }
+      try {
+        const [btc, sat] = await Promise.all([
+          bootBtcVerification("#btc-verify-root"),
+          bootSatoshi21e8("#satoshi-21e8-root"),
+        ]);
+        console.info("%c HTP MONEY %c full re-verify", "background:#c8102e;color:#fff;font-weight:bold", "color:#6aff9f", { btc, sat });
+        return { btc, sat };
+      } catch (e) {
+        console.error(e);
+        if (st) { st.textContent = "JS ERROR"; st.dataset.state = "fail"; }
+        if (bst) { bst.textContent = "JS ERROR"; bst.dataset.state = "fail"; }
+        throw e;
+      }
+    }
+
+    // every page load
+    await runAllVerify();
+
+    // manual re-verify
+    const btn = document.getElementById("btn-reverify");
+    if (btn) btn.addEventListener("click", () => runAllVerify());
+
+    // re-verify when tab becomes visible again
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) runAllVerify();
+    });
+  </script>
+</body>
+</html>

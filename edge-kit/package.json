@@ -1,0 +1,56 @@
+{
+  "name": "edge-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable Cloudflare Worker WAF + edge HTML optimizer + security headers. Drop-in: copy src/ and data/ into any Workers project.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./waf": "./src/waf.js",
+    "./optimizer": "./src/optimizer.js",
+    "./security": "./src/security.js"
+  },
+  "files": [
+    "src",
+    "data",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run test",
+    "verify": "npm run typecheck && npm run test && npm run vendor:rules && npm run check:rules",
+    "vendor:rules": "test -d vendor/ngx_waf || git clone --depth 1 https://github.com/ADD-SP/ngx_waf.git vendor/ngx_waf",
+    "rules:build": "node scripts/build-waf-rules.mjs",
+    "check:rules": "node scripts/build-waf-rules.mjs --check"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "waf",
+    "edge",
+    "performance",
+    "security",
+    "html-optimizer"
+  ],
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@types/node": "^26.6.3",
+    "node-fetch": "^3.3.2",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "peerDependencies": {
+    "wrangler": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "wrangler": {
+      "optional": true
+    }
+  }
+}

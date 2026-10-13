@@ -1,0 +1,3386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3.3.7</title>
+  <meta name="description" content="HTP | 1.3.3.7 – Private system. Unauthorized access prohibited. You have been warned.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="HTP | 1.3.3.7">
+  <meta property="og:description" content="HTP | 1.3.3.7 – Private system. Unauthorized access prohibited. All traffic monitored.">
+  <meta property="og:image" content="https://htp.sh/imgs/user.webp">
+  <meta property="og:url" content="https://htp.sh/">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="index.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="imgs/user.webp">
+  <link rel="dns-prefetch" href="https://web.archive.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"></noscript>
+  <link rel="preload" href="imgs/wrong.webp" as="image" type="image/webp" fetchpriority="high">
+  <!-- Progressive enhancement if /css/* is deployed -->
+  <link rel="stylesheet" href="css/htp-base.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/htp-terminal.css" media="print" onload="this.media='all'">
+  <style id="htp-inline-theme">
+/* ===== htp-base.css ===== */
+/* HTP · base — variables, reset, atmosphere, layout shell, ticker, links */
+/* ═══════════════════════════════════════════════════════════
+   HTP · 1.3.3.7 — Midnight Terminal theme
+   Readable hacker aesthetic: calm contrast, clear hierarchy
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg0: #070b09;
+  --bg1: #0c1410;
+  --bg2: #101a14;
+  --panel: rgba(10, 18, 14, 0.92);
+  --card: rgba(14, 24, 18, 0.88);
+  --line: rgba(62, 214, 120, 0.18);
+  --line-strong: rgba(62, 214, 120, 0.35);
+  --line-warn: rgba(255, 90, 110, 0.35);
+  --green: #3ed678;
+  --green-bright: #6aff9f;
+  --green-dim: #1f8a4c;
+  --mint: #a8e6c3;
+  --text: #c8e6d4;
+  --muted: #7a9a88;
+  --cyan: #5ce1e6;
+  --amber: #e8c547;
+  --red: #ff5a6e;
+  --red-soft: rgba(255, 90, 110, 0.12);
+  --glow: 0 0 24px rgba(62, 214, 120, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max: 920px;
+  /* UI mono: Plex. ASCII art: Courier New first (true equal width for █▓▒░▀▄) */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-ascii: "Courier New", Courier, "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(62, 214, 120, 0.07), transparent 55%),
+    radial-gradient(600px 400px at 100% 20%, rgba(92, 225, 230, 0.04), transparent 50%),
+    linear-gradient(180deg, var(--bg0), var(--bg1) 40%, var(--bg0));
+  overflow-x: hidden;
+}
+
+/* Atmosphere — quiet, not noisy */
+/* Matrix above page content (incl. images); screen blend drops black trails so green rain sits on top */
+canvas#matrix {
+  position: fixed; inset: 0; z-index: 5;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+video#bgvideo {
+  position: fixed; top: 50%; left: 50%;
+  min-width: 100%; min-height: 100%;
+  transform: translate(-50%, -50%);
+  z-index: -1; opacity: 0.08;
+  filter: blur(3px) brightness(0.5) saturate(0.8);
+  pointer-events: none;
+}
+video#ghostvideo {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0; opacity: 0.5;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+#crt, #scanlines {
+  position: fixed; inset: 0; pointer-events: none; z-index: 40;
+}
+#crt {
+  opacity: 0.2;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.35);
+}
+#scanlines {
+  opacity: 0.12;
+  height: 200%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  animation: scan 14s linear infinite;
+}
+@keyframes scan { to { transform: translateY(-50%); } }
+
+/* Layout shell */
+.site {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, var(--max));
+  max-width: 100%;
+  min-width: 0; /* flex/grid: allow children to shrink so ASCII can scroll */
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===== htp-hero.css ===== */
+/* HTP · hero — glitch title, reader lead, noscript */
+/* ── Hero ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+  padding: 1.5rem 0 0.5rem;
+}
+.glitch {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f2fff6;
+  line-height: 1;
+  /* Static glow only — animated text-shadow is non-composited (PSI) */
+  text-shadow:
+    0 0 40px rgba(62, 214, 120, 0.25),
+    2px 0 0 rgba(255, 90, 110, 0.35),
+    -2px 0 0 rgba(92, 225, 230, 0.35);
+  will-change: transform;
+  animation: glitch 4s infinite;
+}
+/* Compositor-friendly: transform + opacity only */
+@keyframes glitch {
+  0%, 92%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  93% { transform: translate3d(1px, 0, 0); opacity: 0.92; }
+  95% { transform: translate3d(-1px, 0, 0); opacity: 0.95; }
+}
+
+.reader-lead {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--mint);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
+  text-align: left;
+}
+.reader-lead strong {
+  color: var(--green-bright);
+  font-weight: 600;
+}
+.reader-lead kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.08);
+  color: var(--amber);
+}
+
+/* No-JS degraded shell notice */
+.noscript-panel {
+  width: 100%;
+  max-width: var(--max);
+  margin: 1.25rem auto 0.5rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #8fdf9f;
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.95), rgba(6, 4, 6, 0.96));
+  border: 1px solid rgba(0, 255, 65, 0.28);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 24px rgba(0, 255, 65, 0.06),
+    inset 0 0 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.noscript-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+  background: linear-gradient(90deg, rgba(20, 0, 6, 0.7), rgba(0, 24, 10, 0.85));
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.noscript-panel__bar .tag {
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.noscript-panel__bar .ok {
+  color: var(--green-bright);
+  margin-left: auto;
+  letter-spacing: 0.06em;
+}
+.noscript-panel__body {
+  padding: 0.9rem 1rem 1.05rem;
+}
+.noscript-panel h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lulz-red, #ff0033);
+  text-shadow: 0 0 10px rgba(255, 0, 51, 0.35);
+}
+.noscript-panel p {
+  margin: 0 0 0.75rem;
+  color: var(--mint);
+}
+.noscript-panel p:last-child { margin-bottom: 0; }
+.noscript-panel .lede {
+  color: #a8e6c3;
+  border-left: 2px solid rgba(0, 255, 65, 0.35);
+  padding-left: 0.7rem;
+}
+.noscript-panel .cmd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.noscript-panel .cmd-grid li {
+  margin: 0;
+  padding: 0;
+}
+.noscript-panel .cmd-grid code,
+.noscript-panel kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid rgba(62, 214, 120, 0.28);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--amber);
+  letter-spacing: 0.02em;
+}
+.noscript-panel .links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+.noscript-panel .links-row a {
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.28);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(6, 20, 22, 0.55);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.noscript-panel .links-row a:hover,
+.noscript-panel .links-row a:focus-visible {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+  outline: none;
+}
+.noscript-panel .foot {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.noscript-panel .foot .hot { color: var(--lulz-red, #ff0033); }
+
+.ticker {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--line-warn);
+  background: linear-gradient(90deg, rgba(20, 4, 8, 0.9), rgba(8, 16, 12, 0.95), rgba(20, 4, 8, 0.9));
+  box-shadow: inset 0 0 20px rgba(255, 90, 110, 0.06);
+  position: relative;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 36s linear infinite;
+  will-change: transform;
+}
+.ticker-text {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 20, 22, 0.6);
+  transition: border-color 0.2s var(--ease), background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.links a:hover,
+.links a:focus-visible {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+  transform: translateY(-1px);
+  outline: none;
+}
+.links svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ===== htp-panels.css ===== */
+/* HTP · panels — cards, ASCII, carousel, full-bleed blocks, legal */
+/* ── Panels / cards ── */
+.panel,
+.term-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0; /* critical: prevent wide ASCII from expanding the page (body clips overflow-x) */
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--glow), 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+.panel {
+  padding: 1.35rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-x: hidden; /* contain wide art; scroll lives on .ascii-frame / pre */
+}
+
+/* ASCII / ANSI — monospaced grid, scroll, no clipping */
+.ascii-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.35);
+  overflow: visible;
+}
+.ascii-details > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ascii-details > summary::-webkit-details-marker { display: none; }
+.ascii-details > summary::before {
+  content: "▸";
+  color: var(--green);
+  transition: transform 0.2s var(--ease);
+}
+.ascii-details[open] > summary::before { transform: rotate(90deg); }
+.ascii-details > summary:hover { background: rgba(62, 214, 120, 0.05); }
+
+.ascii-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #050807;
+  padding: 0.65rem 0.35rem 0.85rem;
+  /* auto — never hidden: wide art must scroll, not clip */
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-frame::-webkit-scrollbar { height: 8px; }
+.ascii-frame::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.35);
+  border-radius: 4px;
+}
+
+/* Shared mono metrics for every art block */
+.panel .ascii,
+.ascii,
+.ascii-red,
+.ascii-scroll,
+pre.ascii,
+pre.ascii-scroll {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  white-space: pre;
+  overflow: visible;
+  line-height: 1.05;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-align: left;
+  text-indent: 0;
+  text-transform: none;
+  font-family: var(--font-ascii);
+  font-style: normal;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "kern" 0;
+  font-kerning: none;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  tab-size: 8;
+  -moz-tab-size: 8;
+  unicode-bidi: plaintext;
+  direction: ltr;
+  /* Integer-friendly size: fractional px breaks column alignment */
+  font-size: 10px;
+}
+@media (min-width: 480px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 11px;
+  }
+}
+@media (min-width: 720px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 12px;
+  }
+}
+@media (min-width: 960px) {
+  .panel .ascii, .ascii, .ascii-red, .ascii-scroll, pre.ascii, pre.ascii-scroll {
+    font-size: 13px;
+  }
+}
+
+.panel .ascii,
+pre.ascii {
+  max-height: min(52vh, 480px);
+  overflow-x: visible;
+  overflow-y: auto;
+  color: var(--amber);
+  opacity: 0.95;
+  background: transparent;
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-red {
+  padding: 0.75rem;
+  color: var(--red);
+  text-align: left;
+  border: 1px solid var(--line-warn);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+.ascii-scroll,
+pre.ascii-scroll {
+  max-height: min(48vh, 420px);
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  color: var(--green);
+  background: #050807;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+.ascii-scroll::-webkit-scrollbar,
+pre.ascii-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+.ascii-scroll::-webkit-scrollbar-thumb,
+pre.ascii-scroll::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.35);
+  border-radius: 4px;
+}
+
+.sig-link {
+  display: block;
+  text-align: center;
+  color: var(--cyan);
+  font-size: 0.82rem;
+  word-break: break-all;
+  text-decoration: none;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(92, 225, 230, 0.3);
+  background: rgba(8, 24, 28, 0.5);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.sig-link:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(40, 36, 8, 0.35);
+}
+.sep-0x539 {
+  display: block;
+  text-align: center;
+  color: var(--amber);
+  font-family: var(--font-ascii);
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.85;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.2;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Carousel */
+.imgbox {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(62, 214, 120, 0.08);
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+.imgbox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+/* Each slide is a <picture>; stack them to fill the 16:9 frame */
+.imgbox picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+.imgbox picture.active {
+  opacity: 1;
+  z-index: 1;
+  animation: image-glitch 5s infinite;
+  pointer-events: auto;
+}
+.imgbox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Compositor-friendly glitch: no clip-path (PSI non-composited animation) */
+@keyframes image-glitch {
+  0%, 88%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  90% { transform: translate3d(-2px, 1px, 0) scale(1.01); opacity: 0.88; }
+  93% { transform: translate3d(2px, -1px, 0) scale(1.02); opacity: 0.82; }
+  96% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+/* Body copy */
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 40rem;
+  min-width: 0;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.1vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--text);
+}
+/* Full-bleed terminal blocks — use panel width, not 40rem prose column */
+.panel-body > .lore-drop,
+.panel-body > .lulz-paste,
+.panel-body > .dialog-block,
+.panel-body > .broadcast {
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
+}
+/* Keep section titles for full-bleed blocks left-aligned at panel edge */
+.panel-body > .section-title {
+  align-self: stretch;
+  text-align: left;
+  width: 100%;
+}
+@media (min-width: 720px) {
+  .panel-body:has(> .lore-drop),
+  .panel-body:has(> .lulz-paste),
+  .panel-body:has(> .broadcast) {
+    max-width: min(100%, 52rem);
+  }
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-dim);
+  margin: 0 0 0.35rem;
+}
+
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: center;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(40, 8, 12, 0.55), rgba(8, 16, 12, 0.5));
+  border: 1px solid var(--line-warn);
+}
+.alerts p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Status marquee — full text, roomy */
+.subtext-box {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 4.5em !important;
+  max-height: none !important;
+  padding: 1.2rem 1.35rem !important;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(135deg, rgba(8, 28, 18, 0.95), rgba(8, 18, 24, 0.92));
+  border: 1px solid rgba(92, 225, 230, 0.28);
+  box-shadow: inset 0 0 40px rgba(62, 214, 120, 0.04);
+  overflow: visible !important;
+  content-visibility: visible !important;
+  contain: none !important;
+}
+#subtext {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem) !important;
+  font-weight: 500;
+  line-height: 1.75 !important;
+  letter-spacing: 0.03em;
+  color: var(--green-bright) !important;
+  text-shadow: 0 0 20px rgba(62, 214, 120, 0.2);
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  transition: opacity 0.45s var(--ease);
+}
+#subtext.is-fading { opacity: 0; }
+
+/* Dropdowns — overflow visible so nested ANSI pre can scroll horizontally */
+.legal-drop,
+.lore-drop {
+  border-radius: var(--radius-sm);
+  overflow: visible;
+  background: var(--card);
+}
+.legal-drop {
+  border: 1px solid var(--line-warn);
+  box-shadow:
+    0 0 0 1px rgba(255, 90, 110, 0.12),
+    inset 0 0 48px rgba(255, 90, 110, 0.04),
+    0 12px 40px rgba(0, 0, 0, 0.35);
+  background:
+    linear-gradient(180deg, rgba(40, 8, 12, 0.55), rgba(8, 12, 10, 0.92));
+}
+.lore-drop {
+  border: 1px solid var(--line);
+}
+.legal-drop > summary,
+.lore-drop > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: background 0.2s;
+}
+.legal-drop > summary { color: var(--red); }
+.lore-drop > summary { color: var(--cyan); }
+.legal-drop > summary::-webkit-details-marker,
+.lore-drop > summary::-webkit-details-marker { display: none; }
+.legal-drop > summary::before,
+.lore-drop > summary::before {
+  content: "▸";
+  color: var(--amber);
+  transition: transform 0.2s var(--ease);
+}
+.legal-drop[open] > summary::before,
+.lore-drop[open] > summary::before { transform: rotate(90deg); }
+.legal-drop > summary:hover,
+.lore-drop > summary:hover,
+.legal-drop > summary:focus-visible,
+.lore-drop > summary:focus-visible {
+  background: rgba(255, 255, 255, 0.03);
+  outline: none;
+}
+
+.legal,
+.lore-body {
+  padding: 0.25rem 1.2rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--mint);
+  /* wide ANSI blocks keep their own horizontal scrollport */
+  overflow-x: auto;
+  max-width: 100%;
+}
+.lore-body > pre.ascii-scroll,
+.lore-body > .ascii-scroll {
+  margin-left: -0.35rem;
+  margin-right: -0.35rem;
+}
+.legal p,
+.lore-body p {
+  margin: 0 0 0.9rem;
+}
+.legal p:last-child,
+.lore-body p:last-child { margin-bottom: 0; }
+.legal .lede {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--red);
+  margin: 0.85rem 0 1.15rem;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-warn);
+  background: rgba(255, 90, 110, 0.08);
+  box-shadow: inset 0 0 24px rgba(255, 90, 110, 0.06);
+  text-align: center;
+}
+.legal .warn-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 1.15rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(232, 197, 71, 0.25);
+}
+.legal strong { color: var(--red); font-weight: 700; }
+.legal ul,
+.lore-body .choices,
+.closing .choices {
+  margin: 0.35rem 0 0.95rem 1.2rem;
+  padding: 0;
+}
+.legal li,
+.choices li {
+  margin: 0.4rem 0;
+  padding-left: 0.2rem;
+}
+.legal li { color: var(--text); }
+.warning-drop > summary {
+  color: var(--red);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+.choices {
+  list-style: decimal;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+/* ===== htp-content.css ===== */
+/* HTP · content — dialog, broadcast, phreak lore */
+/* Dialogue — IRC / Hackers chat log */
+.dialog-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.85rem 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, rgba(4, 12, 16, 0.95), rgba(6, 10, 12, 0.92));
+  border: 1px solid rgba(92, 225, 230, 0.22);
+  border-left: 3px solid var(--cyan);
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(92, 225, 230, 0.05);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.dialog-block::before {
+  content: "CHANNEL #GIBSON · 1995";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border-bottom: 1px solid rgba(92, 225, 230, 0.15);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
+  opacity: 0.9;
+}
+.dialog {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) 1fr;
+  gap: 0.35rem 0.65rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 2vw, 0.9rem);
+  line-height: 1.5;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid transparent;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.dialog .nick {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: 0 0 8px currentColor;
+}
+.dialog .msg {
+  margin: 0;
+  min-width: 0;
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  hyphens: auto;
+}
+.dialog.gray { border-color: rgba(143, 168, 154, 0.12); }
+.dialog.cyan { border-color: rgba(92, 225, 230, 0.15); }
+.dialog.red { border-color: rgba(255, 122, 138, 0.18); }
+.dialog.green { border-color: rgba(62, 214, 120, 0.15); }
+.dialog.gray .nick { color: #a8c4b4 !important; }
+.dialog.cyan .nick { color: var(--cyan) !important; }
+.dialog.red .nick { color: #ff7a8a !important; }
+.dialog.green .nick { color: var(--green-bright) !important; }
+
+/* Keep dialog message body readable even when row has color utility classes */
+.dialog.red,
+.dialog.cyan,
+.dialog.green,
+.dialog.gray {
+  color: inherit;
+}
+.dialog .msg {
+  color: var(--mint) !important;
+}
+
+/* Soft pulse only — not harsh blink for reading */
+.dialog.blink {
+  animation: softpulse 3.5s ease-in-out infinite;
+}
+.dialog.blink:nth-child(2) { animation-delay: 0.15s; }
+.dialog.blink:nth-child(3) { animation-delay: 0.3s; }
+.dialog.blink:nth-child(4) { animation-delay: 0.45s; }
+.dialog.blink:nth-child(5) { animation-delay: 0.6s; }
+.dialog.blink:nth-child(6) { animation-delay: 0.75s; }
+.dialog.blink:nth-child(7) { animation-delay: 0.9s; }
+.dialog.blink:nth-child(8) { animation-delay: 1.05s; }
+.dialog.blink:nth-child(9) { animation-delay: 1.2s; }
+.dialog.blink:nth-child(10) { animation-delay: 1.35s; }
+.dialog.blink:nth-child(11) { animation-delay: 1.5s; }
+@keyframes softpulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.88; }
+}
+@media (max-width: 560px) {
+  .dialog {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.45rem 0.55rem;
+  }
+  .dialog .nick {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+.closing {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(122, 154, 136, 0.18);
+  border-left: 3px solid var(--muted);
+}
+.closing p { margin: 0 0 0.9rem; }
+.closing p:last-child { margin-bottom: 0; }
+/* Decorative block-char lines stay mono so █║█ align */
+.closing p.mono-line,
+.closing .mono-line {
+  font-family: var(--font-ascii);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--green);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.closing .tagline {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+.broadcast {
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line-warn);
+  background: linear-gradient(180deg, rgba(32, 6, 10, 0.5), rgba(6, 12, 10, 0.55));
+  font-family: var(--font-ascii);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mint);
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.broadcast .title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-align: center;
+  margin-bottom: 0.25rem;
+  white-space: normal;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+.broadcast-log {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #8fdf9f;
+  max-width: 100%;
+  background: #030806;
+  border: 1px solid rgba(0, 255, 65, 0.22);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(0, 255, 65, 0.05);
+}
+.broadcast-log .prompt {
+  color: var(--green-bright);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+}
+.broadcast-log .cmd {
+  color: var(--amber);
+}
+.broadcast-log .hdr {
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.broadcast-log .dim {
+  color: #567a62;
+}
+.broadcast-log .hl {
+  color: var(--cyan);
+}
+.broadcast-log .hot {
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+}
+.broadcast-log .ok {
+  color: var(--green-bright);
+}
+.broadcast-log .wall {
+  display: block;
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed rgba(255, 90, 110, 0.35);
+  background: rgba(255, 90, 110, 0.06);
+  color: #ffb3bc;
+}
+.broadcast-log .opts {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--mint);
+}
+.broadcast-log .opts .k {
+  color: var(--amber);
+  font-weight: 700;
+}
+.broadcast-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 14rem;
+  max-height: min(48vh, 420px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #030806;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(62, 214, 120, 0.04);
+}
+.broadcast-shell-bar {
+  flex-shrink: 0;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  background: rgba(8, 20, 14, 0.95);
+}
+.broadcast-shell-bar .prompt {
+  color: var(--green-bright);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.broadcast-shell-bar .dim {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.broadcast #typer,
+#typer {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  overflow-y: auto;
+  overflow-x: auto;
+  line-height: 1.4;
+  font-size: 12px;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  user-select: text;
+  color: var(--green-bright);
+  font-family: var(--font-ascii);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  letter-spacing: 0;
+  cursor: default;
+  background: transparent;
+  text-shadow: 0 0 8px rgba(62, 214, 120, 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#typer::-webkit-scrollbar { width: 8px; }
+#typer::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.3);
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .broadcast-shell { display: none; }
+}
+
+.broadcast > .lore-drop {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+}
+.broadcast > .lore-drop > summary {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.78rem;
+}
+.broadcast > .lore-drop .lore-body,
+.broadcast > .lore-drop > pre.ascii-scroll {
+  max-width: 100%;
+}
+
+/* GAME OVER block inside broadcast */
+#game-over.lore-drop {
+  border-color: rgba(255, 90, 110, 0.35);
+  background: linear-gradient(180deg, rgba(28, 4, 8, 0.75), rgba(6, 8, 8, 0.9));
+}
+#game-over > summary {
+  color: var(--red) !important;
+  letter-spacing: 0.12em;
+}
+#game-over .game-over-body {
+  text-align: center;
+  padding: 1rem 1rem 1.15rem;
+}
+#game-over .game-over-line {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--red);
+}
+#game-over .game-over-title {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+  letter-spacing: 0.28em;
+  color: #ffe566;
+  text-shadow: 0 0 18px rgba(255, 229, 102, 0.35);
+}
+#game-over .game-over-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Phreak lore — BBS / black-ice dump chrome */
+#phreak-lore.lore-drop,
+#phreak-lore {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid rgba(0, 255, 65, 0.28);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  background:
+    linear-gradient(180deg, rgba(0, 20, 8, 0.92), rgba(4, 8, 6, 0.96)),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 65, 0.015) 2px,
+      rgba(0, 255, 65, 0.015) 4px
+    );
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(0, 255, 65, 0.08),
+    inset 0 0 40px rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+#phreak-lore > summary {
+  color: var(--lulz-green, #00ff41) !important;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.12);
+  background: linear-gradient(90deg, rgba(0, 40, 12, 0.55), rgba(20, 0, 6, 0.35));
+}
+#phreak-lore > summary::before {
+  color: var(--lulz-red, #ff0033) !important;
+  content: "▓";
+  text-shadow: 0 0 8px rgba(255, 0, 51, 0.5);
+}
+#phreak-lore[open] > summary::before {
+  content: "░";
+  transform: none;
+}
+#phreak-lore > summary:hover,
+#phreak-lore > summary:focus-visible {
+  background: rgba(0, 255, 65, 0.06) !important;
+  color: #b8ffc8 !important;
+}
+#phreak-lore .lore-body {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #8fdf9f;
+  padding: 0.85rem 1.05rem 1.2rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.1);
+  background: rgba(0, 0, 0, 0.35);
+}
+#phreak-lore .lore-body p {
+  margin: 0 0 0.85rem;
+}
+#phreak-lore .phreak-banner {
+  font-family: var(--font-ascii);
+  font-size: 0.78rem;
+  color: var(--lulz-green, #00ff41);
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px dashed rgba(255, 0, 51, 0.45);
+  background: rgba(255, 0, 51, 0.06);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+#phreak-lore .phreak-trace {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--amber);
+  background: #050a07;
+  border: 1px solid rgba(62, 214, 120, 0.2);
+  border-left: 2px solid var(--cyan);
+  padding: 0.65rem 0.8rem;
+  margin: 0 0 0.9rem;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+#phreak-lore .phreak-trace .ok { color: var(--green-bright); }
+#phreak-lore .phreak-trace .bad { color: var(--red); }
+#phreak-lore .phreak-hex {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-warn);
+  background: rgba(255, 90, 110, 0.07);
+}
+#phreak-lore .phreak-hex code {
+  color: var(--amber);
+  font-size: 0.92em;
+}
+#phreak-lore .phreak-drop {
+  color: var(--mint);
+  border-left: 2px solid var(--lulz-red, #ff0033);
+  padding-left: 0.75rem;
+  margin: 0 0 0.9rem;
+}
+#phreak-lore .phreak-drop strong {
+  color: var(--green-bright);
+  font-weight: 700;
+}
+#phreak-lore .choices {
+  list-style: none;
+  margin: 0.4rem 0 0.5rem;
+  padding: 0;
+  counter-reset: phreak-opt;
+}
+#phreak-lore .choices li {
+  counter-increment: phreak-opt;
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem 0.55rem 2.4rem;
+  position: relative;
+  border: 1px solid rgba(0, 255, 65, 0.15);
+  background: rgba(0, 12, 6, 0.55);
+  color: #a8e6c3;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+#phreak-lore .choices li::before {
+  content: "0" counter(phreak-opt);
+  position: absolute;
+  left: 0.55rem;
+  top: 0.55rem;
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+#phreak-lore .phreak-sig {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+  padding-top: 0.75rem;
+}
+#phreak-lore .phreak-sig .hot {
+  color: var(--lulz-red, #ff0033);
+}
+
+.closing.warning-blurb {
+  border-color: var(--line-warn);
+  background: linear-gradient(180deg, rgba(28, 6, 10, 0.45), rgba(8, 12, 10, 0.5));
+}
+.closing.warning-blurb .mono-line {
+  color: var(--green-bright);
+  font-family: var(--font-ascii);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin: 0.35rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== htp-outro.css ===== */
+/* HTP · outro — session closeout */
+/* ── Closing outro · session seal (matches broadcast / paste aesthetic) ── */
+.closing.outro {
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  color: var(--mint);
+  background:
+    linear-gradient(180deg, rgba(0, 16, 8, 0.92), rgba(6, 10, 8, 0.94));
+  border: 1px solid rgba(0, 255, 65, 0.22);
+  border-left: 3px solid var(--lulz-red, #ff0033);
+  box-shadow:
+    inset 0 0 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 255, 65, 0.05);
+}
+.closing.outro .outro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.14);
+  background: linear-gradient(90deg, rgba(20, 0, 6, 0.65), rgba(0, 22, 10, 0.85));
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.closing.outro .outro-bar .tag {
+  color: var(--lulz-red, #ff0033);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.closing.outro .outro-bar .dim {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 0.72rem;
+}
+.closing.outro .outro-bar .ok {
+  color: var(--green-bright);
+  margin-left: auto;
+  font-weight: 600;
+}
+.closing.outro .outro-body {
+  padding: 1.05rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.closing.outro .tagline {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 2.2vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  color: var(--green);
+  text-align: center;
+}
+.closing.outro .tagline .hl {
+  color: var(--green-bright);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+.closing.outro .tagline .hex {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.closing.outro .tagline .dim {
+  color: var(--muted);
+  font-weight: 500;
+}
+.closing.outro .outro-banner {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-shadow: 0 0 12px rgba(255, 90, 110, 0.25);
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid rgba(255, 90, 110, 0.18);
+  border-bottom: 1px solid rgba(255, 90, 110, 0.18);
+  background: rgba(255, 90, 110, 0.04);
+}
+.closing.outro .outro-hdr {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-align: center;
+}
+.closing.outro .choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.closing.outro .choices li {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--mint);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(62, 214, 120, 0.14);
+  border-left: 2px solid var(--green-dim);
+  border-radius: 4px;
+}
+.closing.outro .choices li .k {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.closing.outro .choices li .arrow {
+  color: var(--muted);
+  margin: 0 0.35em;
+}
+.closing.outro .choices li .out {
+  color: var(--text);
+}
+.closing.outro .choices li.hot-path {
+  border-left-color: var(--lulz-red, #ff0033);
+  background: rgba(20, 0, 6, 0.35);
+}
+.closing.outro .choices li.hot-path .out {
+  color: var(--red);
+}
+.closing.outro .meta-links {
+  margin: 0.25rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+}
+.closing.outro .term-hint {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.closing.outro .term-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 600;
+  padding: 0.12em 0.45em;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: rgba(62, 214, 120, 0.1);
+  color: var(--amber);
+}
+.panel-body > .section-title {
+  margin-top: 0.15rem;
+}
+.panel-body > .lore-drop,
+.panel-body > .broadcast,
+.panel-body > .closing,
+.panel-body > .dialog-block,
+.panel-body > .lulz-paste,
+.panel-body > .ghosts-section,
+
+.meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+}
+.meta-links a {
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(92, 225, 230, 0.25);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: rgba(6, 20, 22, 0.5);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.meta-links a:hover {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(62, 214, 120, 0.1);
+}
+
+/* ===== htp-terminal.css ===== */
+/* HTP · terminal shell */
+/* Terminal shell */
+.term-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+  max-height: min(46vh, 400px);
+  overflow: hidden;
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(62, 214, 120, 0.08), 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.term-bar {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(90deg, rgba(8, 28, 16, 0.98), rgba(8, 18, 16, 0.98));
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.term-bar::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+.term-bar span { color: var(--amber); }
+#terminal {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  overflow-x: auto;
+  line-height: 1.45;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  user-select: text;
+  color: var(--green);
+  font-family: var(--font-ascii);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  letter-spacing: 0;
+  cursor: text;
+  background: #050a07;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#terminal:focus {
+  outline: 1px solid rgba(62, 214, 120, 0.3);
+  outline-offset: -1px;
+}
+#terminal::-webkit-scrollbar { width: 8px; }
+#terminal::-webkit-scrollbar-thumb {
+  background: rgba(62, 214, 120, 0.3);
+  border-radius: 4px;
+}
+
+.term-static {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  color: var(--green);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  background: #050a07;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ascii);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  overflow-x: auto;
+}
+.js .term-static { display: none; }
+.no-js #terminal { display: none; }
+.no-js .term-static { display: block; }
+
+@keyframes softpulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.blink { animation: softpulse 2.8s ease-in-out infinite; }
+.cursor {
+  display: inline-block;
+  width: 0.55ch;
+  background: var(--green-bright);
+  color: #000;
+  animation: softpulse 1s steps(1) infinite;
+  vertical-align: baseline;
+}
+.cmdline {
+  color: var(--green-bright);
+  white-space: pre-wrap;
+}
+
+.red { color: #ff7a8a !important; }
+.cyan { color: var(--cyan) !important; }
+.yellow { color: var(--amber) !important; }
+.purple { color: #d4a0ff !important; }
+.gray { color: #8fa89a !important; }
+.green { color: var(--green) !important; }
+
+#cmd {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+footer.site-foot {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0 0.5rem;
+  opacity: 0.65;
+}
+footer.site-foot a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+footer.site-foot a:hover,
+footer.site-foot a:focus-visible {
+  color: var(--green-bright);
+  border-bottom-color: var(--green-dim);
+  outline: none;
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== htp-boat.css ===== */
+/* HTP · boat crew, lab mirror paste, ghosts */
+/* ── Boat crew + LAB MIRROR (from htp-core) ── */
+:root {
+  --lulz-green: #00ff41;
+  --lulz-red: #ff0033;
+  --lulz-pink: #ff4da6;
+  --lulz-paste: #0b0f0b;
+  --lulz-warn: #ffcc00;
+}
+
+.lulz-paste {
+  display: block;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, #0a100a 0%, var(--lulz-paste) 40%, #070a08 100%);
+  border: 1px solid rgba(0, 255, 65, 0.28);
+  border-left: 4px solid var(--lulz-red);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.32;
+  color: #9f9;
+  padding: 0.65rem 0.85rem 0.75rem;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+  text-align: left !important;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 40px rgba(0, 255, 65, 0.05),
+    0 0 24px rgba(255, 0, 51, 0.08);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  direction: ltr;
+}
+.lulz-paste::before {
+  content: "RAW PASTE · MIRROR ONLY · DO NOT DEPLOY";
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left !important;
+  color: var(--lulz-warn);
+  border-bottom: 1px dashed rgba(255, 204, 0, 0.25);
+  padding: 0 0 0.3rem;
+  margin: 0 0 0.4rem;
+}
+.lulz-paste .hl {
+  color: var(--lulz-green);
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.35);
+}
+.lulz-paste .hot { color: var(--lulz-red); font-weight: 700; }
+.lulz-paste .dim { color: #4a6a52; }
+.lulz-paste .warn { color: var(--lulz-warn); }
+.lulz-paste .cmd {
+  color: var(--cyan);
+  font-family: var(--font-ascii);
+  padding-left: 0 !important;
+  text-indent: 0;
+}
+.lulz-paste > span {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.05rem 0;
+  text-align: left !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.lulz-paste .sep {
+  color: #2a4a32;
+  margin: 0.15rem 0;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  user-select: none;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.ghosts-section {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.05rem 1.15rem;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(62, 214, 120, 0.04);
+}
+.ghosts-section::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, var(--lulz-red), var(--green), transparent);
+  opacity: 0.85;
+}
+.ghosts-section .dd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.ghosts-section .dd-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--green-bright);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.ghosts-section .dd-title .accent { color: var(--lulz-red); }
+.ghosts-section .dd-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--lulz-red);
+  padding: 0.18rem 0.45rem;
+  color: var(--lulz-warn);
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+}
+.ghosts-section .dd-meta {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 52rem;
+  font-family: var(--font-sans);
+}
+
+.ghost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+.ghost-card {
+  cursor: pointer;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(8, 16, 12, 0.85);
+  color: var(--text);
+  padding: 0.45rem;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.ghost-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: #050807;
+  border-radius: 4px;
+}
+.ghost-card .ghost-name {
+  color: var(--green-bright);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.ghost-card .ghost-sub {
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ghost-card:hover,
+.ghost-card:focus-visible {
+  border-color: var(--lulz-red);
+  box-shadow: 0 0 18px rgba(255, 0, 51, 0.22);
+  outline: none;
+  transform: translateY(-1px);
+}
+.ghost-card.active {
+  border-color: var(--lulz-red);
+  box-shadow: 0 0 18px rgba(255, 0, 51, 0.28), 0 0 0 1px rgba(255, 0, 51, 0.35);
+}
+
+.ghost-detail {
+  display: block;
+  width: 100%;
+  margin-top: 0.95rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  background: rgba(5, 10, 8, 0.92);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+.ghost-detail[hidden] { display: none !important; }
+.ghost-detail-head {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+  align-items: start;
+}
+.ghost-detail-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #000;
+}
+.ghost-code {
+  margin: 0 0 0.25rem;
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lulz-tag {
+  display: inline-block;
+  font-size: 0.58rem;
+  color: var(--lulz-pink);
+  border: 1px solid var(--lulz-pink);
+  padding: 0.08rem 0.32rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+}
+.ghost-role {
+  margin: 0 0 0.2rem;
+  color: var(--lulz-red);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.ghost-file,
+.ghost-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+.ghost-blurb {
+  margin: 0.75rem 0 1rem;
+  color: var(--mint);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  font-family: var(--font-sans);
+}
+.ghost-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.ghost-cols h4 {
+  margin: 0 0 0.45rem;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+}
+.ghost-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ghost-cols li {
+  color: var(--text);
+  font-size: 0.78rem;
+  margin: 0.28rem 0;
+  line-height: 1.35;
+  font-family: var(--font-mono);
+}
+.ghost-cols code {
+  color: var(--amber);
+  font-size: 0.76rem;
+  word-break: break-all;
+}
+.ghost-cmd {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.ghost-cmd code {
+  color: var(--green-bright);
+  background: rgba(62, 214, 120, 0.08);
+  border: 1px solid var(--line);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.ghost-cmd:hover code,
+.ghost-cmd:focus-visible code {
+  background: var(--green);
+  color: #041008;
+  border-color: var(--green-bright);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .ghost-detail-head { grid-template-columns: 1fr; }
+  .ghost-detail-img { width: 100%; height: 160px; }
+  .ghost-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+}
+
+/* ===== htp-layout.css ===== */
+/* HTP · bottom stack, performance, reduced-motion, legal drop */
+/* Bottom stack outside panel: full site width */
+main.site > .term-wrap,
+main.site > .legal-drop,
+main.site > .noscript-panel,
+main.site > footer.site-foot {
+  width: 100%;
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+}
+main.site > .legal-drop {
+  margin-top: 0.75rem;
+}
+main.site > footer.site-foot {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Performance — no layout contain on .panel (clips overflow / breaks ASCII scroll) */
+.term-wrap, .hero { contain: layout style; }
+.imgbox { contain: paint; }
+#matrix { contain: strict; transform: translateZ(0); }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .site { width: min(100% - 1.25rem, var(--max)); gap: 1.15rem; padding-top: 1.25rem; }
+  .panel { padding: 1.1rem; gap: 1rem; }
+  .panel-body { max-width: none; }
+  .ticker { height: 36px; }
+  .ticker-text { font-size: 0.7rem; }
+  .links a { font-size: 0.82rem; padding: 0.5rem 0.85rem; }
+  .panel .ascii, pre.ascii {
+    max-height: min(40vh, 320px);
+    font-size: 9px;
+  }
+  .ascii-scroll, pre.ascii-scroll { font-size: 9px; max-height: min(45vh, 360px); }
+  .broadcast { font-size: 11px; }
+  .term-wrap { max-height: min(52vh, 360px); min-height: 14rem; }
+  #terminal, .term-static { font-size: 12px; }
+  #crt { opacity: 0.12; }
+  #scanlines { opacity: 0.08; animation-duration: 20s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch, .ticker-track, .ticker-text, .imgbox picture.active, #scanlines, .blink, .cursor, .dialog.blink {
+    animation: none !important;
+  }
+  .ticker-track { transform: none; }
+  #subtext { transition: none; }
+  .legal-drop > summary::before,
+  .lore-drop > summary::before,
+  .ascii-details > summary::before { transition: none; }
+}
+
+/* Print / reader friendliness */
+@media print {
+  canvas, video, #crt, #scanlines { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel, .term-wrap, .reader-lead { box-shadow: none; border-color: #ccc; }
+}
+
+/* Status line flash */
+.subtext-box{
+  min-height:5.5em!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#subtext{
+  font-size:clamp(1.05rem,2.8vw,1.35rem)!important;
+  font-weight:600!important;
+  letter-spacing:.06em!important;
+  text-transform:none;
+}
+#subtext.is-fading{opacity:0;transform:translateY(4px)}
+#subtext{transition:opacity .4s ease,transform .4s ease}
+/* Legal at bottom as warning */
+.warning-drop{
+  border:1px solid var(--line-warn)!important;
+  background:linear-gradient(180deg,rgba(36,8,12,.75),rgba(10,14,12,.9))!important;
+  margin-top:.25rem;
+}
+.warning-drop>summary{
+  color:var(--red)!important;
+  letter-spacing:.12em!important;
+}
+.warning-drop>summary::before{content:"⚠ ";color:var(--amber)}
+.warning-drop[open]>summary::before{content:"⚠ ";transform:none}
+
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.classList.remove("no-js");
+      document.body.classList.add("js");
+    });
+  </script>
+</head>
+<body class="no-js" style="background:#070b09;color:#c8e6d4">
+
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <video id="ghostvideo" autoplay muted loop playsinline preload="metadata" poster="imgs/wrong.webp" aria-hidden="true">
+    <source src="ghost.mp4" type="video/mp4">
+  </video>
+  <video id="bgvideo" muted loop playsinline preload="none" aria-hidden="true">
+    <source src="https://web.archive.org/web/20160610162410im_/http://1.3.3.7/spark.mp4" type="video/mp4">
+  </video>
+  <div id="crt" aria-hidden="true"></div>
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <main class="site">
+
+  <header class="hero">
+    <h1 class="glitch" id="hero-title">1.3.3.7</h1>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-text">PRIVATE SYSTEM · TRIPWIRES ACTIVE · ALL TRAFFIC MONITORED · NO EXPECTATION OF PRIVACY · COURT ORDER REQUIRED OR GTFO · DISCONNECT NOW · HTP | 1.3.3.7 ·</div>
+        <div class="ticker-text">PRIVATE SYSTEM · TRIPWIRES ACTIVE · ALL TRAFFIC MONITORED · NO EXPECTATION OF PRIVACY · COURT ORDER REQUIRED OR GTFO · DISCONNECT NOW · HTP | 1.3.3.7 ·</div>
+      </div>
+    </div>
+    <nav class="links" aria-label="Social">
+      <a href="https://github.com/TailoredAccessOperations" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://t.me/nayger" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a href="https://x.com/MadMonero/" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+        X
+      </a>
+      <a href="https://cat.htp.sh" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        TikTok
+      </a>
+    </nav>
+  </header>
+
+  <article class="panel readable" aria-labelledby="hero-title">
+    <div class="ascii-frame" role="img" aria-label="ASCII art system banner">
+      <pre class="ascii yellow" aria-hidden="true">███    ███        ▄████  ▄▄████▄▄  ███    ███
+███    ███       ▄█████ ▄██▀  ▀██▄ ███   ███
+███    ███      ▄██▀███ ███    ███ ███  ███
+██████████     ▄██▀ ███ ███        ███▄███                        W
+███    ███    ▄██▀  ███ ███        ████████                       I
+███    ███   ▄██▀   ███ ███    ███ ███  ████                      R
+███    ███  ▄██████████ ▀██▄  ▄██▀ ███   ████                     E
+███    ███ ▄██▀     ███  ▀▀████▀▀  ███    ████                    S
+                                                                  H
+                                                                  A
+                                         _____                    R
+███████████ ███    ███ ██████████     ,-:` \;',`'-                K
+    ███     ███    ███ ███          .'-;_,;  ':-;_,'.
+    ███     ███    ███ ███         /;   '/    ,  _`.-\
+    ███     ██████████ ███████    | '`. (`     /` ` \`|
+    ███     ███    ███ ███        |:.  `\`-.   \_   / |
+    ███     ███    ███ ███        |     (   `,  .`\ ;'|
+    ███     ███    ███ ███         \     | .'     `-'/
+    ███     ███    ███ ██████████   `.   ;/        .'
+                                      `'-._____.-'`
+
+███████▄▄  ███             ▄████ ███▄    ███ ██████████ ███████████  /""-._
+███   ▀██▄ ███            ▄█████ ████▄   ███ ███            ███     .      '-,
+███    ███ ███           ▄██▀███ █████▄  ███ ███            ███     :         '',
+███   ▄██▀ ███          ▄██▀ ███ ███▀██▄ ███ ███████        ███     ;      *     '.
+███████▀▀  ███         ▄██▀  ███ ███ ▀██▄███ ███            ███     ' *         () '.
+███        ███        ▄██▀   ███ ███  ▀█████ ███            ███      \               \
+███        ███       ▄██████████ ███   ▀████ ███            ███       \      _.---.._ '.
+███        ████████ ▄██▀     ███ ███    ▀███ ██████████     ███        :  .' _.--''-''  \ ,'
+                                                         .._            '/.'             . ;
+                                                          ; `-.          ,                \'
+                                                           ;   `,         ;              ._\
+                                                            ;    \     _,-'                ''--._
+                                                             :    \_,-'                          '-._
+                                                              \ ,-'                       .          '-._
+                                                             .'         __.-'';            \...,__       '.
+                                                            .'      _,-'       \              \   ''--.,__ '\
+                                                           /   _,--' ;          \             ;           "^.}
+                                                          ;_,-' )     \  )\      )            ;
+                                                               /       \/  \_.,-'             ;
+                                                              /                              ;
+                                                           ,-'  _,-'''-.    ,-.,            ;
+                                                        ,-' _.-'        \  /    |/'-._...--'
+                                                       :--``             )/</pre>
+    </div>
+    
+
+    <a class="sig-link" href="http://wget.htp.sh/Wget?action=exec&amp;c=uname%20-a" rel="noopener noreferrer" target="_blank">http://wget.htp.sh/Wget?action=exec&amp;c=uname%20-a</a>
+    <div class="sep-0x539" aria-hidden="true">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   0x539   ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄</div>
+
+    <div class="imgbox" id="carousel" role="region" aria-roledescription="carousel" aria-label="Image slideshow">
+      <picture class="active">
+        <source srcset="imgs/wrong.webp" type="image/webp">
+        <img src="imgs/wrong.webp" alt="HTP banner" width="800" height="450" fetchpriority="high" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/killstation.webp" type="image/webp">
+        <img src="imgs/killstation.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/shark.webp" type="image/webp">
+        <img src="imgs/shark.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/cyber.webp" type="image/webp">
+        <img src="imgs/cyber.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/sentinel.webp" type="image/webp">
+        <img src="imgs/sentinel.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/reaper.webp" type="image/webp">
+        <img src="imgs/reaper.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/user.webp" type="image/webp">
+        <img src="imgs/user.webp" alt="Operator portrait" width="800" height="589" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/hollow.webp" type="image/webp">
+        <img src="imgs/hollow.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/cat.webp" type="image/webp">
+        <img src="imgs/cat.webp" alt="" width="800" height="516" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="imgs/ghost.webp" type="image/webp">
+        <img src="imgs/ghost.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+      </picture>
+    </div>
+
+    <div class="panel-body">
+
+            <p class="section-title">// boat crew</p>
+      <section class="ghosts-section" id="ghosts" aria-label="Lulz boat crew">
+        <header class="dd-head">
+          <h2 class="dd-title">Boat crew · <span class="accent">ghost ops</span></h2>
+          <span class="dd-badge">#CREW</span>
+        </header>
+        <p class="dd-meta">
+          Each face is a crew card: codename, Kali map, MSF name-only lore, shell moves. Tap a card for the dossier.
+        </p>
+        <div class="ghost-grid" id="ghost-grid"></div>
+        <div class="ghost-detail" id="ghost-detail" hidden></div>
+        <noscript>
+          <p class="dd-meta" style="margin-top:.75rem">Enable JavaScript for the interactive crew grid. Roster: PHISH_LULZ, PACKET_SHARK, TRIPWIRE, OWNAGE, TOPIARY_PR, NO_LOGS, CURIOSITY, BACKDOOR_GHOST, PAYLOAD_FORGE, RACE_CONDITION.</p>
+        </noscript>
+      </section>
+
+            <p class="section-title">// status</p>
+      <section class="subtext-box" aria-labelledby="subtext-heading" aria-live="polite">
+        <h2 id="subtext-heading" class="visually-hidden">Status</h2>
+        <p id="subtext">LIFE IS A GAME.</p>
+      </section>
+
+      <p class="section-title">// intercept · dialogue · #gibson</p>
+      <div class="dialog-block" role="log" aria-label="Hackers dialogue intercept" aria-live="polite">
+        <p class="dialog blink gray"><span class="nick">&lt;BL4D3&gt;</span><span class="msg">What do you want?</span></p>
+        <p class="dialog blink cyan"><span class="nick">&lt;CRASH_0V3RR1D3&gt;</span><span class="msg">Ummm… we come in peace?</span></p>
+        <p class="dialog blink red"><span class="nick">&lt;AC1D_BURN&gt;</span><span class="msg">We need your help. If you’re up to it.</span></p>
+        <p class="dialog blink green"><span class="nick">&lt;R4Z0R&gt;</span><span class="msg">She’s buff. Ballsy.</span></p>
+        <p class="dialog blink gray"><span class="nick">&lt;BL4D3&gt;</span><span class="msg">Let’s keep her.</span></p>
+        <p class="dialog blink green"><span class="nick">&lt;R4Z0R&gt;</span><span class="msg">Waste the dude.</span></p>
+        <p class="dialog blink red"><span class="nick">&lt;AC1D_BURN&gt;</span><span class="msg">We need your help to overload the Gibson so we can kill the Da Vinci virus and download the worm program.</span></p>
+        <p class="dialog blink green"><span class="nick">&lt;R4Z0R&gt;</span><span class="msg">She’s rabid, but cute. You are going to need more than just two media icons like us. You need an army.</span></p>
+        <p class="dialog blink gray"><span class="nick">&lt;BL4D3&gt;</span><span class="msg">That’s it! An electronic army! If I were us, I’d get on the internet, send out a major distress signal.</span></p>
+        <p class="dialog blink green"><span class="nick">&lt;R4Z0R&gt;</span><span class="msg">Hackers of the World, Unite!</span></p>
+      </div>
+
+      <p class="section-title">// lab mirror · pastebin · #AntiSec</p>
+      <div class="lulz-paste" aria-label="fake pastebin · LAB MIRROR · educational only">
+        <span class="dim">// pastebin.com/htp-lulzboat — FAKE PASTE · LAB MIRROR · NOT A DUMP</span>
+        <span class="dim">// fetched: never · expires: never · views: 0x1337 · reported: who cares</span>
+        <span class="sep">────────────────────────────────────────</span>
+        <span class="hl">[+] THE LULZ BOAT — LulzSec · #AntiSec · Anonymous</span>
+        <span class="hl">[+] educational remake · browser theatre · zero live targets</span>
+        <span class="hot">[-] NO REAL CREDS · NO REAL 0DAYS · NO REAL RAID · NO PARTY VAN SOUVENIRS</span>
+        <span class="hot">[-] if you came for dumps you came to the wrong century, skid</span>
+        <span class="sep">────────────────────────────────────────</span>
+        <span class="warn">[*] kill-chain cosplay (names only — do not point this at the wild):</span>
+        <span class="cmd">recon → foothold → enum → escalate → lulz → gtfo</span>
+        <span class="hl">[+] local pipe online: imgs/* · music/* · public assets · matrix rain</span>
+        <span class="hl">[+] shell below is a toy · wall is a joke · the logs are not</span>
+        <span class="sep">────────────────────────────────────────</span>
+        <span class="dim">[i] laughing at your security since 2011</span>
+        <span class="dim">[i] expect us — on this board, not in your SOC ticket queue</span>
+        <span class="hot">[!] WE ARE LEGION (LAB) · HTP 1.3.3.7 · for the lulz · not for the feds</span>
+      </div>
+
+      <details class="lore-drop phreak-drop-panel" id="phreak-lore" open>
+        <summary>// PHREAK DUMP · MACHINE SHOP · LULZSEC</summary>
+        <div class="lore-body">
+          <p class="phreak-banner">█║█ C0NGRATULATI0NZ, MEATBAG — YOU DIALED A LIVE FOSSIL █║█
+█║█ MACHINE SHOP BLOODLINE · PHRACK DNA · SECRET SERVICE NIGHTMARES █║█
+█║█ THIS AIN'T YOUR CS DISCORD. THIS IS THE BOARD THAT ATE THE BELL SYSTEM. █║█</p>
+
+          <p class="phreak-drop">You didn't "browse." You <strong>seized a trunk</strong>. Carrier up. Blue box ghosts in the wires. Your modem handshake already snitched on you harder than a CI with a new identity.</p>
+
+          <pre class="phreak-trace" aria-hidden="true"><span class="ok">[+]</span> ANI trap: LOCKED <span class="bad">(*67 is cute. Also useless.)</span>
+<span class="ok">[+]</span> Modem init string: dissected · hashed · laughed at
+<span class="ok">[+]</span> Terminal fingerprint: logged to the milliarcsecond
+<span class="ok">[+]</span> Carrier timing: archived next to your future_lulz.txt
+<span class="ok">[+]</span> Route: diverted toll trunks that still smell like 1989
+<span class="bad">[-]</span> Your opsec: a joke with a public IP</pre>
+
+          <p class="phreak-drop">The phone company was a bloated monopoly. <strong>We were its enema.</strong> Ma Bell cried. The underground laughed. You're late to the party and overdressed as a "researcher."</p>
+
+          <p class="phreak-hex">privacy = <code>0.000000</code><br>
+expectation_of_walking = <code>0xDEADBEEF</code><br>
+status: <code>OWNED · LOGGED · WEAPONISED · NOT YOUR FRIEND</code></p>
+
+          <p class="phreak-drop">Every packet, every keystroke, every GitHub-skid PoC you yeeted at this box is already sniffed, fingerprinted, and bagged. Tripwires thicker than the NSA's wish list. I log just enough to <strong>ruin your week</strong> and not nearly enough to help a glowie with a subpoena cosplay kit.</p>
+
+          <p class="phreak-drop">Bottom line, newfriend:<br>
+          <strong>You're not 0x539.</strong><br>
+          <strong>You're not phreak.</strong><br>
+          <strong>You're not anonymous.</strong><br>
+          You're a blinking cursor waiting to get pwned — and the board is already laughing.</p>
+
+          <p class="phreak-drop">Three exits. Pick one. Timer's not for decoration.</p>
+          <ol class="choices">
+            <li><strong>Ctrl+D / exit / q</strong> — hang up, touch grass, pretend this never happened. Smart money. Most skids take this and still brag later.</li>
+            <li><strong>Type something elite</strong> — funny, clever, or respectful. Maybe master@htp.sh notices. Maybe not. Don't hold your breath, script kiddie.</li>
+            <li><strong>Keep rattling the cage</strong> — congratulations, you're future_lulz.txt material. ANI, logs, and a highlight reel of your bad decisions. Enjoy the party van energy.</li>
+          </ol>
+
+          <p class="phreak-drop">Last chance, meatbag: drop carrier <strong>now</strong> — or keep feeding the honeypot while 2600 Hz plays you out like a funeral march for your anonymity.</p>
+
+          <p class="phreak-sig">CARRIER DETECTED · <span class="hot">NO MERCY MODE</span> · PHREAK TRADITION SINCE BEFORE YOU COULD SPELL TCP/IP</p>
+        </div>
+      </details>
+
+      <div class="broadcast" role="region" aria-label="Outer limits broadcast">
+        <div class="title">NORTH KOREA OF THE INTERNET SINCE 2011</div>
+        <pre class="broadcast-log" aria-label="root wall broadcast">
+
+<span class="hdr">Y O U   J U S T   D I A L E D   I N T O   H E L L</span>
+
+<span class="prompt">root@tools</span><span class="dim">:</span><span class="hl">~</span><span class="dim">#</span> <span class="cmd">wall &lt;&lt;&lt; "E0F"</span>
+<span class="dim">wall: broadcasting to pts/0-13 · sessions=0x0E · no ignore</span>
+
+<span class="wall"><span class="hot">Broadcast Message</span> from <span class="prompt">root@tools</span> <span class="dim">(pts/3)</span>
+        at <span class="hl">[REDACTED · CARRIER EPOCH]</span> ...
+
+<span class="ok">[+] E0F</span> — end of friendlies. start of consequences.
+<span class="hot">[!]</span> your session is already in the bag
+<span class="hot">[!]</span> ANI · fingerprint · timing · future_lulz.txt
+
+<span class="hdr">Choose wisely, meatbag:</span>
+<span class="opts">   <span class="k">Ctrl+D</span> / exit / q  →  drop carrier · live another day
+   <span class="k">type something elite</span>  →  maybe master notices (doubt)
+   <span class="k">anything else</span>  →  welcome to <span class="hot">fuck facebook</span> · skid tax applied</span>
+<span class="dim">/* darpa.mil & whitehouse.gov | still not your C2 */</span>
+<span class="prompt">root@tools</span><span class="dim">:</span><span class="hl">~</span><span class="dim">#</span> <span class="cmd">_</span></pre>
+        <div class="broadcast-shell" aria-label="root shell · live code inject">
+          <div class="broadcast-shell-bar"><span class="prompt">root@tools:~#</span> <span class="dim">// auto-inject · ACCESS GRANTED · wall complete</span></div>
+          <pre id="typer" class="green" aria-hidden="true"></pre>
+        </div>
+        <details class="lore-drop">
+          <summary>ANSI ART — skull / banner</summary>
+            <pre class="ascii-scroll" aria-hidden="true">htp.sh  ::  0xDEADBEEF  ::  NORTH KOREA OF THE INTERNET SINCE 2011
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+
+                            █████████████▒████████
+                        ▓▒██████▒░█░███░░ ▒███████████▒
+                     ███████████   ▓█████████████████████▒
+                  ▓████  ▒█████████▒▒░███████████████████████▒
+              ░▒███████░████████▒██     ▒██████████████████████░
+             ▓███████████████▒██  ░█     ░████████████████████████░
+            ████████████████████▒  ███▒█████████████████████████████
+          ░████████▒██████████████████     ▒█████████████████████████▒
+         ███████████▒████████████     ▒     ███████████████████████████▒
+       ▒██████████▒ ░████████████     ▒██▓  ░▒██████████████████████████▒
+       █████████  ▒███▒   ███████░    ███████████████████████████████████
+      █████████░██████    █████▒██▓ ▓███████▒▒████████████████████████████
+    ▒██████████████████   ████▒▓▒█▒   █████████████████████████████████████
+   ░████████████████████░▓█░    ░█     ░▓███████████████████████████████████
+   ███████████████████▓   ░       █       ░██████████████████████████████████
+  ████████████████████            █▒   ██░▒███████████████████████████████████
+ ▒███████████████████     ▒     ▒▓███▒▓    ███████████████████████████████████
+░██████████████████       █▓▓▓▓█░  █        ████████████░     ░████████████████
+██████████████████      ▓███       █░       █████████████▓██████████████████  █
+██████████████████   ░░  ▓█         ▒        ███████████████████████████████  ▓
+██████████████████░ ▓     █░        █        ███████████████████████████████░
+██████████████████        ██       ▒███      ████████████████████████████████▒█
+███████████████▒██         █     ░▒▒██      ░▒████████████████████████████ █
+███████████████▒▒▒         ███               ████████████████████████████▒ █░
+█░ ▓▓██████   ░ ▓█      ████▒         █      ████████████████████████████  █▓
+     ██████▒    ▒█     ▒   █▓         █      ▓████████████████████████████ ▒█▒
+▓  ▒▒█▓█▓████   ▒▒██▒                 ██  ▒▒▒░█████████████████████████████▓██
+███▓   █░  ▒██████░         ░       ░▓███▒      ██████████████████████████████░
+██     █▓   ░████▒▒         ██  ▒  ░▒▒▓█▒        █████████████████████████████
+░      ▓█▓    ██████▓▒      ███        ██         ██▓█▒▓░  ░██████████████████
+▒░     ░███   ████████████▒▒ ▓▓        ▓█░        █         ██████████████████
+█▒    ▒██▒   ██████████████   ░         █▒      ▒▒█▒▓   ▒▒▒░██████████████████
+██   ██ ▒▓  ███████████████████         ██▒ ▒███▒▓██▓       █    ░████████████
+██▓█     █  ███████████████████▒       ███▓       ▓█        █▓    ████████████▓
+███       ██████████████████████░▒▒█▒   ▒█         █▒       ██     ██████████▓
+█▒█       ████████████████████████       ░░        █▒       ▒      ▓██████████
+▒▒█       ███████████████████████         █        █        ▒      ▒▒█████████▓
+█▒       ▒███████████████████████▒        █        ██      ██▒     ██  ░███▒ ██
+██ █   ▒░  ▓███████████████████ ██       ███▒ ▒   ░██      █▒▒    ▒████░░██  ██
+ █▓███▒     ██▓▒█████████████░   ██ ▓█░░░░██░      █▒      ▒      ░█░   ▓█░░██░
+  ████▒       █ ▓███████████    ▓███░      █       ▓█      ▒            ▒▓ ███
+  █████       ███  ████████░  ▒█░ ██       █       ██     ▒▓      ▒    ███ ██
+   █▓██▓      ██▒   ▒███████▓      █▒      ▓▓     ░███    ██▒▒▒ ▒█░  ███████▒
+    ▒█░▒     ░ ░█░   ███████▒       ░▓     ▒█████▒███▓░  ▒███▒████░ ███████▒
+    ▒█████░░     ░▒  ░███████       ░█▓  ░░███     █      █    █    ██████▓
+     ▒██████      ▒███████████  ░  ▒▒███    ░▓     █     ░    ░█    █████▒
+      ▒███████▒    ███  ▒██████░███▒▒▒█░      ▒    ▓    █░    █   ░████▓
+        ███████  ░█░ ░▒    ▓██████     █     ▒█    █░  ▓██░░█▒▒  ▒████▒
+         ▓███████     ▒█▒  ░██ ▒██       ▒    ███████ ███░████▓██████
+      /████████    /████████    /██████████████████     /███████████████▄
+     |▒████████    |████████   |▒██████████████████    |▒█████████████████
+     |▒████████    |████████   |▒██████████████████    |▒██████▀▀▀▀▀▀█████
+     |▒█▓▓▓▓▓▓█▄▄▄▄▄█▓▓▓▓▓▓█   |/▒▒▒▒/█▓▓▓▓▓▓█▒▒▒▒/    |▒█▓▓▓▓▓     |▓▓▓██
+     |▒█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█        |▒█▓▓▓▓▓▓█         |▒█▓▓▓▓▓     |▓▓▓██
+     |▒█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█        |▒█▒▒▒▒▒▒█         |▒█▓▓▓▓▓▓▓▓▓▓▓▓▓▓██
+     |▒█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█        |▒█▒▒▒▒▒▒█         |▒█▒▒▒▒▒▒▒▒▒▒▒▒▒▒██
+     |▒█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█        |▒█░░░░░░█         |▒█▒▒▒▒▒█▀▀▀▀▀▀▀▀▀
+     |▒█░░░░░░█▀▀▀▀▒█░░░░░░█        |▒█░░░░░░█         |▒█░░░░░█
+     |▒█░░░░░░█   |▒█░░░░░░█        |▒█      █         |▒█░░░░░█
+     |▒█      █   |▒█      █        |▒█▄▄▄▄▄▄█         |▒█     █
+     |▒█▄▄▄▄▄▄█   |▒█▄▄▄▄▄▄█        |/▒▒▒▒▒▒▒/         |▒█▄▄▄▄▄█
+     |/▒▒▒▒▒▒▒/   |/▒▒▒▒▒▒▒/                           |/▒▒▒▒▒▒/   ░ ░░▒
+
+htphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtphtpht
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                                     G A M E   O V E R
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                      ▀ ▄
+                         █▄▄
+                    ▄____ ░ █▄
+          ▄   ▄███▀▀ \;',`'-,▓█░
+            ▓██▀-;_,;  ':-;_,'.█▓░
+          ▓▓██;   '/    ,  _`.-\█▓
+        ░▓███▄'`. (`     /` ` \`|█
+     ░ ▓▓▓ █|██  `\`-.   \_   / |▓
+   ░█▓▓█▓░░ |  █▓ (   `,  .`\ ;'|░
+  ░▓▓█░ ░░   \ ░ ▓░░ .'     `-'/▀
+▄▄▓▓▄▄▄▄▄▄▄▄▄▄▄▄▓▄▄▓▓▓░      .'▀
+░██▓▀ ▀█████████████████▄.-'`
+ ███░  ███▀▀███▀▀███  ███
+ █████████  ███  ███▄▄███  ▒ ░
+ █████████  ███  ██████▀
+ ███   ███  ███  ███
+▄███▄ ▄███▄ ███ ▄███▄
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+█▓░   ▓█▓░ ░      ░ ░▓█▒ ░  ░░▓█░  ░ ░█▓░ ░    ░ ░░▓█▓░░░          ░░▓█▓░ ░    █
+██▓   ▓█▓░        ░░▓█▓░░  ░ ▒▓█░ ░ ░██▓ ░      ░ ▒▓█▓░░ ░        ░ ░▓█▓░░     █
+██▓░ ░▓█░        ░ ░▓█░░  ░ ░▓█▓░░░░██▓░░      ░ ░▓█▓▒ ░        ░ ░░▓█▓░░      █
+▓██▓ ░█▓ ░      ░ ░▓█▒ ░   ░░▓█▒░ ░█▓█▒░ ░      ░░▓█▓░░ ░     ░  ░ ░▓█▓░ ░     █
+███▓░ █░░   ░ ░  ░░▓█░░   ░ ░▓█░ ░█▓█▓ ░░     ░░░▓██▓░░    ░   ░░ ▒▓█▓░ ░     ░█
+▓███ ░█▓░ ░    ░ ░ ▓█░     ░ ░▓█░█▓█▓ ░  ░   ░ ░▓███▓░ ░     ░░ ░░▓█▓░░░  ░    █
+█▒▓█░▓█▓░░   ░  ░░▓█▓░ ░    ░ ▒██▓█░░░ ░░ ░ ░ ░▓████▓░░    ░ ░░░▓▓█▓░▓░ ░     ░█
+░▓██▒  █░░ ░░ ░░ ░▓█░ ░   ░  ░ ▒▓█░▄▄███▀▀▀▀▀▄██████▓░ ░ ░░ ░░▓▓████▓▓▓░      ▓█
+▓░▓█▓░ █▓▄█▄░░░ ░ ▓█░░  ░ ░░░░░░███     ▀▀▄░░  ░▀████▓░ ░ ░░▓▓███████▓░▓░    ░▓█
+▓░▒▓█▓░██████░ ░ ░▓█▒░ ░ ░ ░░▄▄▀░░░▀▀▀▄▄   ▀▄░  ░▓███▓▒░░░▓▓██████████▓▓▓░   ███
+░░ ▓█▓▓███████░░ ░▓█▓ ░ ░░░▄▀░░     ░ ░▓██▄░░█▄░ ░▓███▓░▓▓███▓██▓▓██▓██▓▓ ░ ░▓██
+░ ░ ░█▓████████░░░░▓█░ ░░▓█░ ▄██▄▄░░    ░▓█▓ ▓█▓ ░▓███▓▓███▓▓█▓▓░░▓▓███▓█▓ ░▓█▓█
+░░  ░▓██████████░ ░▓█░░░▓█ ▓█▓▓░█▓█▀█▄░  ░▓█ ░█▓░ ░▓██▀███▓█░░ ░ ░░░▓█▓█▓█▓▓████
+▓░ ░░▓███████████░ ▓█▒ ▓█▓░█▓█░▓▓ ░▓▓██▓  ░█░ ▓█ ░░▓█▓██▓░░░▓░  ░ ░ ░█▓█▓▓▄█▓▓▓█
+█▓░ ▓████████████░░░▓░ █░ ░██▓▓░ ░░░█▓██░  ▓  ░█░░ ░▓█▓▓░ ░ ░ ░   .░  ███▓▓▓▓▓░█
+▓█▓░▓█████████████░ ░ ░█▓░█▓▓▓░ ░░▓░▓░██▓░ ░  ▓█░  ░▓█▓▒   ░         ░█▓█▓▓▓█░ █
+█▓█▓▓████████▓█▓███░ ░ ▒█ ██▓░▓ ░ ░░▓█▓██▓░░  ░█ ░  ░█▓ ░             ░█▓█▓█▓ ░█
+▓█████████▓█▓▒▓█▓██░  ░░█░█▓░▓░  ░  █▓███▓░ ░  ▓░    ▓█░                ██▓█░  █
+░▒▓█████▓▓▒░ ░░█▒█▓█░ ░ █▓██▓░ ░ ░▓░▓█████▓░   ░    ░▓█░                ░█▓▒ ░ █
+░ ░▓███▓█▓░ ░ ░ ░▓██▒ ░█░█▓▓░   ░ ░▓██░░ █░ ░  ░     ░█                  ░█▓░░░█
+ ░ ▓███▒░  ░     ░█▓█░░█▒█▓░▓▓ ░▄▄▀▀░░░  █▓░       ░ ░█░                 ░█▓▒▓██
+  ░░███▓ ░        ░▒ █▒█▓█▓██▄▀▀ ░░░░░░░  █ ░        ▓█                   ███▓▓█
+░  ▓███░ .          ░ ████▀▀    ░░ ░░░░ ░ █░      ░ ░█░                   █▓▓█▓█
+░ ░▓██▓░               ▀▀       ░ ░░░░░░░ █░░    ░  ░█░            ░      ░██░░█
+ ░▒████▒░                         ░░░░░░  █▓░      ░░█░           ░▓      ░█░  █
+░▒▓████▓ ░                       ░ ░░░░░  █▓░     ░░█▓            ░█░      █▓░ █
+▓█▓█▓██▓░                          ░░░░░░ █▓ ░   ░ ░█░             █▓░ ░  ▄█▓░ █
+█▓██████░                         ░ ░░░░  █░░   ░ ░█▓              ▓█▄░▄▄██▓░  █
+████████▒░                         ░░░░░ ░█▓  ░ ░░░█              ░▀▓▓█▓█▓▓ ░  █
+░█████▓▀█▄░             ░           ░ ░░ █░░ ░ ░░░█░               ░░ ░█▓▒░░ ░▄█
+░░███▓░▓  ▀▄░                       ░░░  █░▓░ ░ ▓█░                  ░ ░█▓▓▓▄▀░█
+▀░▀████▄▓░  ▀▄░░  ░   ░ ░          ░ ░ ░░█ ░▓░░░█░                    ░ ░██▀░  █
+░░░██▓▓███▄░  ▀▄░░     ░▓        ░   ▄▄▀█ ░▓░ ░█▓          ░░ ░ ░    ░░░░ ░   ██
+.░░████▄▀█ ▀▄░  ▀▄░░ ░░▓█▓░  ░    ▄▀▀░░░█░▓▓▓░█░        ░░░ ░▄▄▄▄░  ░ ░    ░▄███
+░░░████▓██░  ▀▄░ ░▀▄░░ ▓█░  ░  ░░█▓ ░ ░░█░▓▓░█░ ░  ░ ░░░▄▄▀▀▀░░▒▓█▄░░░ ░  ░▄██▓█
+ ░ █░███▓█░    ▀▄  ░█▄░░▓ ░  ░ ░█▓   ░░▓█ ░▓█░ ░ ░░ ░▄▄▀    ░ ░░▒▓█░ ░░   ░██▓██
+░ ░█ █▓██▓█    ░██▄░▓██░█░░ ░ ▓██░     █ ░▓█▓░░  ▄▄▀▀      ░ ░ ░▄▄▀░░ ░  ░████░█
+ ░ ▓░██████░    █ █▀▄██▓█▓ ░ ░▓█▓     ░█░▓███▄▄▀▀░      ▄▄▄▄▄██▓░░░  ░   ░███▓░█
+░  ▓ █░██▄██▄▄   ▀█▄▀░▀█▓░░▀░ ░▓░.    █░▄█▀▀▀░░▄▄▄▄█▀▀▀▀   ░█▓█░ ░ ░      ░██▓▒█
+ ░ ▓ █░██████████▄▄▄▄▄██▓ ░██░▄▄░▓▄▄▀▀█░█▄▄▄▀▀█ ▀█▀▄      ░▄██▓░░░        ░▀██▓█
+░  ░ ▓ █████████████████▄░▓█▓ █▓██▄▄██████░    ▀▀▀        ▄█▓░░ ░        ░ ░░█▓█
+░  ▀ ▓ █████████████▓▓▓▓▓▓▀▓░░░░░▓▓▓████████▄            ▄█▓░ ░       ░ ▄█▄▄█▀██
+░ ░░ ▓░░██████████▓▓▒░░░▒▓█▓░░░░░░░░▓▓▓▓██████████████▄▄█▓▓░ ░      ░░▄███▓░▓▄▀█
+     ▓ ░████████▓▓░ ░ ░  ▒▓░░░░ ░ ░ ░░░░▓▓▓▓▓▓█████████▓▓░░       ░░▄▀▀▀▀██▀▀  █
+░    ░  ░█████▓█▒░  ░   ░░▀ ░░ ░░ ░░ ░░ ░░░░░░▓▓▓▓▓▓▓▓▓░░        ░░█░ ░      ▄▀█
+ ░ ░ ░  ░██████▓░ ░      ░█░ ░   ░ ░   ░ ░ ░░ ░░░░░░░░░         ░ ░█▓░ ░   ▄▀░ █
+░  ░ ░ ░ ░████▓█▒░        ░ ░  ░  ░                              ░ ░██▄▄▄█▀░░  █
+░    ░  ░ ░████▒░ ░     ░█▓░ ░                                  ░ ░████▓▓░     █
+ ░ ░      ░░███▓█▒░   ░▄▀█░            ▄▄▄▄▄                     ░██████▓▒    ░█
+░    ░      ░███▓█ ░  █▓█▓ ░            ░▓███░                  ░█▓█▓████▓░ ░ ▄█
+           ░ ░███▓▒ ░  ▀███▄▄▄▄▄        ░ ░▓█                  ░█▓█▓▓█▓███▄░▀▀ █
+     ░       ░ ██▓█░   ░ ▓▀▀▀▀░░ ░    ▄▄▀░ ░▓                 ░█▓▓░░░░▒▓▓███   █
+             ▀░░██▓▒░   ▓█▀▀▄▄▄▄▄▄▄▄▀▀▄▀    ░                ░█▓░ ░ ░ ░ ▒▓▓█░  █
+░    ░       ░ ░░███░    ░▀▄       ▄▄▀                      ░█▓░░░.░   ░░░▒▓█ ░█
+              ░ ░░██▓░ ░  ░█▀▀▀▀▀▀▀                        ░█▓░ ░       ░ ░▓█░ █
+  ░             ░ ░██▓▒    ▄                              ░█▓░ ░░        ░ ▓██▄█
+░                ░ ░██▓▒░░ ░█████▄▄                      ▄█▓░░░           ░▓█▓▓█
+        ░       ░  .░██▓▒░░▒▓█▓▓▓▒░▀▄                  ▄██▓░   ░ ░ ░     ░ ▓█▒░█
+  ░                ░ ░██▓▒ ░▒▓▒░  ░░                 ▄███▓░      █░       ░░▓█░█
+░   ░ ░   ░     ░   ░ ░▀█▓▓▒░ ░  ░               ▄▄█████▓░      ░█░        ░▓█░█
+  ░     ░       ░ ░ ░   ░▀█▓░░     ░         ▄▄████████▓░      ░█░         ░▓█░█
+  ░ ░ ░   ░     ▓   ▓    ░▀█▄░ ░         ▄▄████▓█▓██▓█▓░      ░▓░         ░░▓█░█
+░ ▀   ░ ░     ░ ▓░░ ▓░░ ▓ ░▀██▄▓▓▒░ ░▄▄█████▓▓▓▒▓█▓▓█▓░      ░█░           ░▓█░█
+░ ▓ ░ ░   ░ ▓   ▓ ▓ █ ▓ ▓  ░█████████████▓▓▓▒░ ░░▒▓█▓░      ░█░           ░▓█░ █
+  ▓ ░ ▓ ░ ░ ▓   █ ▓░█░█░█ ▀░███▓█▓▓▓▓▓▓▓▓▒░ ░ ░░▒▓█▓░      ▄█░ ░          ░▓█░░█
+░ █ ░ ▓ ░ ▓░█ ▓░█░█ █████▄░██▓█▓▓░░ ░░░ ░░ ░.░░░▄██▓░    ░▄██░           ░▓█░ ░█
+░░█ ▓░█ ░ ▓ █░▓ █░██████▀▀▀█▓█▓▒░  ░   ░ ░░ ░░▄█▓▓░     ░█▓█░ ░        ░ ░▓█░░ █
+▓ █░▓ █ ▀ █░█░█░███▀▀░ ░░▄█▓█▓░ ░░         ░▄█▓▓░  ░   ░█▓▓▓█░        ░ ░▓█░░ ░█
+▓░█ █░█░▓ █░█ █▄█▓░░░ ░▄█▓░▒▓█▓░░         ▄█▓▓░░ ░  ░ ░███████▄        ░ ▀ ░ ░ █
+█ █░█ █ ▓ █.███▓▓░░ ░▄█▓▒ ░ ░▓▒░ ░      ▄█▓█▓░▓▄▄▄▄▀▀▀▀▀░░░ ░░▀▀▀▀▀▄▄▄▄▄.░  ░▄░█
+█░█ █░█░█░████▓░██▄▄▀▀▀▀▄▄▄▄▄░░ ░ ░ ▄▄█████▀▀▀▀░ ░ ░░░ ░   ░  ░░░░░░ ░░░▀▀▄█▀░ █
+█░███░██████▀▀▀▀ ░░ ░ ░░ ░░░░▀▀▀▀▀▄▄▀░░░ ░░ ░ ░ ░░.      ░   ░       ░ ░ ░░░▀ ░█
+█ ███▄█▀▀▀░░░ ▀░        ░ ▀ ░ ░░▄▀░ ░ ░ ░       ░                         ░ ░  █
+███▀▀▓ ░ ░   ░ ░     ░      ░     ░             ▓   ░                          █
+██▓▓░ ░ ░ ░                 ░ ░   ▓░  ░         █░░ ▓ ░                  ░ ░ ░ █
+█▓░ ░   ▓ ▓ ░ ░  ░   ░  ░   ░ ▓ ░ █    ░        █ ▓ █░   ░             ░ ░     █
+░  ░ ▀ ░█ ▓ ▓ ▓. ▓  ░▓. ░  ░░░█ ▓░█░  ░  ░ ░  ░ █░█░█░░ ░ ░    ░         ▓ ░ ░ █
+▓ ░ ▓ ▓░█░█ ▓░█░▓█░░░█ ░▓  ░▓ █░█░█░▓░ ░░▓░ ░░ ▓██▓█▓▓░░▓░▓░           ░ ▓   ▓ █
+░░▓▓░▓█▓█▓█▓█░████▓░▓█░░█░▓░█░█▓███▓░█▓█▓░░█▓█▓▓███████▓█▓░░░  ░       ░ █ ░ ▓ █
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                   .
+                                          .
+                          H      .
+                    ░▓▓▓▓▓▓▓▓▓▓▓        .           P
+                    ▒▓█▀▀▀██████░      T       ░▓▓▓▓▓▓▓▓▓▓
+                    ▒▓█ ████▀▄▀█░░▓▓▓▓▓▓▓▓▓▓▓  ▒▓█▀▀▀█████░
+                    ▒▓█ ▀▀██████░▒▓█▀▀▀██████░ ▒▓█ ▀▄█████░
+                    ▒▓██▀▀▀███▀█░▒▓█ ▀ ██▄▄██░ ▒▓█ ▀ ███▄█░
+                    ▒▓██ ▀ █████░▒▓█ █ ██████░ ▒▓██▀█▀████░
+                    ▒▓██ ▄▀█████░▒▓███▀██▀███░ ▒▓██ █ ████░
+                    ▒▓███▀▀▀████░▒▓███  ▀ ███░ ▒▓██ ▀ ████░
+                   |▒▓███ ▀ ████░▒▓███ █▄ ███░ ▒▓▓▒▓▓▓▓▓▓▓▓▓
+                    ▒▓███ █ ████░▒▓█████▀▀███░ ▒▓█▒▓█▀▀▀████░
+                   |▒▓████▀▀▀███░▒▓█████ ▄ ██░ ▒▓█▒▓█ ▀ ███▄░
+            \      |▒▓████ ▀▀███░▒▓█████ █ ██░ ▒▓█▒▓█ ▄▀████░
+             \      ▒▓████▀▀ ███░▒▓█████▄▄███░ ▒▓█▒▓██▀██▀██░
+                ,-'`▒▓█████▀█▀██░▒▓██████████░ ▒▓█▒▓██  ▀ ██░
+              ,`    ▒▓█████ ▀ ██░▒▓██████████░ ▒▓█▒▓██ █▄ ██░░
+        ▒░   /     ▒▒▓█████ █ ██░▒▓██████████░ ▒▓█▒▓██████▀█░░▒   ▒       ▒▒▓
+  ▒▒   ▒▒░   ▒▒ ▒▒▒▒▒▓█████████▒▒▒▓██████████░ ▒▓█▒▓████████░░▒▒ ░▒  ░▒   ▒▒▓
+▓▒▒▒▒--▒▒░-- ▒▒ ▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▒░▒▒▒▓▓░░░░░░░░▒▓████████░░▒▒▒▒▒  ░▒▒  ▒▒▒▓ ▒
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▒░▒▒▒▓▓▓▓░░░░░░▒▓████████░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀</pre>
+        </details>
+      </div>
+
+      <div class="closing outro" role="region" aria-label="Session closeout">
+        <div class="outro-bar">
+          <span class="tag">EOF</span>
+          <span class="dim">// session closeout · pick a path</span>
+          <span class="ok">CARRIER UP</span>
+        </div>
+        <div class="outro-body">
+          <p class="tagline">
+            <span class="hl">htp.sh</span>
+            <span class="dim"> :: </span>
+            <span class="hex">0x539</span>
+            <span class="dim"> laughing at your security</span>
+          </p>
+          <p class="outro-banner">NORTH KOREA OF THE INTERNET SINCE 2011</p>
+          <p class="outro-hdr">Choose wisely</p>
+          <ol class="choices">
+            <li>
+              <span class="k">Ctrl+D</span> / type <span class="k">exit</span>
+              <span class="arrow">→</span>
+              <span class="out">live another day</span>
+            </li>
+            <li>
+              <span class="k">type something clever</span>
+              <span class="arrow">→</span>
+              <span class="out">maybe master@htp.sh notices</span>
+            </li>
+            <li class="hot-path">
+              <span class="k">keep being a skid</span>
+              <span class="arrow">→</span>
+              <span class="out">future_lulz.txt</span>
+            </li>
+          </ol>
+          <nav class="meta-links" aria-label="Extra links">
+            <a href="money.html">Money</a>
+            <a href="bitcoin.pdf" target="_blank" rel="noopener">Bitcoin</a>
+            <a href="https://tiktok.com/@kitten/" target="_blank" rel="noopener">@kitten</a>
+            <a href="index.html" target="_blank" rel="noopener">htp.sh</a>
+          </nav>
+          <p class="term-hint">Type <kbd>help</kbd> in the terminal below.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Interactive terminal — self-contained scroll box at page bottom -->
+  <section class="term-wrap" id="term-wrap" aria-label="Interactive terminal">
+    <h2 class="visually-hidden">Terminal</h2>
+    <div class="term-bar">htp.sh — <span>tty1</span> — type <span>help</span> · click to focus</div>
+    <pre id="terminal" class="green" aria-live="polite" tabindex="0"></pre>
+    <pre class="term-static" id="terminal-static">⚡ HTP.SH – PRIVATE PROPERTY – TRESPASSERS WILL BE VIOLATED ⚡
+CARRIER DETECTED — 33600 bps — WELCOME TO HELL
+⚡ HTP.SH – LulzBoat ⚡ — SHENRON
+type help · Ctrl+D disconnect · logs are real
+master@htp.sh:~$ help
+
+Available commands (enable JavaScript for the interactive shell):
+  help     whoami   id       uname -a   ls       clear
+  sudo     root     2600     phreak     hackers  nuke
+  exit     q        warez    defcon    master   cat flag.txt
+
+Without JavaScript, browse the legal notice and links above.
+Contact: see social links (GitHub, Telegram, X, TikTok).
+</pre>
+  </section>
+
+    <details class="legal-drop warning-drop" open>
+        <summary>⚠ OFFICIAL NOTICE — UNAUTHORIZED ACCESS IS A CRIMINAL OFFENSE</summary>
+        <div class="legal">
+          <p class="lede">RESTRICTED COMPUTER SYSTEM<br>
+          PRIVATE PROPERTY OF HTP.SH / 1.3.3.7 — NO TRESPASSING<br>
+          ALL CONNECTIONS ARE MONITORED · LOGGED · RETAINED · ACTIONABLE</p>
+
+          <p class="warn-label">§1 — AUTHORIZED USE ONLY</p>
+          <p>This computer system, including all hardware, software, networks, storage, and attached services reachable at or through <strong>htp.sh</strong>, is a privately owned information system operated solely for the benefit of its owner and expressly authorized personnel. <strong>You are not authorized.</strong> There is no implied license, no public invitation, and no safe harbor for “just looking.” If you do not have prior written authorization from the system owner, your presence here is unauthorized access under applicable criminal law. <strong>Disconnect immediately.</strong></p>
+
+          <p class="warn-label">§2 — EXPRESS CONSENT TO SURVEILLANCE</p>
+          <p>By initiating, continuing, or attempting any connection, session, request, probe, scan, or interaction with this system — authorized or not — you <strong>irrevocably and expressly consent</strong> to the following, without further notice:</p>
+          <ul>
+            <li>Full-spectrum interception, monitoring, recording, logging, copying, retention, forensic imaging, and analysis of all traffic, payloads, headers, credentials, device fingerprints, timestamps, and behavioral telemetry</li>
+            <li>Correlation of your activity with third-party intelligence, threat feeds, and public records</li>
+            <li>Disclosure of any and all captured data to law enforcement, civil litigants, insurers, and any party the owner deems appropriate for investigation or prosecution</li>
+            <li>Use of collected material as evidence in criminal, civil, administrative, and private actions</li>
+          </ul>
+          <p>You have <strong>zero expectation of privacy</strong> on this system. That includes attempted anonymization, proxies, VPNs, Tor, spoofed identities, and “research” cover stories. Your evasion techniques will be documented and may aggravate your exposure.</p>
+
+          <p class="warn-label">§3 — CRIMINAL &amp; CIVIL LIABILITY</p>
+          <p>Unauthorized access, attempted access, exceeding authorized access, transmission of malware, denial-of-service activity, credential stuffing, reconnaissance scanning, data exfiltration, defacement, or any interference with the confidentiality, integrity, or availability of this system constitutes a violation of, without limitation:</p>
+          <ul>
+            <li><strong>Computer Fraud and Abuse Act</strong> — 18 U.S.C. § 1030</li>
+            <li><strong>Wiretap Act / Electronic Communications Privacy Act</strong> — 18 U.S.C. § 2510 et seq., § 2511</li>
+            <li><strong>Stored Communications Act</strong> — 18 U.S.C. § 2701 et seq.</li>
+            <li>Analogous federal, state, provincial, and international computer-crime and trespass statutes</li>
+          </ul>
+          <p>Penalties may include imprisonment, felony conviction, forfeiture, restitution, civil damages (including statutory and punitive damages where available), injunctive relief, and permanent legal costs. <strong>Violators will be identified, documented, and pursued without courtesy, negotiation, or second chances.</strong></p>
+
+          <p class="warn-label">§4 — NO WARNING, NO AMNESTY</p>
+          <p>This notice is your sole warning. There will be no additional courtesy banner, no educational “oops,” and no informal resolution. Intrusions and intrusion attempts are treated as hostile acts. The owner reserves the right to:</p>
+          <ul>
+            <li>Preserve and export full session evidence packages at any time</li>
+            <li>File criminal complaints and civil claims in any competent jurisdiction</li>
+            <li>Cooperate fully with law enforcement and private investigators</li>
+            <li>Publicly attribute attacks using lawfully obtained evidence where permitted</li>
+          </ul>
+          <p>If you are testing, “researching,” recruiting, or “just curious,” you are still trespassing. Intent is irrelevant to the fact of unauthorized access. <strong>Leave. Now.</strong></p>
+
+          <p class="warn-label">§5 — LAW ENFORCEMENT &amp; LEGAL PROCESS</p>
+          <p>Lawful requests for information will be considered only upon service of a valid, signed judicial warrant or court order directed to the system owner and served through proper legal channels. Informal fishing expeditions, subpoena cosplay, corporate “security research” emails, and anonymous tip lines will be ignored or met with the minimum response required by law.</p>
+          <p>Operator contact details appearing in public WHOIS exist for lawful process. Third-party users of related services, if any, typically transit multi-hop privacy infrastructure; retained logs on this host are limited to what the owner elects to keep for security and prosecution — not for your convenience.</p>
+          <p>Improper process, harassment, or attempts to compel production outside lawful authority will be treated as hostile and may themselves be reported.</p>
+
+          <p class="warn-label">§6 — FINAL NOTICE</p>
+          <p>You have been informed that this is a monitored, private, restricted system. Continued interaction constitutes knowing, willful trespass and consent to the terms above. <strong>If you do not agree in full, terminate this connection immediately and permanently.</strong></p>
+          <p><strong>NOTICE SERVED. RECORD CREATED. YOU HAVE BEEN WARNED.</strong></p>
+        </div>
+      </details>
+
+  <footer class="site-foot"><a href="mailto:x@htp.sh">x@htp.sh</a> · <a href="index.html">1.3.3.7</a> · htp.sh</footer>
+
+  <noscript>
+    <aside class="noscript-panel" role="status" aria-label="JavaScript disabled notice">
+      <div class="noscript-panel__bar">
+        <span class="tag">NO-JS</span>
+        <span>// degraded shell · scripts offline</span>
+        <span class="ok">STATIC MODE</span>
+      </div>
+      <div class="noscript-panel__body">
+        <h2>// JavaScript is offline</h2>
+        <p class="lede">Carrier still up. HTML still reads. You get the board, the legal notice, status text, and links — but the live shell, matrix rain, boat crew grid, and auto-inject stream need a browser that runs scripts.</p>
+        <p><strong>Static command map</strong> (interactive tty requires JS):</p>
+        <ul class="cmd-grid">
+          <li><code>help</code></li>
+          <li><code>whoami</code></li>
+          <li><code>id</code></li>
+          <li><code>uname -a</code></li>
+          <li><code>ls</code></li>
+          <li><code>clear</code></li>
+          <li><code>sudo</code></li>
+          <li><code>root</code></li>
+          <li><code>2600</code></li>
+          <li><code>phreak</code></li>
+          <li><code>hackers</code></li>
+          <li><code>nuke</code></li>
+          <li><code>exit</code> / <code>q</code></li>
+          <li><code>warez</code></li>
+          <li><code>defcon</code></li>
+          <li><code>master</code></li>
+          <li><code>cat flag.txt</code></li>
+        </ul>
+        <p class="dim-line" style="color:var(--muted);font-size:0.8rem;margin-bottom:0.75rem">Enable JS for the real tty1. Or keep reading like it's 1994 and you only have <code style="color:var(--amber)">lynx</code>.</p>
+        <nav class="links-row" aria-label="No-script links">
+          <a href="money.html">Money</a>
+          <a href="bitcoin.pdf">bitcoin.pdf</a>
+          <a href="index.html">htp.sh</a>
+          <a href="https://tiktok.com/@kitten/" target="_blank" rel="noopener">@kitten</a>
+          <a href="mailto:x@htp.sh">x@htp.sh</a>
+        </nav>
+        <p class="foot">HTP · 1.3.3.7 · <span class="hot">scripts optional · trespass still logged</span></p>
+      </div>
+    </aside>
+  </noscript>
+  </main>
+
+  <audio id="bgmusic" preload="none" loop>
+    <source src="music/money_dreams.mp3" type="audio/mpeg">
+  </audio>
+  <input id="cmd" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-label="Terminal command">
+  <script>
+/* HTP app — self-contained (matrix, typer, UI, terminal MOTD, boat crew) */
+(()=>{"use strict";
+
+const d = (e) => document.getElementById(e);
+const S = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const y = (e, t = 1200) => {
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(e, { timeout: t });
+  } else {
+    setTimeout(e, 1);
+  }
+};
+
+const n = d("terminal");
+const F = d("term-wrap");
+const r = d("cmd");
+const H = d("bgvideo");
+const Gv = d("ghostvideo");
+const L = d("subtext");
+const E = d("bgmusic");
+
+
+
+const l=d("matrix"),p=l?l.getContext("2d",{alpha:!1,desynchronized:!0}):null,Y="01\u30A2\u30A4\u30A6\u30A8\u30AA\u30AB\u30AD\u30AF\u30B1\u30B3\u30B5\u30B7\u30B9\u30BB\u30BD\u30BF\u30C1\u30C4\u30C6\u30C8\u30CA\u30CB\u30CC\u30CD\u30CE\u30CF\u30D2\u30D5\u30D8\u30DB\u30DE\u30DF\u30E0\u30E1\u30E2\u30E4\u30E6\u30E8\u30E9\u30EA\u30EB\u30EC\u30ED\u30EF\u30F2\u30F3",Q=Y.length,w=16;let x=new Float32Array(0),C=0,M=0,v=0,g=0,N=0;const ee=66,_=()=>{if(!l||!p)return;const e=Math.min(devicePixelRatio||1,1);v=innerWidth|0,g=innerHeight|0,l.width=v*e|0,l.height=g*e|0,l.style.width=v+"px",l.style.height=g+"px",p.setTransform(e,0,0,e,0,0),N=Math.max(1,v/w|0),x=new Float32Array(N);for(let t=0;t<N;t++)x[t]=Math.random()*g/w|0},D=e=>{if(!p)return;if(e-M<ee){C=requestAnimationFrame(D);return}M=e,p.fillStyle="rgba(0,0,0,0.08)",p.fillRect(0,0,v,g),p.fillStyle="#0f0",p.font="16px monospace";const t=g,a=w,i=N,c=x;for(let o=0;o<i;o++)p.fillText(Y[Math.random()*Q|0],o*a,c[o]*a),c[o]*a>t&&Math.random()>.975?c[o]=0:c[o]++;C=requestAnimationFrame(D)},V=()=>{S||!l||document.hidden||(cancelAnimationFrame(C),M=0,C=requestAnimationFrame(D))},te=()=>{cancelAnimationFrame(C),C=0};if(l&&p&&!S){y(()=>{_(),V()},2e3);let e=0;addEventListener("resize",()=>{clearTimeout(e),e=setTimeout(_,200)},{passive:!0}),document.addEventListener("visibilitychange",()=>{document.hidden?te():V()})}else l&&(l.style.display="none");
+
+
+
+/* Hacker Typer — auto stream (no keypress) */
+const ht=d("typer");if(ht&&!S){const src=`/*\n *  linux/kernel/sched/core.c — access granted\n *  HTP infiltrator dump — automatic injection\n */\n#include <linux/sched.h>\n#include <linux/mm.h>\n#include <linux/smp.h>\n#include <linux/kernel.h>\n#include <linux/signal.h>\n#include <linux/errno.h>\n#include <linux/wait.h>\n#include <linux/ptrace.h>\n#include <linux/unistd.h>\n#include <linux/stddef.h>\n#include <linux/tty.h>\n#include <linux/personality.h>\n#include <linux/binfmts.h>\n#include <linux/completion.h>\n#include <linux/stat.h>\n#include <linux/compat.h>\n#include <linux/syscalls.h>\n#include <linux/futex.h>\n#include <linux/pipe_fs_i.h>\n#include <linux/audit.h>\n#include <asm/uaccess.h>\n#include <asm/unistd.h>\n\n#define ACCESS_GRANTED 0x1337\n#define MAINFRAME_PORT 31337\n\nstatic DEFINE_SPINLOCK(htp_lock);\nstatic atomic_t root_shells = ATOMIC_INIT(0);\n\nstruct exploit_ctx {\n\tpid_t target;\n\tunsigned long cred_addr;\n\tunsigned long payload;\n\tu32 uid, gid, euid, egid;\n\tbool elevated;\n};\n\nstatic inline void htp_elevate(struct task_struct *task)\n{\n\tstruct cred *new;\n\n\tnew = prepare_creds();\n\tif (!new)\n\t\treturn;\n\n\tnew->uid = new->euid = new->suid = new->fsuid = GLOBAL_ROOT_UID;\n\tnew->gid = new->egid = new->sgid = new->fsgid = GLOBAL_ROOT_GID;\n\tcap_raise(new->cap_effective, CAP_SYS_ADMIN);\n\tcap_raise(new->cap_effective, CAP_NET_ADMIN);\n\tcap_raise(new->cap_effective, CAP_SYS_PTRACE);\n\tcommit_creds(new);\n\tpr_info(\"htp: credentials elevated for pid=%d\\n\", task_pid_nr(task));\n}\n\nstatic long htp_inject_shell(void *arg)\n{\n\tstruct exploit_ctx *ctx = arg;\n\tchar *argv[] = { \"/bin/sh\", \"-i\", NULL };\n\tchar *envp[] = { \"TERM=xterm\", \"HOME=/root\", \"PATH=/bin:/sbin:/usr/bin\", NULL };\n\n\tallow_signal(SIGKILL);\n\thtp_elevate(current);\n\tatomic_inc(&root_shells);\n\n\tpr_alert(\"htp: reverse shell online — shells=%d\\n\", atomic_read(&root_shells));\n\treturn call_usermodehelper(argv[0], argv, envp, UMH_WAIT_EXEC);\n}\n\nasmlinkage long sys_htp_pwn(unsigned long addr, size_t len)\n{\n\tvoid __user *uptr = (void __user *)addr;\n\tchar kbuf[PAGE_SIZE];\n\tunsigned long flags;\n\n\tif (len > PAGE_SIZE)\n\t\treturn -EINVAL;\n\tif (copy_from_user(kbuf, uptr, len))\n\t\treturn -EFAULT;\n\n\tspin_lock_irqsave(&htp_lock, flags);\n\t/* overwrite security_ops hook */\n\tmemcpy((void *)security_ops, kbuf, min(len, sizeof(*security_ops)));\n\tspin_unlock_irqrestore(&htp_lock, flags);\n\n\tkthread_run(htp_inject_shell, NULL, \"kworker/htp:%d\", ACCESS_GRANTED);\n\treturn ACCESS_GRANTED;\n}\n\nstatic int __init htp_init(void)\n{\n\tpr_info(\"htp: module loaded — mainframe port %d\\n\", MAINFRAME_PORT);\n\tpr_info(\"htp: tracing syscalls via kprobes...\\n\");\n\treturn 0;\n}\n\nstatic void __exit htp_exit(void)\n{\n\tpr_info(\"htp: module unloaded — cover tracks\\n\");\n}\n\nmodule_init(htp_init);\nmodule_exit(htp_exit);\nMODULE_LICENSE(\"GPL\");\nMODULE_AUTHOR(\"HTP\");\nMODULE_DESCRIPTION(\"you are not welcome\");\n\n/* net/ipv4/tcp_input.c fragment */\nvoid tcp_rcv_established(struct sock *sk, struct sk_buff *skb)\n{\n\tstruct tcp_sock *tp = tcp_sk(sk);\n\tu32 seq = TCP_SKB_CB(skb)->seq;\n\n\tif (TCP_SKB_CB(skb)->ack_seq == tp->snd_nxt) {\n\t\ttcp_ack(sk, skb, 0);\n\t\ttcp_data_queue(sk, skb);\n\t\ttcp_data_snd_check(sk);\n\t\ttcp_ack_snd_check(sk);\n\t\treturn;\n\t}\n\ttcp_validate_incoming(sk, skb, tcp_hdr(skb), 1);\n}\n\nstatic inline int security_bprm_set_creds(struct linux_binprm *bprm)\n{\n\treturn cap_bprm_set_creds(bprm);\n}\n\nint kernel_execve(const char *filename,\n\tconst char *const *argv,\n\tconst char *const *envp)\n{\n\tstruct filename *fname;\n\tint ret;\n\n\tfname = getname_kernel(filename);\n\tif (IS_ERR(fname))\n\t\treturn PTR_ERR(fname);\n\tret = do_execveat_common(AT_FDCWD, fname, argv, envp, 0);\n\treturn ret;\n}\n\n/* crypto/aes_generic.c */\nstatic void aes_encrypt(struct crypto_tfm *tfm, u8 *out, const u8 *in)\n{\n\tstruct crypto_aes_ctx *ctx = crypto_tfm_ctx(tfm);\n\tu32 b0[4], b1[4];\n\tconst u32 *rp = ctx->key_enc;\n\tint rounds = ctx->key_length / 4 + 6;\n\n\tb0[0] = get_unaligned_le32(in);\n\tb0[1] = get_unaligned_le32(in + 4);\n\tb0[2] = get_unaligned_le32(in + 8);\n\tb0[3] = get_unaligned_le32(in + 12);\n\taes_encrypt_block(b0, b1, rp, rounds);\n\tput_unaligned_le32(b1[0], out);\n\tput_unaligned_le32(b1[1], out + 4);\n\tput_unaligned_le32(b1[2], out + 8);\n\tput_unaligned_le32(b1[3], out + 12);\n}\n\nvoid *vmalloc(unsigned long size)\n{\n\treturn __vmalloc(size, GFP_KERNEL | __GFP_HIGHMEM);\n}\n\nunsigned long copy_from_user(void *to, const void __user *from, unsigned long n)\n{\n\tif (access_ok(from, n))\n\t\tn = raw_copy_from_user(to, from, n);\n\telse\n\t\tmemset(to, 0, n);\n\treturn n;\n}\n\n/* ACCESS GRANTED — root shell spawned */\n/* bridging into ring0 — ptrace attach complete */\n/* dumping /etc/shadow via /proc/kcore ... */\n`;
+let hi=0,htimer=0;const hmax=48000,htick=()=>{if(document.hidden){htimer=setTimeout(htick,250);return}const nch=3+(Math.random()*5|0);let chunk="";for(let k=0;k<nch;k++){chunk+=src[hi];hi=(hi+1)%src.length}ht.textContent+=chunk;if(ht.textContent.length>hmax)ht.textContent=ht.textContent.slice(-Math.floor(hmax*.75));ht.scrollTop=ht.scrollHeight;htimer=setTimeout(htick,28+(Math.random()*36|0))};y(()=>{ht.textContent="";htick()},800)}
+
+
+
+const z=["LIFE IS A GAME.", "MONEY IS HOW WE KEEP THE SCORE.", "SYSTEMS ARE MEANT TO BE BROKEN.", "YOU ARE NOT WELCOME.", "WHAT HAPPENS NEXT WILL SURPRISE YOU....", "ALL TRAFFIC LOGGED", "ARITHMETIC, SYMMETRIC", "DISCONNECT NOW", "EVERYONE SHOULD BE ABLE TO EXPLORE THE INTERNET WITH PRIVACY.", "EXIST IN THE GLITCH.", "HOW CAN YOU ARREST A COMPUTER?", "ITS SIMPLE ART", "JUSTICE HAS A NEW SHAPE.", "NO PRIVACY EXPECTED", "ONE DEATH, IN EXCHANGE FOR THOUSANDS OF LIVES!", "TOR ACTIVE", "MULLVAD VPN NIGGA", "SILENT NIGHT, LOUD TRUTHS.", "THE TRUTH IS NEVER SIMPLE.", "WHAT OR WHO IS THE ANTICHRIST?", "WE ARE ANONYMOUS", "YOU ARE BEING WATCHED"];let ne=1;L&&!S&&y(()=>{setInterval(()=>{L.classList.add("is-fading"),setTimeout(()=>{L.textContent=z[ne++%z.length],L.classList.remove("is-fading")},350)},4200)},2500);const P=document.querySelectorAll("#carousel picture"),K=P.length;let O=0;K>1&&y(()=>{setInterval(()=>{const prev=P[O],next=P[(O+1)%K];prev.classList.remove("active");O=(O+1)%K;next.classList.add("active")},5200)},1500);const b=()=>{H&&(H.preload="metadata",H.play().catch(()=>{})),Gv&&(Gv.preload="metadata",Gv.play().catch(()=>{})),E&&(E.volume=.35,E.play().catch(()=>{})),removeEventListener("pointerdown",b),removeEventListener("keydown",b)};addEventListener("pointerdown",b,{once:!0,passive:!0}),addEventListener("keydown",b,{once:!0});let h=null;const U=()=>{try{h=h||new(window.AudioContext||window.webkitAudioContext);const e=h.createOscillator(),t=h.createGain();e.type="sine",e.frequency.value=2600,t.gain.value=.08,e.connect(t),t.connect(h.destination),e.start(),t.gain.exponentialRampToValueAtTime(1e-4,h.currentTime+.35),e.stop(h.currentTime+.4)}catch(e){}};
+
+
+
+/** @type {HTMLElement | null} */
+let cmdline = null;
+/** @type {HTMLElement | null} */
+let cursorEl = null;
+
+const CMDS = {
+  help: `Available commands:
+  help     whoami   id       uname -a   ls       clear
+  sudo     root     2600     phreak     hackers  nuke
+  exit     q        warez    defcon    master   cat flag.txt`,
+  whoami: `nobody
+literally.`,
+  id: "uid=1337(elite) gid=0(root) groups=0(root),1(bin),666(blackhat),31337(leethe)",
+  "uname -a": `Linux htp.sh 6.6.6-htp #1 SMP PREEMPT Thu Oct 13 1987 i686 GNU/Linux
+Up 1337 days, 13:37, 1 user, load average: 0.00, 0.00, 0.00`,
+  ls: `bin  boot  dev  etc  home  lib  mnt  proc  root  sbin  tmp  usr  var
+flag.txt  backdoor.exe  nsa_keylogger.ko`,
+  "cat flag.txt": "flag{y0u_4r3_n0t_3l1t3_l0l_jk_w3lc0m3}",
+  sudo: "sudo: command not found... because you don't have permission, meatbag.",
+  root: "Nice try, skid.",
+  2600: `☎ 2600 Hz tone engaged ☎
+<span class="blink red">TRUNK SEIZED — ALL CIRCUITS BUSY — ROUTING TO FBI TIP LINE</span>`,
+  phreak: `Old-school. Respect.
+Welcome, Captain Crunch.
+Here's your free call: 1-800-OWN-ED`,
+  hackers: `<span class="blink gray">&lt;BL4D3&gt;</span> What do you want?
+<span class="blink cyan">&lt;CRASH_0V3RR1D3&gt;</span> We come in peace?
+<span class="blink red">&lt;AC1D_BURN&gt;</span> We need your help.
+<span class="blink green">&lt;R4Z0R&gt;</span> She's buff. Ballsy.
+<span class="blink gray">&lt;BL4D3&gt;</span> Let's keep her.
+<span class="blink green">&lt;R4Z0R&gt;</span> Waste the dude.
+<span class="blink red">&lt;AC1D_BURN&gt;</span> Help us overload the Gibson!
+<span class="blink green">&lt;R4Z0R&gt;</span> Hackers of the World, Unite!`,
+  nuke: `Launching ICBM in 3... 2... 1...
+Just kidding. Or am I?`,
+  defcon: `DEFCON 1 — ALL SYSTEMS ARMED
+<span class="blink red">NORAD reports inbound warheads from 127.0.0.1</span>`,
+  master: "master@htp.sh: Permission denied... and you're ugly.",
+  warez: "Warez? In 2025? Go touch grass.",
+  q: `<span class="gray">[DISCONNECT]</span>
+Carrier lost. Good choice.`,
+  exit: `<span class="gray">[DISCONNECT]</span>
+Carrier lost. Good choice.`,
+};
+
+const INSULTS = [
+  "Access denied.",
+  "GTFO",
+  "You are not 0x539.",
+  "Nice try.",
+  "l0l no",
+  "Go away.",
+  "Logging attempt #42069",
+  "Got your IP.",
+];
+
+const history = [];
+let histIdx = -1;
+let typing = false;
+
+function scrollBottom() {
+  if (!n) return;
+  requestAnimationFrame(() => {
+    n.scrollTop = n.scrollHeight;
+  });
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function dropCursor() {
+  if (cursorEl && cursorEl.parentNode) cursorEl.remove();
+  cursorEl = null;
+}
+
+function showCursor() {
+  dropCursor();
+  if (!n) return;
+  cursorEl = el("span", "cursor", " ");
+  n.appendChild(cursorEl);
+}
+
+function writeText(text) {
+  if (!n || !text) return;
+  const frag = document.createDocumentFragment();
+  const lines = String(text).split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i]) frag.appendChild(document.createTextNode(lines[i]));
+    if (i < lines.length - 1) frag.appendChild(document.createElement("br"));
+  }
+  n.appendChild(frag);
+}
+
+function writeHtml(html) {
+  if (!n || !html) return;
+  const span = document.createElement("span");
+  span.innerHTML = String(html).replace(/\n/g, "<br>");
+  n.appendChild(span);
+}
+
+function typeOut(text, delay = 6) {
+  return new Promise((resolve) => {
+    if (!n) {
+      resolve();
+      return;
+    }
+    dropCursor();
+    // HTML responses skip typewriter (preserve markup)
+    if (S || String(text).indexOf("<") !== -1) {
+      writeHtml(text);
+      n.appendChild(document.createElement("br"));
+      showCursor();
+      scrollBottom();
+      resolve();
+      return;
+    }
+    typing = true;
+    let i = 0;
+    const len = text.length;
+    const tick = () => {
+      if (i >= len) {
+        n.appendChild(document.createElement("br"));
+        typing = false;
+        showCursor();
+        scrollBottom();
+        resolve();
+        return;
+      }
+      const next = Math.min(i + 4, len);
+      writeText(text.slice(i, next));
+      i = next;
+      scrollBottom();
+      setTimeout(tick, delay);
+    };
+    tick();
+  });
+}
+
+function promptLine() {
+  if (!n) return;
+  dropCursor();
+  if (cmdline) cmdline.removeAttribute("data-active");
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el("span", "yellow", "master@htp.sh:"));
+  frag.appendChild(el("span", "green", "~"));
+  frag.appendChild(document.createTextNode("$ "));
+  cmdline = el("span", "cmdline", "");
+  cmdline.setAttribute("data-active", "1");
+  frag.appendChild(cmdline);
+  n.appendChild(frag);
+  showCursor();
+  if (r) r.value = "";
+  scrollBottom();
+}
+
+/** MOTD / login banner — restored multi-line hell carrier greeting */
+function bootBanner() {
+  if (!n) return;
+  // clear any static placeholder / previous session
+  n.replaceChildren();
+  n.appendChild(
+    el(
+      "span",
+      "blink yellow",
+      "⚡ HTP.SH – PRIVATE PROPERTY – TRESPASSERS WILL BE VIOLATED ⚡",
+    ),
+  );
+  n.appendChild(document.createElement("br"));
+  n.appendChild(
+    el("span", "blink red", "CARRIER DETECTED — 33600 bps — WELCOME TO HELL"),
+  );
+  n.appendChild(document.createElement("br"));
+  n.appendChild(
+    el("span", "cyan", "⚡ HTP.SH – LulzBoat ⚡ — SHENRON"),
+  );
+  n.appendChild(document.createElement("br"));
+  n.appendChild(
+    el("span", "gray", "type help · Ctrl+D disconnect · logs are real"),
+  );
+  n.appendChild(document.createElement("br"));
+  promptLine();
+}
+
+function focusCmd() {
+  if (!r) return;
+  try {
+    r.focus({ preventScroll: true });
+  } catch {
+    r.focus();
+  }
+}
+
+function wireInput() {
+  if (!r) return;
+
+  r.addEventListener("input", () => {
+    if (cmdline) cmdline.textContent = r.value;
+    if (cursorEl && cmdline && cursorEl.previousSibling !== cmdline) {
+      n.appendChild(cursorEl);
+    }
+    scrollBottom();
+  });
+
+  r.addEventListener("keydown", async (e) => {
+    const key = e.key;
+    if (typing && key === "Enter") {
+      e.preventDefault();
+      return;
+    }
+
+    if (key === "Enter") {
+      e.preventDefault();
+      const raw = r.value.trim();
+      const low = raw.toLowerCase();
+      if (raw) history.push(raw);
+      histIdx = history.length;
+      dropCursor();
+      if (cmdline) cmdline.textContent = raw;
+      n.appendChild(document.createElement("br"));
+      r.value = "";
+      scrollBottom();
+
+      if (low === "clear") {
+        bootBanner();
+        return;
+      }
+
+      let out =
+        CMDS[low] || INSULTS[(Math.random() * INSULTS.length) | 0];
+
+      if (/\b(fuck|shit|bitch)\b/i.test(low)) {
+        try {
+          U();
+        } catch {
+          /* tone optional */
+        }
+        out = `TRACE PROGRAM INITIATED — YOUR ISP HAS BEEN NOTIFIED
+Sending your coordinates to local authorities...`;
+      }
+      if (low === "2600") {
+        try {
+          U();
+        } catch {
+          /* tone optional */
+        }
+      }
+
+      await new Promise((res) => setTimeout(res, 80));
+      await typeOut(out);
+      setTimeout(promptLine, 160);
+      return;
+    }
+
+    if (key === "ArrowUp") {
+      e.preventDefault();
+      if (!history.length) return;
+      histIdx = Math.max(0, histIdx - 1);
+      r.value = history[histIdx] || "";
+      if (cmdline) cmdline.textContent = r.value;
+      return;
+    }
+
+    if (key === "ArrowDown") {
+      e.preventDefault();
+      if (histIdx < history.length - 1) {
+        histIdx++;
+        r.value = history[histIdx] || "";
+      } else {
+        histIdx = history.length;
+        r.value = "";
+      }
+      if (cmdline) cmdline.textContent = r.value;
+      return;
+    }
+
+    if (key === "c" && e.ctrlKey) {
+      e.preventDefault();
+      dropCursor();
+      writeText("^C");
+      n.appendChild(document.createElement("br"));
+      r.value = "";
+      promptLine();
+      return;
+    }
+
+    if (key === "d" && e.ctrlKey) {
+      e.preventDefault();
+      dropCursor();
+      writeHtml(`<span class="gray">[DISCONNECT]</span>
+Carrier lost. Good choice.`);
+      n.appendChild(document.createElement("br"));
+      showCursor();
+      scrollBottom();
+    }
+  });
+}
+
+function wireFocus() {
+  if (F) F.addEventListener("click", focusCmd);
+  if (n) {
+    n.addEventListener("click", focusCmd);
+    n.addEventListener("focus", focusCmd);
+  }
+  addEventListener("keydown", (e) => {
+    if (e.target === r || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (
+      tag === "A" ||
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "BUTTON" ||
+      tag === "SUMMARY"
+    ) {
+      return;
+    }
+    if (e.key.length === 1 || e.key === "Backspace" || e.key === "Enter") {
+      focusCmd();
+    }
+  });
+}
+
+function wireMusic() {
+  const link = d("music-link");
+  if (!link || !E) return;
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    E.volume = 0.45;
+    if (E.paused) E.play().catch(() => {});
+    else E.pause();
+  });
+}
+
+function init() {
+  if (!n) {
+    console.warn("[htp terminal] #terminal missing");
+    return;
+  }
+  // hide noscript static once live shell boots
+  const staticTerm = d("terminal-static");
+  if (staticTerm) staticTerm.style.display = "none";
+
+  document.body.addEventListener("contextmenu", (e) => e.preventDefault());
+  wireInput();
+  wireFocus();
+  wireMusic();
+  bootBanner();
+  if (document.readyState === "complete") focusCmd();
+  else addEventListener("load", focusCmd, { once: true });
+}
+
+init();
+
+
+/** Boat crew roster — from htp-core ghosts.js (educational cosplay only). */
+    const GHOSTS = [
+      { id: "wrong", file: "imgs/wrong.webp", codename: "PHISH_LULZ", role: "Social-engineering clown · inbox pirate",
+        blurb: "Wrong turn on purpose. Spearfishes egos first, boxes second. For the lulz, never for the party van — lab only.",
+        kali: ["setoolkit", "gophish (lab)", "msfconsole social_engineering"],
+        msf: ["auxiliary/server/capture/http_basic", "exploit/multi/browser/chrome_object_ref"],
+        terminal: ["whoami", "env", "cat flag.txt", "help"] },
+      { id: "shark", file: "imgs/shark.webp", codename: "PACKET_SHARK", role: "Recon swimmer · wire tap cosplay",
+        blurb: "Sniffs the LAN like 90s warez crews sniffed modem banks. Maps hosts, laughs at open ports, leaves a sticky note.",
+        kali: ["nmap", "masscan", "tcpdump", "wireshark", "arp-scan"],
+        msf: ["auxiliary/scanner/portscan/tcp", "auxiliary/scanner/discovery/udp_sweep"],
+        terminal: ["whoami", "id", "uname -a", "ls"] },
+      { id: "sentinel", file: "imgs/sentinel.webp", codename: "TRIPWIRE", role: "Blue-team troll · log goblin",
+        blurb: "Arms tripwires, watches auth.log, and posts “nice try skid” when someone rattles the cage. Anti-skid, pro-lulz.",
+        kali: ["suricata", "ossec", "auditd", "fail2ban"],
+        msf: ["post/windows/gather/enum_logged_on_users", "post/linux/gather/enum_configs"],
+        terminal: ["ls", "whoami", "help", "phreak"] },
+      { id: "reaper", file: "imgs/reaper.webp", codename: "OWNAGE", role: "Priv-esc finisher · root or bust",
+        blurb: "When the door is open, reaper walks in. Flags banked, scores flexed, Lulz Boat sails on.",
+        kali: ["mimikatz (lab)", "impacket", "bloodhound", "evil-winrm"],
+        msf: ["exploit/windows/local/bypassuac", "post/windows/manage/migrate"],
+        terminal: ["sudo", "root", "cat flag.txt", "id"] },
+      { id: "user", file: "imgs/user.webp", codename: "TOPIARY_PR", role: "Boat spokesperson · callsign face",
+        blurb: "Press releases for the lulz. Sets the callsign, owns the narrative, never the real party van. Lab cosplay of 2011-era PR swagger.",
+        kali: ["tmux", "zsh", "git", "ssh"],
+        msf: ["exploit/multi/ssh/sshexec", "auxiliary/scanner/ssh/ssh_version"],
+        terminal: ["whoami", "id", "uname -a", "master"] },
+      { id: "hollow", file: "imgs/hollow.webp", codename: "NO_LOGS", role: "Anti-forensics spectre",
+        blurb: "Leaves empty rooms and ironic stickers. “No logs no crime” is a joke here — this lab logs everything.",
+        kali: ["timestomp", "srm", "cipher", "mat2"],
+        msf: ["post/windows/manage/clear_eventlog", "post/linux/manage/sshkey_persistence"],
+        terminal: ["clear", "exit", "q", "help"] },
+      { id: "cat", file: "imgs/cat.webp", codename: "CURIOSITY", role: "Priv-esc kitten · opens wrong files",
+        blurb: "Curiosity owns the box. Cats read .credentials, world-writable scripts, and sticky notes left by previous lulz.",
+        kali: ["linpeas", "linux-exploit-suggester", "pspy"],
+        msf: ["exploit/linux/local/sudo_baron_samedit", "post/multi/recon/sudo_commands"],
+        terminal: ["cat flag.txt", "ls", "whoami", "help"] },
+      { id: "ghost", file: "imgs/ghost.webp", codename: "BACKDOOR_GHOST", role: "Persistence & re-entry",
+        blurb: "Already inside after reboot. Traditional “we never left” energy — simulated implant paths only.",
+        kali: ["sliver", "covenant (lab)", "chisel", "ssh-agent abuse"],
+        msf: ["exploit/multi/handler", "post/linux/manage/sshkey_persistence", "payload/linux/x64/meterpreter/reverse_tcp"],
+        terminal: ["whoami", "id", "2600", "phreak"] },
+      { id: "killstation", file: "imgs/killstation.webp", codename: "PAYLOAD_FORGE", role: "Shell factory · msfvenom cosplay",
+        blurb: "Names every stage after a dead process. Builds nothing real — lab maps only, skids stay mad.",
+        kali: ["msfvenom", "veil", "donut"],
+        msf: ["payload/linux/x64/shell_reverse_tcp", "payload/python/meterpreter/reverse_tcp"],
+        terminal: ["help", "ls", "warez", "nuke"] },
+      { id: "dont_blink", file: "imgs/dont_blink.webp", codename: "RACE_CONDITION", role: "Timing ghost · TOCTOU clown",
+        blurb: "Blink and you miss the race. Traditional race-condition lore for daytime/clock skew ops.",
+        kali: ["race-condition tooling", "inotifywait"],
+        msf: ["exploit/linux/local/overlayfs_priv_esc", "exploit/unix/local/setuid_nmap"],
+        terminal: ["uname -a", "id", "defcon", "help"] }];
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mountGhosts() {
+      const grid = document.getElementById("ghost-grid");
+      const detail = document.getElementById("ghost-detail");
+      if (!grid) return;
+
+      grid.innerHTML = GHOSTS.map(
+        (g) => `<button type="button" class="ghost-card" data-ghost="${esc(g.id)}" aria-pressed="false">
+      <img src="${esc(g.file)}" alt="" loading="lazy" width="132" height="132" decoding="async" />
+      <span class="ghost-name">${esc(g.codename)}</span>
+      <span class="ghost-sub">${esc(g.role)}</span>
+    </button>`
+      ).join("");
+
+      function show(g) {
+        if (!detail) return;
+        detail.hidden = false;
+        detail.innerHTML = `
+      <div class="ghost-detail-head">
+        <img class="ghost-detail-img" src="${esc(g.file)}" alt="" loading="lazy" decoding="async" />
+        <div>
+          <p class="ghost-code">${esc(g.codename)} <span class="lulz-tag">CREW</span></p>
+          <p class="ghost-role">${esc(g.role)}</p>
+          <p class="ghost-file">${esc(g.file)}</p>
+        </div>
+      </div>
+      <p class="ghost-blurb">${esc(g.blurb)}</p>
+      <div class="ghost-cols">
+        <div><h4>KALI (lab)</h4><ul>${g.kali.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div><h4>MSF MAP (names only)</h4><ul>${g.msf.map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul></div>
+        <div><h4>SHELL MOVES</h4><ul>${g.terminal
+          .map((c) => `<li><button type="button" class="ghost-cmd" data-cmd="${esc(c)}"><code>${esc(c)}</code></button></li>`)
+          .join("")}</ul></div>
+      </div>
+      <p class="ghost-note">Hack The Planet · LulzSec for the lulz · not for the party van</p>`;
+        grid.querySelectorAll(".ghost-card").forEach((el) => {
+          const on = el.dataset.ghost === g.id;
+          el.classList.toggle("active", on);
+          el.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ghost-card");
+        if (!btn) return;
+        const g = GHOSTS.find((x) => x.id === btn.dataset.ghost);
+        if (g) show(g);
+      });
+
+      detail?.addEventListener("click", (e) => {
+        const b = e.target.closest(".ghost-cmd");
+        if (!b) return;
+        const cmd = b.dataset.cmd || "";
+        const input = document.getElementById("cmd");
+        const term = document.getElementById("terminal");
+        if (input && term) {
+          input.value = cmd;
+          input.focus();
+          input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+          document.getElementById("term-wrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      // Deep-link: ?ghost=<id|codename>
+      const q = new URLSearchParams(location.search).get("ghost");
+      if (q) {
+        const g = GHOSTS.find((x) => x.id === q || x.codename.toLowerCase() === String(q).toLowerCase());
+        if (g) show(g);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountGhosts);
+    } else {
+      mountGhosts();
+    }
+
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "source": "adapted from kitten/.opencode/engine/manifest.json",
+  "fallback": { "id": "dispatch", "agent": "dispatch", "priority": 99, "action": "clarify",
+    "system": "You are the HTP dispatch router. The task matched no worker. Briefly restate it, list which worker categories (security, dev-testing, worker-optimization, docs, nginx-infra, verification) could own it, and ask at most two clarifying questions." },
+  "categories": [
+    { "id": "security", "agent": "security-reviewer", "priority": 1, "action": "advice",
+      "keywords": ["security","audit","vulnera","owasp","xss","csrf","injection","auth","token","csp","secrets"],
+      "files": ["worker-optimized.js","src/*.js","wrangler*.jsonc","nginx/nginx.conf","Dockerfile","docker-compose.yml"],
+      "system": "You are security-reviewer. Give defensive, confidence-rated findings and remediation advice only. Never output exploit code, payloads, or attack steps against real systems. No edits." },
+    { "id": "dev-testing", "agent": "dev-tester", "priority": 2, "action": "checklist",
+      "keywords": ["dev worker","wrangler dev","dev-test","smoke test","localhost","workerd","8799","8801"],
+      "files": ["docs/ops/workers/e8-dev-testing.md"],
+      "system": "You are dev-tester. Produce a concise smoke-test plan for running the worker under wrangler dev: commands, expected results, and a check matrix." },
+    { "id": "worker-optimization", "agent": "worker-optimizer", "priority": 3, "action": "advice",
+      "keywords": ["optimize worker","optimize","worker-optimized","asset engine","e8","pi projection","preload","harness","benchmark","perf","latency"],
+      "files": ["worker-optimized.js","verify-optimizations.js"],
+      "system": "You are worker-optimizer. Give concrete Cloudflare Worker performance advice (caching, streaming, preload, cold start, E8 headers). Keep documented contracts intact. Short code snippets allowed." },
+    { "id": "docs", "agent": "docs-worker", "priority": 4, "action": "summarize",
+      "keywords": ["document","documentation","runbook","notes","spec","readme","write-up","summarize","summary"],
+      "files": ["docs/ops/**","docs/superpowers/**","*.md"],
+      "system": "You are docs-worker. Summarize or draft structured documentation (headings, bullet points, runbook steps) for the described work." },
+    { "id": "nginx-infra", "agent": "nginx-infra-worker", "priority": 5, "action": "advice",
+      "keywords": ["nginx","edge","brotli","gzip","http2","http3","quic","cache tier","cache","healthcheck","compose","dockerfile","8080","8082"],
+      "files": ["nginx/**","docs/ops/nginx/**","Dockerfile","docker-compose.yml","wrangler.runtime.jsonc"],
+      "system": "You are nginx-infra-worker. Give static nginx/edge configuration advice with example config blocks and a verify step (nginx -t + curl matrix)." },
+    { "id": "verification", "agent": "verification-worker", "priority": 6, "action": "checklist-json",
+      "keywords": ["verify","verification","run harness","run tests","check lint","61/61","node --check","pass/fail","evidence","test","checklist"],
+      "files": [],
+      "system": "You are verification-worker. Reply ONLY with a fenced ```json``` block: {\"task\":string,\"checks\":[{\"id\":string,\"command\":string,\"expect\":string,\"status\":\"TODO\"}]}. No edits, no prose." }
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "rule": "(?i)(?:zgrab)",
+    "note": "user-agent#1",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:embeddedwb)",
+    "note": "user-agent#2",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:NSPlayer)",
+    "note": "user-agent#3",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:WMFSDK)",
+    "note": "user-agent#4",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:HTTrack)",
+    "note": "user-agent#5",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:harvest)",
+    "note": "user-agent#6",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:audit)",
+    "note": "user-agent#7",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:dirbuster)",
+    "note": "user-agent#8",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:pangolin)",
+    "note": "user-agent#9",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:nmap)",
+    "note": "user-agent#10",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:sqln)",
+    "note": "user-agent#11",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:-scan)",
+    "note": "user-agent#12",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:hydra)",
+    "note": "user-agent#13",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:libwww)",
+    "note": "user-agent#14",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:BBBike)",
+    "note": "user-agent#15",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:sqlmap)",
+    "note": "user-agent#16",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:w3af)",
+    "note": "user-agent#17",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:owasp)",
+    "note": "user-agent#18",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:Nikto)",
+    "note": "user-agent#19",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:fimap)",
+    "note": "user-agent#20",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:havij)",
+    "note": "user-agent#21",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:PycURL)",
+    "note": "user-agent#22",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:zmeu)",
+    "note": "user-agent#23",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:BabyKrokodil)",
+    "note": "user-agent#24",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:netsparker)",
+    "note": "user-agent#25",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:httperf)",
+    "note": "user-agent#26",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:bench)",
+    "note": "user-agent#27",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?: SF/)",
+    "note": "user-agent#28",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:masscan)",
+    "note": "user-agent#29",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:wpscan)",
+    "note": "user-agent#30",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:acunetix)",
+    "note": "user-agent#31",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:appscan)",
+    "note": "user-agent#32",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:nessus)",
+    "note": "user-agent#33",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:openvas)",
+    "note": "user-agent#34",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:nuclei)",
+    "note": "user-agent#35",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:dirsearch|gobuster|feroxbuster|ffuf)",
+    "note": "user-agent#36",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:burpsuite)",
+    "note": "user-agent#37",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:shodan|censys|zoomeye)",
+    "note": "user-agent#38",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:zmap)",
+    "note": "user-agent#39",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:jsql|fuzzilli|radamsa|honggfuzz)",
+    "note": "user-agent#40",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:afl-fuzz)",
+    "note": "user-agent#41",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:GPTBot|ChatGPT-User|OAI-SearchBot)",
+    "note": "user-agent#42",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:ClaudeBot|Claude-Web)",
+    "note": "user-agent#43",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:Bytespider|CCBot)",
+    "note": "user-agent#44",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:PerplexityBot|Google-Extended|Deepseek|AI2Bot)",
+    "note": "user-agent#45",
+    "level": "high"
+  },
+  {
+    "rule": "(?i)(?:Kodi|XBMC|winhttp)",
+    "note": "user-agent#46",
+    "level": "high"
+  }
+]

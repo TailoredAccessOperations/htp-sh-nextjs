@@ -1,0 +1,19 @@
+{
+  "linked_accounts": ["linux", "easter47"],
+  "verification_method": "keybase_api_lookup",
+  "timestamp": "2026-09-04T02:53:00Z",
+  "linux": {
+    "id": "caf90169eefa5f807d577486b9f79519",
+    "username": "linux",
+    "eldest_kid": "012028c4f92f91d61d42c61f223236001082d695be174eda55de9693651675f2a3710a",
+    "key_fingerprint": "da994c8789892c2c9ca0df149e88d841d1ddc62e"
+  },
+  "easter47": {
+    "id": "e24107e5a5687a829a06a0e60a78d219",
+    "username": "easter47",
+    "eldest_kid": "0120f7a7c82a39e3a6d560a26b8f6f588abcbd8112fc3ac17377057b3c0281c48a360a",
+    "key_fingerprint": null
+  },
+  "common_proofs": [],
+  "note": "Accounts verified via keybase.io user lookup API; no overlapping proofs found. Both accounts exist and are active."
+}

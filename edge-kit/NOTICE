@@ -1,0 +1,41 @@
+edge-kit
+Copyright (c) 2026 edge-kit contributors
+
+This product includes software developed as a portable JavaScript port of
+ngx_waf, by ADD-SP:
+
+    ngx_waf — https://github.com/ADD-SP/ngx_waf
+    Copyright (c) 2020, ADD-SP
+    Licensed under the BSD 3-Clause License.
+
+ngx_waf is licensed under the BSD 3-Clause License; the full text is
+reproduced in the LICENSE file distributed with this package, and is also
+available at the upstream URL above.
+
+Specifically, the following are derived from ngx_waf:
+
+  * The attack rule data in data/waf/{url,args,post,cookie,referer,user-agent}.json.
+    Every upstream rule string is copied byte-identical from
+    ngx_waf assets/rules, as of the commit pinned in WAF_ENGINE
+    (src/waf.js) and UPSTREAM_LINES (scripts/build-waf-rules.mjs).
+  * The design of the gate sequence in src/waf.js, which re-implements
+    ngx_waf's request-inspection stages for the Workers runtime.
+
+The following are NOT from ngx_waf and are original to this package:
+
+  * The Workers-runtime implementation throughout src/ (no C, no nginx, no
+    PCRE — rules are compiled to JavaScript RegExp).
+  * The 59 locally authored rules in LOCAL_RULES (scripts/build-waf-rules.mjs),
+    which are additional to, and not derived from, the upstream lists.
+  * The rule-weighting scheme (WEIGHTS) used for prompt-route scoring.
+  * The entire optimizer: src/optimizer.js, src/html-pagespeed.js,
+    src/image-probe.js, src/stream-boost.js.
+  * The security-header layer: src/security.js.
+  * The Under-Attack challenge: src/waf-challenge.js.
+  * The control plane: src/waf-api.js, src/api-util.js.
+
+The HTML tokenizer and rewriter in src/html-pagespeed.js and the image
+probing in src/image-probe.js were written for this package and have no
+runtime dependencies. The conceptual approach to CSS/JS inlining and
+resource-hint injection follows common public knowledge about HTML
+minification; no third-party code was copied into those files.
