@@ -1,12 +1,1 @@
-[
-  {
-    "rule": "^/ai(/|$)",
-    "note": "white-url:ai-gateway",
-    "level": "info"
-  },
-  {
-    "rule": "^/chat/api(/|$)",
-    "note": "white-url:chat-api",
-    "level": "info"
-  }
-]
+[]
