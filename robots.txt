@@ -1,0 +1,20 @@
+# htp.sh robots.txt
+# Lab theatre only — no real targets
+
+User-agent: *
+Allow: /
+
+# Disallow archive and internal paths
+Disallow: /2pac.me/wp-
+Disallow: /2pac.me/www/wp-
+Disallow: /api/
+Disallow: /js/
+Disallow: /css/
+Disallow: /fonts/
+Disallow: /*.json$
+
+# Sitemap
+Sitemap: https://htp.sh/sitemap.xml
+
+# Host
+Host: htp.sh

@@ -1,0 +1,49 @@
+{
+  "name": "htp.sh",
+  "short_name": "htp.sh",
+  "description": "Anonymous/LulzSec-flavored lab board. Laughs, logic, and live resources.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#010402",
+  "theme_color": "#010402",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/imgs/user.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/imgs/wrong.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["entertainment", "developer"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Money",
+      "short_name": "Money",
+      "description": "Bitcoin desk",
+      "url": "/money/",
+      "icons": [{ "src": "/imgs/satoshi/21e8.webp", "sizes": "192x192" }]
+    },
+    {
+      "name": "OSINT",
+      "short_name": "OSINT",
+      "description": "Visual geolocation",
+      "url": "/osint/",
+      "icons": [{ "src": "/imgs/wrong.webp", "sizes": "192x192" }]
+    },
+    {
+      "name": "Chat",
+      "short_name": "Chat",
+      "description": "Session-only chat",
+      "url": "/chat/",
+      "icons": [{ "src": "/imgs/ghost.webp", "sizes": "192x192" }]
+    }
+  ]
+}

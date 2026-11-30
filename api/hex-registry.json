@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "description": "Hexadecimal registry for HTP.sh E8 lattice and crypto operations",
+  "generated": "2026-11-30T00:00:00.000Z",
+  "entries": {
+    "e8": {
+      "description": "E8 lattice root hex signatures",
+      "roots": 240,
+      "integer_roots": 112,
+      "half_integer_roots": 128,
+      "norm_squared": 2,
+      "hex_fold": "byte = 0x80 + 2 * coord",
+      "rgb_fold": "bytes 0-5 -> RGB"
+    },
+    "btc": {
+      "genesis_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "genesis_block_hash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+      "whitepaper_sha256": "b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553",
+      "secp256k1_order": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141"
+    },
+    "akula": {
+      "salt": "HTP-E8-AKULA-SALT",
+      "derivation": "HMAC-SHA512(salt, genesis || root_hex) mod n",
+      "curve": "secp256k1"
+    },
+    "21e8": {
+      "image_sha256": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
+      "coin_svg": "21e8.coin.svg",
+      "keybase_account": "easter47"
+    }
+  }
+}
